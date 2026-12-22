@@ -2,6 +2,9 @@
 
 Open, crowdsourced curriculum and learning materials. Contributions are welcome, from people and from people working with AI agents.
 
+AI can generate a lot of beautiful content, structure content well, and give intuitive explanations of concepts. Even still, using it to one-shot generate entire courses is bound to produce slop. A chief aim of this project -- and a reason to crowdsource contributions -- is to combat slop. We will treat these courses as a garden to which we must consistently tend, in order to produce excellent content, with or without the aid of AI, especially for production of content in the format and
+style used in this interface. Tending to the garden is especially important in education, and also especially rewarding.
+
 ## Learn
 
 | Subject | Start here |

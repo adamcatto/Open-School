@@ -7,6 +7,7 @@ You are helping a person contribute to an open curriculum. That person answers f
 - `generated-materials/<subject>/<topic>/src/`: sources. Edit here.
 - `web/`, `*.pdf`, `cards-anki.tsv`, `build.lock.json` in a topic: built. Never edit by hand.
 - `generated-materials/_kit/`: the build system. A change here affects every topic.
+- `generated-materials/_viewer/`: the web app around the courses: bar, menus, front page. A change here affects no topic and needs no rebuild.
 - `policies/`: the rules. `rules.toml` defines them and `check.py` enforces them.
 
 ## Commands

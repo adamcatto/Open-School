@@ -8,7 +8,13 @@ Open, crowdsourced curriculum and learning materials. Contributions are welcome,
 |---|---|
 | Astronomy | [Catching Light: how telescopes work](generated-materials/astronomy/telescopes/) as a [PDF](generated-materials/astronomy/telescopes/telescopes.pdf), or as a website with live simulations |
 
-The full list is in the [catalogue](generated-materials/README.md). GitHub shows the source of web pages, so to use a website, clone this repository and open the topic's `web/index.html`.
+The full list is in the [catalogue](generated-materials/README.md). GitHub shows the source of web pages, so to read the web editions, clone this repository and run this in its folder:
+
+```bash
+python3 generated-materials/_viewer
+```
+
+It opens every course in one place in your browser, with a menu for chapters and sections. It needs only Python and no internet connection.
 
 ## Contribute
 

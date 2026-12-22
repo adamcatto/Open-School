@@ -1,0 +1,9 @@
+# Where every file in this folder comes from. Rule DATA-1 checks that it is complete.
+
+[[file]]
+name = "dimuon.npz"
+origin = "T. McCauley, Dimuon event information derived from the Run2010B public Mu dataset, CERN Open Data Portal, 2014, record 700, file MuRun2010B.csv: 100,000 events with two muons, collected by the CMS experiment in 2010. DOI 10.7483/OPENDATA.CMS.CB8H.MFFA."
+url = "https://opendata.cern.ch/record/700"
+licence = "CC0-1.0"
+credit = "CMS Collaboration, CERN Open Data Portal"
+changes = "Kept the transverse momentum, pseudorapidity, angle and charge of both muons, in 32-bit numbers. Left out the other columns, which follow from these or name the event."

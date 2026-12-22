@@ -1,0 +1,10 @@
+{
+ "title": "Everything Ripples",
+ "subtitle": "The particles and forces the world is made of, from throwing a ball to the edge of what is known",
+ "authors": ["Adam Catto"],
+ "made_with": "Text, figures and programs written by an AI assistant at the direction of the author. Every program was run; its real output is in the text.",
+ "reviewed_by": [],
+ "blurb": "This booklet starts with a child’s question, what is everything made of, and ends at the questions nobody can answer yet. On the way you build the ideas of modern physics one at a time: action, quantum amplitudes, fields, gauge symmetry, the Higgs. It assumes school algebra and explains everything else as it comes. There are {figs} figures, {wid} of them interactive, {code} short programs you can run, and {cards} recall cards so that it sticks.",
+ "search": "An illustrated, interactive booklet that teaches particle physics and gauge theory, from beginner to expert: relativity, least action, path integrals, quantum fields, the Dirac equation, loops and renormalisation, gauge symmetry, quarks and colour, the Higgs mechanism, the Standard Model, real collision data from CERN, neutrinos, gravity and open questions. Readers drag sliders in live simulations, read short Python programs and review recall cards. Similar to an explorable explanation or online textbook.",
+ "cover_alt": "Particles burst from a collision as coloured wave trains on black. Slow ones curl in a magnetic field and have long waves, fast ones run almost straight and have short waves"
+}

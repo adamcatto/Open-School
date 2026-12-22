@@ -1,0 +1,67 @@
+/* The viewer's layout: bar, course switcher, side menu, library page.
+   How text, figures, formulas and cards look belongs to _kit/style.css. Every class here starts with v-. */
+@font-face{font-family:"V Archivo";src:url(font.woff2);font-weight:100 900}
+.v{color-scheme:light dark;--v-bg:light-dark(#fff,#111214);--v-ink:light-dark(#17181c,#ececf0);--v-mute:light-dark(#5b5e67,#a0a3ad);--v-line:light-dark(#d9dbe0,#34363d);--v-fill:light-dark(#eef0f3,#1c1e23);--v-red:light-dark(#c4262d,#ff7d7a);--v-blue:light-dark(#2158b5,#8fb2ff);
+--v-sans:"V Archivo","Helvetica Neue",Arial,sans-serif;--v-bar:52px;--v-side:300px;margin:0;background:var(--v-bg);color:var(--v-ink)}
+html{scroll-padding-top:68px}
+[class^=v-],[class^=v-] *{box-sizing:border-box}
+.v :focus-visible{outline:2px solid var(--v-blue);outline-offset:-2px}
+/* bar */
+.v-bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;height:var(--v-bar);padding:0 16px 0 24px;background:var(--v-bg);border-bottom:1px solid var(--v-line);font:500 15px/1.3 var(--v-sans)}
+.v-bar a{color:inherit;text-decoration:none}
+.v-brand{font-weight:700;letter-spacing:-.01em;padding:10px 0}
+.v-menu{display:none;font:600 15px var(--v-sans);color:inherit;background:var(--v-fill);border:0;border-radius:6px;min-height:36px;padding:0 12px;cursor:pointer;flex:none}
+.v-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--v-red)}
+/* course switcher */
+.v-courses,.v-courses[open]{position:relative;min-width:0;padding:0}
+.v-courses summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;min-height:36px;padding:0 12px;border-radius:6px;font:inherit;white-space:nowrap}
+.v-courses summary::-webkit-details-marker{display:none}
+.v-courses summary::after{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.v-courses summary:hover,.v-courses[open] summary{background:var(--v-fill)}
+.v-courses nav{position:absolute;top:calc(100% + 6px);left:0;width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 72px);overflow:auto;background:var(--v-bg);border:1px solid var(--v-line);border-radius:8px;padding:8px;box-shadow:0 8px 28px #0003}
+.v-courses h2{font:500 14px var(--v-sans);letter-spacing:0;color:var(--v-mute);margin:10px 12px 4px}
+.v-courses ul{list-style:none;margin:0;padding:0}.v-courses li{margin:0}
+.v-courses nav a{display:block;padding:9px 12px;border-radius:6px}.v-courses nav a:hover,.v-courses nav a[aria-current]{background:var(--v-fill);color:inherit}
+.v-courses b{display:block;font-weight:600}.v-courses span{color:var(--v-mute);font-size:14px;font-weight:400}
+.v-courses .v-all{margin-top:8px;border-top:1px solid var(--v-line);border-radius:0 0 6px 6px}
+/* side menu */
+.v-shell{display:grid;grid-template-columns:var(--v-side) minmax(0,1fr)}
+.v-page{min-width:0}
+.v-side{position:sticky;top:var(--v-bar);align-self:start;height:calc(100dvh - var(--v-bar));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--v-bg);border-right:1px solid var(--v-line);padding:16px 12px 40px;font:14.5px/1.35 var(--v-sans)}
+.v-side ul{list-style:none;margin:0;padding:0}.v-side li{margin:0;position:relative}
+.v-side a{display:block;color:inherit;text-decoration:none;border-radius:6px}.v-side a:hover{background:var(--v-fill);color:inherit}
+.v-side summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:36px;padding:6px 10px;border-radius:6px;font:600 14.5px/1.35 var(--v-sans)}
+.v-side summary::-webkit-details-marker{display:none}.v-side summary:hover{background:var(--v-fill)}
+.v-side summary::before,.v-toggle::before{content:"";flex:none;width:7px;height:7px;border:solid var(--v-mute);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .12s}
+.v-side details[open]>summary::before,.v-toggle[aria-expanded=true]::before{transform:rotate(45deg)}
+.v-side details[open]{padding-bottom:10px}
+.v-side>.v-row{padding:8px 10px;font-weight:600}
+.v-side li>.v-row{padding:7px 34px 7px 27px}.v-side .v-row>span{display:grid;grid-template-columns:auto 1fr;gap:0 .55em}
+.v-side i{font-style:normal;color:var(--v-mute);font-variant-numeric:tabular-nums}
+.v-side .v-row[aria-current]{background:var(--v-fill);font-weight:600}
+.v-side .done::after{content:"read";display:block;margin:0;font-size:13px;font-weight:400;color:var(--v-mute)}
+.v-toggle{position:absolute;z-index:1;top:2px;right:2px;display:grid;place-items:center;width:30px;height:30px;min-height:0;padding:0;background:none;border:0;border-radius:6px;cursor:pointer}.v-toggle:hover{background:var(--v-line)}
+.v-side li ul{margin:2px 0 8px 27px;border-left:1px solid var(--v-line)}
+.v-side li li a{padding:5px 10px 5px 12px;border-radius:0 6px 6px 0;color:var(--v-mute)}
+.v-side li li a:hover{color:var(--v-ink)}.v-side li li a[aria-current]{color:var(--v-red);box-shadow:-1px 0 var(--v-red)}
+/* library */
+.v-library{max-width:1120px;margin:0 auto;padding:clamp(32px,6vw,72px) 24px 96px;font:16px/1.5 var(--v-sans)}
+.v-library h1{font:700 clamp(36px,6vw,56px)/1.05 var(--v-sans);letter-spacing:-.03em;margin:0 0 .5em}
+.v-library h2{font:650 22px var(--v-sans);margin:2em 0 .7em}.v-library h3{font:650 20px/1.2 var(--v-sans);margin:14px 0 4px}
+.v-library p{margin:0;color:var(--v-mute)}.v-library a{color:inherit;text-decoration-color:var(--v-red);text-underline-offset:3px}
+.v-library code{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.v-grid{list-style:none;margin:0;padding:0;display:grid;gap:36px 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.v-library .v-card{display:block;text-decoration:none}.v-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:#000}
+.v-card:hover h3{color:var(--v-red)}.v-library .v-meta{font-size:15px;margin-top:8px}
+.v-unbuilt{border:1px dashed var(--v-line);border-radius:8px;padding:6px 20px 20px}.v-unbuilt p+p{margin-top:12px}
+/* The course's own list of sections repeats the side menu. */
+@media(min-width:960px){.v .secs{display:none}}
+/* The side menu takes 300px, so notes move into the text earlier than they do without it (compare _kit/style.css). */
+@media(min-width:1080px) and (max-width:1379px){.v article>*{margin-inline:auto}.v .ch,.v .pn{margin-inline:auto;max-width:680px}.v .ch .lede{max-width:none}
+.v .sn{float:none;display:block;width:auto;margin:10px 0 12px;padding:2px 0 2px 16px;border-left:1px solid var(--v-line);font-size:15.5px}}
+@media(max-width:959px){.v-bar{padding:0 12px}.v-menu{display:block}.v-menu~.v-brand{display:none}
+.v-courses summary{max-width:calc(100vw - 130px)}
+.v-shell{display:block}.v-side{display:none;position:fixed;z-index:9;top:var(--v-bar);bottom:0;left:0;align-self:stretch;height:auto;width:min(340px,100vw)}.v-side.open{display:block}
+.v-courses nav{position:fixed;top:calc(var(--v-bar) + 6px);left:12px}}
+@media(prefers-reduced-motion:reduce){.v-side *{transition:none!important}}
+@media print{.v-bar,.v-side{display:none!important}.v-shell{display:block}}

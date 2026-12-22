@@ -6,7 +6,7 @@ Self-contained courses, one folder per topic, grouped by subject. Each takes a r
 |---|---|---|---|---|
 | Astronomy | [Catching Light: how telescopes work](astronomy/telescopes/) | [PDF](astronomy/telescopes/telescopes.pdf) · [web](astronomy/telescopes/web/index.html) | 15 chapters, 65 figures (11 interactive), 14 Python programs, 88 recall cards, 48 problems | not yet reviewed |
 
-GitHub shows the source of web pages, so clone the repository and open `web/index.html` in a browser. No server or internet connection is needed.
+GitHub shows the source of web pages, so clone the repository and run `python3 generated-materials/_viewer` to read every course in [one web app](_viewer/README.md). You can also open a topic's `web/index.html` as a file. Neither needs an internet connection.
 
 ## Types of material
 

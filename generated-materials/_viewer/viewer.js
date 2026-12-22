@@ -11,11 +11,10 @@ if (side) {
   const toggle = open => { side.classList.toggle('open', open); button.setAttribute('aria-expanded', open); if (open) reveal(); };
   button.onclick = () => toggle(!side.classList.contains('open'));
   side.addEventListener('click', e => { if (e.target.closest('a')) toggle(false); });
-  document.addEventListener('click', e => { if (!side.contains(e.target) && e.target !== button) toggle(false); });
+  document.addEventListener('click', e => { if (!side.contains(e.target) && !button.contains(e.target)) toggle(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && side.classList.contains('open')) { toggle(false); button.focus(); } });
   const show = el => { const a = el.getBoundingClientRect(), b = side.getBoundingClientRect(); if (a.top < b.top || a.bottom > b.bottom) side.scrollTop += a.top - b.top - b.height / 3; };
-  const reveal = () => { const c = side.querySelector('[aria-current=page]'); if (c) show(c); };
-  reveal();
+  const reveal = () => { for (const k of ['page', 'location']) { const c = side.querySelector(`[aria-current=${k}]`); if (c) show(c); } };
   // mark the section being read
   const links = $$('a[href^="#"]', side), heads = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
   let last = -1, queued = false;

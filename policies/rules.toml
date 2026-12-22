@@ -214,15 +214,15 @@ fix = "Edit the source, then run: python generated-materials/_kit/build.py <subj
 
 [[rule]]
 id = "GIT-1"
-title = "Commits name people, not tools"
+title = "People are the authors, not tools"
 kind = "check"
 level = "must"
-text = "The author and committer are people. No AI tool appears as author, co-author or in a \"generated with\" line."
+text = "The author and committer are people. No AI tool appears as author or co-author, or in a \"generated with\" line or session link, in a commit message, pull request title or pull request description."
 why = "Authorship means answering for the change, and a tool cannot. How the material was made is recorded in book.json, where readers see it."
-fix = "Correct the author and message with git commit --amend, or git rebase for older commits."
+fix = "Correct the author and message with git commit --amend, or git rebase for older commits. Edit the pull request text on GitHub."
 emails = ['@anthropic\.com$', '@openai\.com$', '@cursor\.com$', '@aider\.chat$', '\+copilot@users\.noreply\.github\.com$', 'devin-ai-integration', 'google-labs-jules']
 names = ['^claude( (code|opus|sonnet|haiku|fable)\b.*)?$', '^(github )?copilot\b', '^chatgpt\b', '^(openai )?codex\b', '^cursor( agent)?$', '^gemini( cli| code assist)?$', '^aider\b', '^devin( ai)?$']
-lines = ['generated (with|by) \W*(claude|copilot|chatgpt|codex|cursor|gemini|aider|devin)\b', '^claude-session:']
+lines = ['generated (with|by) \W*(claude|copilot|chatgpt|codex|cursor|gemini|aider|devin)\b', '^claude-session:', 'claude\.ai/code', 'claude\.com/claude-code']
 
 [[rule]]
 id = "GIT-2"
@@ -233,6 +233,19 @@ text = "The first line has 1 to 72 characters and no full stop at the end. The s
 why = "History is a document, and most tools show only the first line."
 fix = "Shorten the subject and move detail to the body."
 length = 72
+
+[[rule]]
+id = "GIT-3"
+title = "Branch names describe the change"
+kind = "check"
+level = "must"
+text = "A branch name is two or more lower-case words that say what changes, such as `astronomy/add-pulsar-chapter`. It names no AI tool and has no random code."
+why = "The name stays in the history when the branch is merged. It should tell the next reader about the change, not about the tool."
+fix = "Rename it before you push: git branch -m <what-changes>"
+exempt = ["main"]
+shape = '[a-z0-9]+([/._-][a-z0-9]+)+'
+tools = ['(^|[/._-])(claude|anthropic|copilot|chatgpt|openai)($|[/._-])', '^(aider|codex|cursor|devin|gemini|jules)/']
+random = ['\d[a-z]+\d', '\d{6,}', '[0-9a-f]{12,}']
 
 [[rule]]
 id = "POL-1"

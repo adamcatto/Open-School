@@ -3,7 +3,7 @@
 
     python3 policies/test_check.py
 """
-import hashlib, json, shutil, subprocess, sys, tempfile, unittest
+import fnmatch, hashlib, json, re, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -50,6 +50,14 @@ class Sandbox:
 
 CH, WEB, CODE = f"{T}/src/chapters/01-one.md", f"{T}/web/index.html", f"{T}/src/code/count.py"
 TOKEN = "gh" + "p_" + "a" * 36                       # split, so that this file passes REPO-5
+
+def from_branch(s, name): s.git("checkout", "-qb", name); s.pull_request = "Add cells\n\n![A cell](x.png)"
+
+def merge_pictures(s):
+    """Merge a picture branch under a harmless name, then delete the picture, so that only the history shows it."""
+    s.git("checkout", "-q", "--orphan", "add-cells"); s.git("rm", "-rqf", "."); s.write("cell.png", "x"); s.commit("Add pictures")
+    s.git("checkout", "-q", "main"); s.git("merge", "-q", "--allow-unrelated-histories", "-m", "Merge pictures", "add-cells"); s.git("rm", "-q", "cell.png"); s.commit("Remove picture")
+
 # One or more ways to break each rule. POL-1 insists that every check appears here.
 BREAK = {
     "REPO-1": [lambda s: s.write("notes/x.txt", "x"), lambda s: s.write(f"{G}/maths/x.txt", "x")],
@@ -80,6 +88,7 @@ BREAK = {
     "GIT-3": [lambda s: s.git("checkout", "-qb", b) for b in ("claude/add-cells", "Add-Cells", "cells", "stoic-hopper-9a8j2t", "fix-1766426593", "codex/add-cells")],
     "GIT-4": [lambda s, t=t: setattr(s, "pull_request", t) for t in ("Add cells\n\nWhy: they were missing.", "Add cells\n\n<!-- ![A cell](x.png) -->",
               "Add cells\n\n```\n![A cell](x.png)\n```", "Add cells\n\n![](x.png)", "Add cells\n\n![image](x.png)", 'Add cells\n\n<img src="x.png">')],
+    "GIT-5": [lambda s: from_branch(s, "maths/screenshots"), lambda s: from_branch(s, "maths/new-cells-shots"), lambda s: merge_pictures(s)],
     "POL-1": [lambda s: s.edit("policies/rules.toml", 'id = "REPO-1"', 'id = "REPO-99"'), lambda s: s.write("policies/RULES.md", ""), lambda s: s.write("AGENTS.md", "See REPO-" + "77.")],
     "POL-2": [lambda s: s.write("policies/waivers.toml", '[[waiver]]\nrule = "REPO-4"\npath = "x"\nreason = "r"\napproved_by = "ann"\n'),
               lambda s: s.write("policies/waivers.toml", '[[waiver]]\nrule = "REPO-4"\npath = "x"\n')],
@@ -130,6 +139,17 @@ class Checks(unittest.TestCase):
         s = self.copy("branches")
         for b in ("main", "astronomy/add-pulsar-chapter", "fix-figure-4.3", "ann-patch-1", "astronomy/gemini-telescope", "video/h264-encoder"):
             with self.subTest(branch=b): self.assertEqual(check.run(check.Repo(s.root, branch=b))[0], [])
+
+    def test_ordinary_merges_and_branches_about_screenshots_pass(self):
+        s = self.copy("merge"); s.git("checkout", "-qb", "add-cells"); s.commit("Add cells"); s.git("checkout", "-q", "main"); s.commit("Add rows"); s.git("merge", "-q", "--no-ff", "-m", "Merge cells", "add-cells")
+        for b in ("policy/require-screenshots", "policy/protect-screenshot-branches", "maths/add-snapshots"):
+            with self.subTest(branch=b): self.assertEqual(check.run(check.Repo(s.root, branch=b, pull_request="Add\n\n![A cell](x.png)"))[0], [])
+
+    def test_github_protects_the_same_branches_as_the_rule(self):
+        rule = check.Repo(self.clean).rules["GIT-5"]["names"]
+        refs = json.loads((HERE.parent / ".github/rulesets/screenshot-branches.json").read_text(encoding="utf-8"))["conditions"]["ref_name"]["include"]
+        for b in ("maths/screenshots", "a/b/screenshots", "maths/new-cells-shots", "main", "policy/require-screenshots", "maths/add-snapshots"):
+            with self.subTest(branch=b): self.assertEqual(bool(re.search(rule, b)), any(fnmatch.fnmatch(f"refs/heads/{b}", x) for x in refs))
 
 
 if __name__ == "__main__": unittest.main()

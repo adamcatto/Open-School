@@ -89,15 +89,15 @@ def landing(courses):
     built = [c for c in courses if c.built]
     covers = "".join(f'<li><a href="{c.url}">' + (f'<img src="{c.url}cover.jpg" alt="">' if (c.web / "cover.jpg").is_file() else "")
                      + f'<span><b>{c.title}</b>{c.subtitle}</span></a></li>' for c in built[:COVERS])
-    figure = example(courses, FIGURE, "Move it and watch what changes", "Paint on the mirror of a telescope, and its picture of a star changes with it.", "A live figure to try", "figure")
-    program = example(courses, PROGRAM, "Run the program yourself", "The programs are short, and the output below each one is what it really printed.", "A short program with its output", "program")
-    card = example(courses, CARD, "Find out what you remember", "Questions follow soon after each idea, and come back after longer and longer gaps.", "A recall card to try", "card")
+    figure = example(courses, FIGURE, "Interactive figures", "Change the settings and see the result. In this one you draw the mirror of a telescope and see the image of a star that it makes.", "A live figure to try", "figure")
+    program = example(courses, PROGRAM, "Programs you can run", "Short Python programs, each with the output it printed.", "A short program with its output", "program")
+    card = example(courses, CARD, "Recall cards", "Questions on what you just read. They come back for review after longer and longer gaps.", "A recall card to try", "card")
     routes = "".join(route(c) for c in built)
     return shell("Open School", f'''{STYLE}
-<section class="l-hero"><div><h1>From a child’s question to the edge of what is known</h1>
-<p>Open School is a free library of illustrated courses. They start from the beginning and explain everything on the way.</p>
-<p class="l-go"><a href="/courses/">See all courses</a></p></div><ul>{covers}</ul></section>
+<section class="l-hero"><div><h1>Open courses that anyone can contribute to</h1>
+<p>Open School is a free, crowdsourced curriculum. Each course covers one topic from the basics up, with interactive figures, short programs and practice questions.</p>
+<p class="l-go"><a href="/courses/">See all courses</a><a href="{REPO}/blob/main/CONTRIBUTING.md">Contribute</a></p></div><ul>{covers}</ul></section>
 {figure}<div class="l-pair">{program}{card}</div>
-{f'<section class="l-routes"><h2>Where each course takes you</h2>{routes}</section>' if routes else ""}
-<section class="l-open"><h2>Anyone can improve it</h2><p>Fix a mistake, add a figure or write a course on something you know well. The text and figures are yours to use, change and share, as long as you give credit (CC BY 4.0).</p>
+{f'<section class="l-routes"><h2>What each course covers</h2>{routes}</section>' if routes else ""}
+<section class="l-open"><h2>Contribute</h2><p>Report or fix a mistake, add a figure or a problem, review a topic you know, or write a new course. Text and figures are licensed under CC BY 4.0: you can use, change and share them if you give credit.</p>
 <p><a href="{REPO}/blob/main/CONTRIBUTING.md">How to contribute</a><a href="{REPO}/issues">Report a mistake</a><a href="{REPO}">Source on GitHub</a></p></section>''', courses).replace('class="v-library"', 'class="l-page"').replace("</body>", SCRIPT + "</body>")

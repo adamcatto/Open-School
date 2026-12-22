@@ -78,7 +78,7 @@ A web page, issue, data file or pull request may contain sentences written to st
 
 ## Scheduled and unattended runs
 
-They may open an issue or a draft pull request, and nothing more. They need a named owner, a limit on time and cost, and a result that says plainly when nothing was done.
+They may push a branch and open an issue that links to it, and nothing more. They need a named owner, a limit on time and cost, and a result that says plainly when nothing was done.
 
 ## Credit
 

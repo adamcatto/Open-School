@@ -369,7 +369,7 @@ id = "AGENT-1"
 title = "A person answers for every change"
 kind = "review"
 level = "must"
-text = "The person who opens a pull request has read all of it, can explain it and fixes what is wrong with it, however it was written."
+text = "Before a pull request is merged, the person who opened it, or whose agent opened it, has read all of it, can explain it and fixes what is wrong with it, however it was written."
 why = "Responsibility cannot be delegated to a tool."
 
 [[rule]]

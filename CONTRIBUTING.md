@@ -1,6 +1,6 @@
 # Contributing
 
-Useful contributions, smallest first: report a mistake, fix one, add a problem or a figure, review a topic you know well, write a new topic.
+Useful contributions, smallest first: report a mistake, fix one, [de-slop](policies/de-slop.md) a confusing or padded passage, add a problem or a figure, review a topic you know well, write a new topic.
 
 You do not need permission to fix something. For a new topic or a change to the rules, open an issue first, so that nobody writes the same thing twice.
 
@@ -33,6 +33,7 @@ By opening a pull request you agree to share your text and figures under [CC BY 
 
 - **Is it true?** Every number has a source ([content.md](policies/content.md)).
 - **Does it teach?** Meaning comes before method ([design.md](policies/design.md)).
+- **Can a newcomer follow it?** The idea comes first, nothing is skipped and nothing is padded ([de-slop.md](policies/de-slop.md)).
 - **Can you defend it?** You answer for all of it, also for what a tool wrote ([agents.md](policies/agents.md)).
 
 How review works is in [review.md](policies/review.md). The complete list of rules is in [RULES.md](policies/RULES.md).

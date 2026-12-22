@@ -6,6 +6,7 @@ How we decide whether a contribution is good, for people and for agents. The rul
 |---|---|
 | [content.md](content.md) | write or change text, numbers or data |
 | [design.md](design.md) | plan a topic, draw a figure or change a page |
+| [de-slop.md](de-slop.md) | write text, or repair text that is confusing or padded |
 | [review.md](review.md) | review or merge a change |
 | [agents.md](agents.md) | work with an AI agent, or are one |
 | [RULES.md](RULES.md) | want every rule on one page |

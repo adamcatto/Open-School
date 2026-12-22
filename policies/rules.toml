@@ -359,6 +359,22 @@ text = "The writer has looked at every changed page on a narrow screen, in dark 
 why = "Overlaps and cut-off labels pass every automatic check."
 
 [[rule]]
+id = "LEARN-6"
+title = "The idea comes first"
+kind = "review"
+level = "should"
+text = "Each chapter and section opens with its central idea and why it matters. Examples and stories come after it, and the text says what they are there to show."
+why = "A reader who does not know why they are reading about something stops reading."
+
+[[rule]]
+id = "LEARN-7"
+title = "No slop"
+kind = "review"
+level = "should"
+text = "The text gives a newcomer the context for each number, name and step, and has no sentence that could go without loss. The signs of slop are listed in de-slop.md."
+why = "Fluent text hides its gaps from the writer, who fills them without noticing. The reader cannot."
+
+[[rule]]
 id = "REVIEW-1"
 title = "A second reader approves"
 kind = "review"

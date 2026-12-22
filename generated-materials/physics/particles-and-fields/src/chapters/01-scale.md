@@ -69,6 +69,8 @@ Then there are the carriers of forces: the **photon** for electricity, magnetism
 
 {{fig masses wide | The masses on a scale where each step is a factor of ten. They cover at least eleven factors of ten, with a wide gap between neutrinos and everything else. The theory in this booklet accepts these numbers but does not explain them.}}
 
+{@fig:masses} gives masses in electronvolts, a unit of energy. In a hard enough collision, energy of motion becomes the mass of new particles. That is how the heavy ones are made. But how can motion turn into matter, and how much energy does a given mass cost? Such collisions happen at nearly the speed of light, where space, time and energy do not behave as in daily life. {@ch:spacetime} finds the answer.
+
 ## Three questions
 
 A list is not an explanation. This booklet is about three questions behind {@fig:cast}.

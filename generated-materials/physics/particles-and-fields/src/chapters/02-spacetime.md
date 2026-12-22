@@ -6,9 +6,11 @@ title: Space, time and energy
 lede: Nothing outruns light, and everybody measures the same speed for it. From that alone, moving clocks slow down and mass turns out to be energy at rest.
 ---
 
-Time does not pass at the same rate for everyone. A clock that moves past you runs slower than the one on your wrist, and the faster it moves, the slower it runs. The clock is not broken. As you measure it, everything that travels with it slows down in the same way. At everyday speeds the effect is far too small to notice. Near the speed of light, where much of particle physics happens, it is large.
+In {@ch:scale} we met particles that are made by smashing other particles together: the energy of motion becomes the mass of something new. How can motion turn into matter, and how much energy does a given mass cost? This chapter finds the answer. **Mass is a form of energy**, the energy that a thing has when it is at rest. That is what $E = mc^2$ says, and it is why we can give masses in electronvolts.
 
-This chapter shows that slow clocks follow from a single fact about light, and that the same fact ties energy to mass. But first, does it really happen? The evidence is falling on you now.
+The way to that answer leads through time. The particles in these collisions move at nearly the speed of light, and at such speeds time does not pass at the same rate for everyone. A clock that moves past you runs slower than the one on your wrist, and the faster it moves, the slower it runs. The clock is not broken. As you measure it, everything that travels with it slows down in the same way. At everyday speeds the effect is far too small to notice. Once we know how motion changes time and space, the rule for energy and mass follows.
+
+So we begin with clocks. Do moving ones really run slow? The evidence is falling on you now.
 
 ## Muons: clocks that fall from the sky
 
@@ -77,7 +79,7 @@ With $c$ put back, $E^2 = (pc)^2 + (mc^2)^2$. **Mass is what everyone agrees on*
 
 {{fig triangle wide | Left: the equation is Pythagoras, with energy as the long side. Right: energy against momentum. With no mass, the line is straight, as for light. With mass, there is a lowest energy, the energy of just existing: E = m.}}
 
-Read off two cases. At rest, $p=0$, so $E=m$, better known as $E = mc^2$. Without mass, $E=p$, and the thing must move at the speed of light, since speed is $v = p/E$. Photons and gluons do, always.
+Read off two cases. At rest, $p=0$, so $E=m$, better known as $E = mc^2$. This is the price we asked for at the start: to make a new particle of mass $m$, a collision must have at least the energy $mc^2$ to spare. Without mass, $E=p$, and the thing must move at the speed of light, since speed is $v = p/E$. Photons and gluons do, always.
 
 ::: math Where the equations come from
 Put $x = vt$ in {@eq:interval}: a clock moving at $v$ shows $\tau = t\sqrt{1-v^2} = t/\gamma$, as before. Now build a momentum that transforms like position. Take the position $(t,\mathbf x)$ and divide by something all observers agree on, the proper time, then multiply by $m$:

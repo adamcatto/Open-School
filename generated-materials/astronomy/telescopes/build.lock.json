@@ -64,7 +64,7 @@
    "astronomy/telescopes/src/chapters/14-planets.md": "7914f5fd30ae5fba",
    "astronomy/telescopes/src/chapters/15-limits.md": "b3a87df975ed68c4",
    "astronomy/telescopes/src/chapters/16-reference.md": "fb289be5acda8d07",
-   "astronomy/telescopes/src/chapters/17-credits.md": "0f33116c0f6372c7",
+   "astronomy/telescopes/src/chapters/17-credits.md": "8ddf6fccfb136967",
    "astronomy/telescopes/src/code/adaptive_optics.py": "a3153fda126f406b",
    "astronomy/telescopes/src/code/calibrate.py": "456ad8f318ba2c03",
    "astronomy/telescopes/src/code/clean.py": "aebab18adad249cc",
@@ -107,7 +107,7 @@
    "astronomy/telescopes/src/widgets/d_wave.js": "cc6fd31f53dede58"
   },
   "outputs": {
-   "astronomy/telescopes/telescopes.pdf": "a36818215bc7d3d2"
+   "astronomy/telescopes/telescopes.pdf": "927cac0ce862b639"
   }
  },
  "web": {
@@ -175,7 +175,7 @@
    "astronomy/telescopes/src/chapters/14-planets.md": "7914f5fd30ae5fba",
    "astronomy/telescopes/src/chapters/15-limits.md": "b3a87df975ed68c4",
    "astronomy/telescopes/src/chapters/16-reference.md": "fb289be5acda8d07",
-   "astronomy/telescopes/src/chapters/17-credits.md": "0f33116c0f6372c7",
+   "astronomy/telescopes/src/chapters/17-credits.md": "8ddf6fccfb136967",
    "astronomy/telescopes/src/code/adaptive_optics.py": "a3153fda126f406b",
    "astronomy/telescopes/src/code/calibrate.py": "456ad8f318ba2c03",
    "astronomy/telescopes/src/code/clean.py": "aebab18adad249cc",
@@ -225,7 +225,7 @@
    "astronomy/telescopes/web/book.js": "9ba4099b00630e02",
    "astronomy/telescopes/web/cards.js": "4a6183741db61e84",
    "astronomy/telescopes/web/cover.jpg": "a7fb6c81dec149fd",
-   "astronomy/telescopes/web/credits.html": "f6d821b66eafcbb7",
+   "astronomy/telescopes/web/credits.html": "a973590de1675c57",
    "astronomy/telescopes/web/designs.html": "d9a36c130155519b",
    "astronomy/telescopes/web/detectors.html": "a20d5de31a4d7d50",
    "astronomy/telescopes/web/diffraction.html": "7bc594de69e302e2",

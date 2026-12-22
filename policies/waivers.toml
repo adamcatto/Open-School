@@ -1,0 +1,9 @@
+# Accepted exceptions. Each one needs four lines, for example:
+#
+# [[waiver]]
+# rule = "REPO-4"
+# path = "generated-materials/biology/cells/src/data/atlas.npz"
+# reason = "The smallest crop that still shows all four phases."
+# approved_by = "a maintainer's GitHub name"
+#
+# `path` may contain * wildcards. An agent may propose a waiver but not add one (AGENT-3).

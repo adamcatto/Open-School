@@ -1,0 +1,38 @@
+# Contributing
+
+Useful contributions, smallest first: report a mistake, fix one, add a problem or a figure, review a topic you know well, write a new topic.
+
+You do not need permission to fix something. For a new topic or a change to the rules, open an issue first, so that nobody writes the same thing twice.
+
+## Set up once
+
+```bash
+git clone https://github.com/adamcatto/open-school
+cd open-school
+git config core.hooksPath policies/hooks
+```
+
+The last line makes git run the fast checks before each commit. They need Python 3.11 or later and nothing else. To rebuild a topic you also need the tools listed in [the kit](generated-materials/_kit/README.md#requirements).
+
+## Make a change
+
+1. Create a branch.
+2. Edit the source, in `src/`. Never edit `web/`, the PDF or the flashcards: they are built.
+3. Rebuild: `python generated-materials/_kit/build.py <subject>/<topic>`
+4. Look at what you changed, on a narrow screen, in dark mode and in the PDF (LEARN-5).
+5. Check: `python3 policies/check.py`
+6. Open a pull request and fill in the form.
+
+If you cannot run the build, open the pull request anyway and say so. Someone will rebuild it for you.
+
+## What reviewers look for
+
+- **Is it true?** Every number has a source ([content.md](policies/content.md)).
+- **Does it teach?** Meaning comes before method ([design.md](policies/design.md)).
+- **Can you defend it?** You answer for all of it, also for what a tool wrote ([agents.md](policies/agents.md)).
+
+How review works is in [review.md](policies/review.md). The complete list of rules is in [RULES.md](policies/RULES.md).
+
+## With each other
+
+Be kind and specific. Criticise the text, not the writer. Assume that a confusing sentence is the sentence's fault. Beginners' questions are evidence about the material, so thank people for them. Harassment and insults are removed, and so are people who persist. To report a problem privately, contact the repository owner through GitHub.

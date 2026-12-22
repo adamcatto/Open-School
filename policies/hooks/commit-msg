@@ -1,0 +1,3 @@
+#!/bin/sh
+# Checks the message and the author (GIT-1, GIT-2).
+exec python3 "$(git rev-parse --show-toplevel)/policies/check.py" --message "$1"

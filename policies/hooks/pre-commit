@@ -1,0 +1,3 @@
+#!/bin/sh
+# Fast checks before each commit. Enable once with: git config core.hooksPath policies/hooks
+exec python3 "$(git rev-parse --show-toplevel)/policies/check.py"

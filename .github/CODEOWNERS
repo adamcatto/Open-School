@@ -1,0 +1,7 @@
+# Who must approve changes to what.
+*                              @adamcatto
+/policies/                     @adamcatto
+/.github/                      @adamcatto
+/AGENTS.md                     @adamcatto
+/CLAUDE.md                     @adamcatto
+/generated-materials/_kit/     @adamcatto

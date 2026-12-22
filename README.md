@@ -9,8 +9,8 @@ style used in this interface. Tending to the garden is especially important in e
 
 | Subject | Start here |
 |---|---|
-| Astronomy | [Catching Light: how telescopes work](generated-materials/astronomy/telescopes/) as a [PDF](generated-materials/astronomy/telescopes/telescopes.pdf), or as a website with live simulations |
-| Physics | [Everything Ripples: the particles and forces the world is made of](generated-materials/physics/particles-and-fields/) as a [PDF](generated-materials/physics/particles-and-fields/particles-and-fields.pdf), or as a website with live simulations |
+| Astronomy | [Catching Light: How Telescopes Work](generated-materials/astronomy/telescopes/) as a [PDF](generated-materials/astronomy/telescopes/telescopes.pdf), or as a website with live simulations |
+| Physics | [Everything Ripples: Fundamental Particle Physics](generated-materials/physics/particles-and-fields/) as a [PDF](generated-materials/physics/particles-and-fields/particles-and-fields.pdf), or as a website with live simulations |
 
 The full list is in the [catalogue](generated-materials/README.md). GitHub shows the source of web pages, so to read the web editions, clone this repository and run this in its folder:
 
@@ -39,4 +39,4 @@ Use, change and share this material, also commercially, as long as you give cred
 | Data and images from others | their own terms, listed in each topic's `src/data/sources.toml` |
 | Fonts and KaTeX in the kit and in built pages | SIL Open Font License and MIT, with their texts beside the files |
 
-To give credit, name the topic, its authors and Open School, link to this repository and the licence, and say if you changed anything. For example: "Catching Light" by Adam Catto, Open School, CC BY 4.0.
+To give credit, name the topic, its authors and Open School, link to this repository and the licence, and say if you changed anything. For example: "Catching Light: How Telescopes Work" by Adam Catto, Open School, CC BY 4.0.

@@ -9,7 +9,8 @@ python3 generated-materials/_viewer
 It opens your browser at `http://localhost:8765/`. Stop it with Ctrl+C. It needs Python 3.9 or later and nothing else: no build, no packages, no internet. If 8765 is taken by something else, it tries the next ports, up to 20, and prints the address it got. If this viewer is already running, it opens that copy instead of starting another. Add `--port 9000` to use that port only, or `--no-open` to leave the browser alone.
 
 - **Side menu**: parts, chapters and sections, with the one you are reading marked. On a phone it is behind "Contents".
-- **Course switcher** in the top bar, and a front page with all courses.
+- **Landing page** with live pieces of the courses, at `/`.
+- **Course switcher** in the top bar, and a page with all courses, at `/courses/`.
 - **No list to maintain**: a new course appears as soon as its folder exists, and a rebuilt page on the next reload.
 
 Reading progress and recall cards are kept by your browser for this address, so they are separate from those of a page opened as a file, or on another port.
@@ -22,7 +23,7 @@ Content, formatting and layout are in different folders, so that people and agen
 |---|---|---|
 | What a course says | `<subject>/<topic>/src/` | that topic |
 | How text, figures, formulas and cards look | `_kit/` | every topic |
-| Bar, menus, columns, cover, front page, launch command | `_viewer/` | nothing |
+| Bar, menus, columns, cover, landing page, courses page, launch command | `_viewer/` | nothing |
 
 The viewer only reads courses. It never writes to them, and `build.lock.json` does not cover it, so a change here cannot make a course out of date.
 
@@ -40,6 +41,7 @@ This is the whole contract. Change either side of it only together with the othe
 | `web/cover.jpg`, `<topic>.pdf`, `web/review.html` | if they exist |
 | `web/book.js` | it gives links with `data-ch` the class `done` when the chapter was read |
 | `web/style.css` | the looks of the text. It sets no columns and no positions |
+| the pieces named at the top of `landing.py` | one figure, program and recall card for the landing page. A piece that is gone is left out |
 | names in `<main>` | `ch`, `lede`, `secs`, `article`, `wide`, `sn`, `box`, `pn`, `nx`, and on the cover `hero`, `intro`, `contents`, `go`: `viewer.css` places these |
 | `_kit/` | the icon and the Archivo font |
 
@@ -49,6 +51,7 @@ This is the whole contract. Change either side of it only together with the othe
 |---|---|
 | `__main__.py` | the command and the server |
 | `library.py` | finds and reads courses |
-| `pages.py` | HTML of the bar, menu and front page |
+| `pages.py` | HTML of the bar, menu and courses page |
+| `landing.py`, `landing.css`, `landing.js` | the landing page |
 | `viewer.css`, `viewer.js` | layout and behaviour |
 | `test_viewer.py` | tests: `python3 generated-materials/_viewer/test_viewer.py` |

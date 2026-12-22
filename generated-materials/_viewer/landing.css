@@ -1,0 +1,38 @@
+/* The landing page, and the pieces of courses it shows in frames. Colours and the bar come from viewer.css. */
+.l-page{--gap:clamp(56px,8vw,112px);--side:max(24px,calc((100vw - 1240px)/2));font:17px/1.5 var(--v-sans)}
+.l-page *{box-sizing:border-box;min-width:0}.l-page p{margin:0}
+.l-page h1,.l-page h2,.l-page h3{font-family:var(--v-sans);text-wrap:balance;margin:0}
+.l-page h2{font-size:clamp(27px,3.4vw,40px);font-weight:700;line-height:1.08;letter-spacing:-.025em}
+.l-page a{color:inherit;text-decoration-color:var(--v-red);text-underline-offset:3px}
+.l-page iframe{display:block;width:100%;border:0;height:420px;color-scheme:light dark}
+/* headline beside the covers, which share its black ground */
+.l-hero{background:#000;color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:min(calc(100dvh - var(--v-bar)),780px)}
+.l-hero>div{align-self:center;padding:48px 40px 48px var(--side)}
+.l-hero h1{font-size:clamp(36px,4.6vw,62px);font-weight:700;line-height:1.03;letter-spacing:-.035em}
+.l-page .l-hero p{margin-top:22px;font-size:19px;color:#c9cbd4;max-width:30em}
+.l-page .l-hero .l-go{margin-top:30px}.l-hero .l-go a{display:inline-block;background:#fff;color:#000;text-decoration:none;font-weight:600;line-height:48px;padding:0 24px;border-radius:6px}
+.l-hero ul{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.l-hero li{margin:0}.l-hero li a{position:relative;display:flex;align-items:flex-end;height:100%;min-height:340px;overflow:hidden;color:#fff;text-decoration:none}
+.l-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.l-hero li a:hover img{transform:scale(1.03)}
+.l-hero li span{position:relative;width:100%;padding:90px 22px 26px;font-size:15px;line-height:1.4;color:#d5d7de;background:linear-gradient(#0000,#000c 55%)}
+.l-hero li b{display:block;font-size:22px;line-height:1.15;color:#fff;margin-bottom:6px;text-wrap:balance}
+.l-hero li a:focus-visible{outline-color:#fff;outline-offset:-6px}
+/* pieces of courses */
+.l-figure{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 56px;align-items:center;padding:var(--gap) var(--side)}
+.l-page section>div>p{margin-top:14px;max-width:34em}.l-page .l-from{font-size:15px;color:var(--v-mute)}
+.l-pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;padding:0 var(--side) var(--gap)}.l-pair:empty{display:none}
+.l-pair iframe{margin-top:26px}
+/* the parts of each course, in proportion */
+.l-routes{background:var(--v-fill);padding:var(--gap) var(--side)}
+.l-routes h3{font-size:20px;font-weight:650;margin:36px 0 12px}.l-routes h3 a{text-decoration:none}.l-routes a:hover b,.l-routes h3 a:hover{color:var(--v-red)}
+.l-routes ol{list-style:none;display:flex;gap:4px;margin:0;padding:0}.l-routes li{flex:1 1 0;margin:0}
+.l-routes li a{display:block;height:100%;border-top:6px solid var(--v-red);padding:12px 16px 0 0;text-decoration:none}
+.l-routes b{display:block;font-weight:650}.l-routes span{font-size:15px;line-height:1.4;color:var(--v-mute)}
+.l-open{padding:var(--gap) var(--side)}.l-open p{margin-top:16px;max-width:40em}.l-open p:last-child{display:flex;flex-wrap:wrap;gap:10px 28px;font-weight:600}
+@media(max-width:900px){.l-hero{grid-template-columns:minmax(0,1fr);min-height:0}.l-hero>div{padding:44px var(--side) 32px}
+.l-figure,.l-pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.l-page{--side:20px}.l-hero li span{padding:70px 14px 18px;font-size:14px}.l-hero li b{font-size:18px}
+.l-routes ol{display:block}.l-routes li a{border-top:0;border-left:6px solid var(--v-red);padding:8px 0 8px 14px;margin-bottom:4px}}
+@media(prefers-reduced-motion:reduce){.l-hero img{transition:none}}
+/* inside a frame */
+.v-excerpt{overflow:hidden}.v-excerpt main{display:flow-root}.v-excerpt main>*{margin:0}.v-excerpt .w{margin-inline:0}

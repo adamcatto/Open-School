@@ -6,6 +6,8 @@
     python3 policies/check.py --only BUILD-1   one or more rules
     python3 policies/check.py --commits A..B   commits to check (default: those not on origin/main)
     python3 policies/check.py --message FILE   check one commit message (used by the git hook)
+    python3 policies/check.py --branch NAME    branch to check (default: the current one)
+    python3 policies/check.py --pull-request FILE   also check the title and description in FILE
     python3 policies/check.py --json           findings as JSON, for tools
     python3 policies/check.py --write-rules    rebuild RULES.md from rules.toml
 
@@ -34,10 +36,11 @@ def check(rule_id):
 
 class Repo:
     """The files git would commit, read once."""
-    def __init__(self, root, commits=None):
-        self.root, self.commits, self._text = Path(root), commits, {}
+    def __init__(self, root, commits=None, branch=None, pull_request=""):
+        self.root, self.commits, self._text, self.pull_request = Path(root), commits, {}, pull_request
         self.register = tomllib.loads(self.text("policies/rules.toml"))["rule"]
         self.rules = {r["id"]: r for r in self.register}
+        self.branch = branch or self.git("symbolic-ref", "-q", "--short", "HEAD", ok=True).strip()   # empty if detached
 
     def git(self, *a, ok=False):
         r = subprocess.run(["git", "-C", str(self.root), *a], capture_output=True, text=True)
@@ -388,6 +391,9 @@ def people(r, p):
             if hit(p["names"], n) or hit(p["emails"], e): yield f"commit {h}", 0, f"the {role} is a tool: {n} <{e}>"
         for l in body.splitlines():
             if hit(p["lines"], l): yield f"commit {h}", 0, f"credits a tool: {l.strip()[:80]}"
+    for l in r.pull_request.splitlines():
+        m = re.match(r"(?i)\s*co-authored-by:\s*(.*?)\s*<(.*?)>", l)
+        if hit(p["lines"], l) or (m and (hit(p["names"], m[1]) or hit(p["emails"], m[2]))): yield "pull request text", 0, f"credits a tool: {l.strip()[:80]}"
 
 @check("GIT-2")
 def subjects(r, p):
@@ -396,6 +402,14 @@ def subjects(r, p):
         if not 1 <= len(s) <= p["length"]: yield f"commit {h}", 0, f"the subject has {len(s)} characters, 1 to {p['length']} allowed"
         if s.endswith("."): yield f"commit {h}", 0, "the subject ends with a full stop"
         if len(l) > 1 and l[1].strip(): yield f"commit {h}", 0, "the second line must be empty"
+
+@check("GIT-3")
+def branch_name(r, p):
+    b = r.branch
+    if not b or b in p["exempt"]: return
+    if not re.fullmatch(p["shape"], b): yield f"branch {b}", 0, "use two or more lower-case words, joined by - or /"
+    if m := next((m for x in p["tools"] if (m := re.search(x, b, re.I))), None): yield f"branch {b}", 0, f"names a tool: {m[0].strip('/._-')}"
+    if m := next((m for x in p["random"] if (m := re.search(x, b))), None): yield f"branch {b}", 0, f"has a random code near `{m[0]}`"
 
 def rules_page(register):
     out = ["# Rules", "", "Made from [`rules.toml`](rules.toml) by `python3 policies/check.py --write-rules`. Do not edit.", "",
@@ -468,14 +482,15 @@ def run(r, only=None, slow=False):
 def main():
     a = argparse.ArgumentParser(description="Check this repository against policies/rules.toml.")
     a.add_argument("--root", default=HERE.parent); a.add_argument("--only", nargs="+", metavar="ID"); a.add_argument("--slow", action="store_true")
-    a.add_argument("--commits", metavar="A..B"); a.add_argument("--message", metavar="FILE"); a.add_argument("--json", action="store_true"); a.add_argument("--write-rules", action="store_true")
-    o = a.parse_args(); r = Repo(o.root, o.commits)
+    a.add_argument("--commits", metavar="A..B"); a.add_argument("--message", metavar="FILE"); a.add_argument("--branch", metavar="NAME"); a.add_argument("--pull-request", metavar="FILE")
+    a.add_argument("--json", action="store_true"); a.add_argument("--write-rules", action="store_true")
+    o = a.parse_args(); r = Repo(o.root, o.commits, o.branch, Path(o.pull_request).read_text(encoding="utf-8") if o.pull_request else "")
     if o.write_rules: (r.root / "policies/RULES.md").write_text(rules_page(r.register), encoding="utf-8"); print("wrote policies/RULES.md"); return 0
     if o.only and (bad := set(o.only) - CHECKS.keys()): raise RuntimeError(f"no check for {', '.join(sorted(bad))}")
     if o.message:
         who = lambda k: re.match(r"(.*?) <(.*?)>", r.git("var", k)).groups()
         text = "\n".join(l for l in Path(o.message).read_text(encoding="utf-8").split("\n# ---", 1)[0].split("\n") if not l.startswith("#"))
-        r.commits = [("(new)", *who("GIT_AUTHOR_IDENT"), *who("GIT_COMMITTER_IDENT"), text)]; o.only = ["GIT-1", "GIT-2"]
+        r.commits = [("(new)", *who("GIT_AUTHOR_IDENT"), *who("GIT_COMMITTER_IDENT"), text)]; o.only = ["GIT-1", "GIT-2", "GIT-3"]
     found, ran = run(r, o.only, o.slow); bad = [f for f in found if f["level"] == "must"]
     if o.json: print(json.dumps(dict(ok=not bad, checked=sorted(ran), findings=found), indent=1)); return bool(bad)
     fixes = {}

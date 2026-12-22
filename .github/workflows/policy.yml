@@ -1,6 +1,7 @@
 name: Policy
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
   push:
     branches: [main]
 permissions:
@@ -27,9 +28,13 @@ jobs:
           # The new commits. On the first push to a branch, all of them.
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
         run: |
           if git cat-file -e "$BASE^{commit}" 2>/dev/null; then range="$BASE..$HEAD"; else range="$HEAD"; fi
-          python policies/check.py --commits "$range"
+          printf '%s\n\n%s\n' "$TITLE" "$BODY" > "$RUNNER_TEMP/pull-request.txt"
+          python policies/check.py --commits "$range" --branch "$BRANCH" --pull-request "$RUNNER_TEMP/pull-request.txt"
   programs:
     runs-on: ubuntu-latest
     timeout-minutes: 20

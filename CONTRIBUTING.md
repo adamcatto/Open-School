@@ -16,7 +16,7 @@ The last line makes git run the fast checks before each commit. They need Python
 
 ## Make a change
 
-1. Create a branch.
+1. Create a branch named after the change, such as `astronomy/add-pulsar-chapter` (GIT-3).
 2. Edit the source, in `src/`. Never edit `web/`, the PDF or the flashcards: they are built.
 3. Rebuild: `python generated-materials/_kit/build.py <subject>/<topic>`
 4. Look at what you changed, on a narrow screen, in dark mode and in the PDF (LEARN-5).

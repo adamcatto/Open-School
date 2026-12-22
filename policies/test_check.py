@@ -76,6 +76,7 @@ BREAK = {
     "GIT-1": [lambda s: s.commit("Add\n\nCo-authored-by: Claude <noreply@" + "anthropic.com>"), lambda s: s.commit("Add", "--author=Copilot <c@example.org>"),
               lambda s: s.commit("Add\n\nGenerated with [Claude Code](x)")],
     "GIT-2": [lambda s: s.commit("x" * 73), lambda s: s.commit("Add this.")],
+    "GIT-3": [lambda s: s.git("checkout", "-qb", b) for b in ("claude/add-cells", "Add-Cells", "cells", "stoic-hopper-9a8j2t", "fix-1766426593", "codex/add-cells")],
     "POL-1": [lambda s: s.edit("policies/rules.toml", 'id = "REPO-1"', 'id = "REPO-99"'), lambda s: s.write("policies/RULES.md", ""), lambda s: s.write("AGENTS.md", "See REPO-" + "77.")],
     "POL-2": [lambda s: s.write("policies/waivers.toml", '[[waiver]]\nrule = "REPO-4"\npath = "x"\nreason = "r"\napproved_by = "ann"\n'),
               lambda s: s.write("policies/waivers.toml", '[[waiver]]\nrule = "REPO-4"\npath = "x"\n')],
@@ -111,6 +112,16 @@ class Checks(unittest.TestCase):
     def test_people_called_claude_or_devin_may_commit(self):
         s = self.copy("people"); s.commit("Add", "--author=Claude Monet <claude@example.org>"); s.commit("Add", "--author=Devin Booker <d@example.org>")
         self.assertNotIn("GIT-1", {f["rule"] for f in s.failures()})
+
+
+    def test_pull_request_text_credits_no_tool(self):
+        s = self.copy("text"); got = lambda t: [f["rule"] for f in check.run(check.Repo(s.root, pull_request=t))[0]]
+        self.assertEqual(got("Add cells\n\nGenerated with [Claude " + "Code](x)"), ["GIT-1"]); self.assertEqual(got("Add cells\n\nWhy: they were missing."), [])
+
+    def test_descriptive_branches_pass(self):
+        s = self.copy("branches")
+        for b in ("main", "astronomy/add-pulsar-chapter", "fix-figure-4.3", "ann-patch-1", "astronomy/gemini-telescope", "video/h264-encoder"):
+            with self.subTest(branch=b): self.assertEqual(check.run(check.Repo(s.root, branch=b))[0], [])
 
 
 if __name__ == "__main__": unittest.main()

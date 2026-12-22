@@ -7,11 +7,11 @@ spec = importlib.util.spec_from_file_location("viewer_main", Path(__file__).with
 app = importlib.util.module_from_spec(spec); spec.loader.exec_module(app)
 
 PAGE = """<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>{t}</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><title>{t}</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="page.css"></head>
 <body class=""><header class="bar">OLD BAR</header>
 <nav class="toc" id="toc">OLD MENU</nav>
 <main data-ch="x">{b}</main>
-<script src="book.js"></script></body></html>
+<script src="book.js"></script><script src="page.js"></script></body></html>
 """
 CONTENTS = ('<div class="contents"><section><h2>Part A</h2><ol><li><a href="one.html" data-ch="one"><i>1</i><b>First</b><span>x</span></a></li>'
             '<li><a href="two.html" data-ch="two"><i>2</i><b>Second</b><span>x</span></a></li></ol></section></div>')
@@ -38,8 +38,8 @@ class Viewer(unittest.TestCase):
     def test_page_keeps_its_text_and_scripts_but_not_its_old_layout(self):
         s, b = self.get("/maths/knots/one.html"); self.assertEqual(s, 200)
         for x in ('<h2 id="one-s1">', "book.js", "style.css", "viewer.css"): self.assertIn(x, b)
-        for x in ("OLD BAR", "OLD MENU"): self.assertNotIn(x, b)
-        self.assertEqual(b.count('id="toc"'), 1); self.assertEqual(b.count('id="menu"'), 1)
+        for x in ("OLD BAR", "OLD MENU", "page.css", "page.js"): self.assertNotIn(x, b)
+        self.assertEqual(b.count('id="v-side"'), 1)
 
     def test_menu_reaches_chapters_sections_and_other_courses(self):
         b = self.get("/maths/knots/one.html")[1]

@@ -1,19 +1,13 @@
-{ // contents drawer, reading progress, copy buttons, spaced-repetition cards
+{ // chapters marked as read, copy buttons, spaced-repetition cards; the layout is in page.js or the viewer
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const KEY = 'book-' + (document.title.split(', ').pop() || 'x');
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
 const store = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { } };
-const menu = $('#menu'), toc = $('#toc');
-const toggle = v => { toc.classList.toggle('open', v); menu.setAttribute('aria-expanded', toc.classList.contains('open')); };
-menu.onclick = () => toggle();
-document.addEventListener('click', e => { if (!toc.contains(e.target) && e.target !== menu) toggle(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
-const ch = $('main').dataset.ch, bar = $('.pg');
+const ch = $('main').dataset.ch;
 const marks = () => { const r = load().read || {}; $$('[data-ch]').forEach(a => a.tagName === 'A' && a.classList.toggle('done', !!r[a.dataset.ch])); };
 marks();
 addEventListener('scroll', () => {
   const h = document.documentElement, f = h.scrollTop / Math.max(1, h.scrollHeight - innerHeight);
-  if (ch) bar.style.width = 100 * f + '%';
   if (ch && f > .95) { const s = load(); s.read = s.read || {}; if (!s.read[ch]) { s.read[ch] = 1; store(s); marks(); } }
 }, { passive: true });
 $$('.copy').forEach(b => b.onclick = () => navigator.clipboard.writeText($('pre.src', b.closest('.code')).textContent)

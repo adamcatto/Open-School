@@ -1,5 +1,6 @@
-{ // side menu and course switcher; the course's own script (book.js) opens the menu on phones and marks chapters as read
+{ // side menu, course switcher and progress line; the course's own script (book.js) marks chapters as read
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], side = document.querySelector('.v-side'), courses = document.querySelector('.v-courses');
+const button = document.querySelector('.v-menu'), line = document.querySelector('.v-progress');
 document.addEventListener('click', e => { if (!courses.contains(e.target)) courses.open = false; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && courses.open) { courses.open = false; courses.firstElementChild.focus(); } });
 if (side) {
@@ -7,20 +8,24 @@ if (side) {
     const open = b.getAttribute('aria-expanded') !== 'true';
     b.setAttribute('aria-expanded', open); document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
   });
-  const close = () => { side.classList.remove('open'); document.getElementById('menu').setAttribute('aria-expanded', 'false'); };
-  side.addEventListener('click', e => { if (e.target.closest('a')) close(); });
+  const toggle = open => { side.classList.toggle('open', open); button.setAttribute('aria-expanded', open); if (open) reveal(); };
+  button.onclick = () => toggle(!side.classList.contains('open'));
+  side.addEventListener('click', e => { if (e.target.closest('a')) toggle(false); });
+  document.addEventListener('click', e => { if (!side.contains(e.target) && e.target !== button) toggle(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && side.classList.contains('open')) { toggle(false); button.focus(); } });
   const show = el => { const a = el.getBoundingClientRect(), b = side.getBoundingClientRect(); if (a.top < b.top || a.bottom > b.bottom) side.scrollTop += a.top - b.top - b.height / 3; };
   const reveal = () => { const c = side.querySelector('[aria-current=page]'); if (c) show(c); };
-  reveal(); document.getElementById('menu').addEventListener('click', reveal);
+  reveal();
   // mark the section being read
   const links = $$('a[href^="#"]', side), heads = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
   let last = -1, queued = false;
   const mark = () => {
-    queued = false; let i = -1; const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    queued = false; let i = -1; const h = document.documentElement, end = innerHeight + scrollY >= h.scrollHeight - 2;
+    line.style.width = 100 * h.scrollTop / Math.max(1, h.scrollHeight - innerHeight) + '%';
     heads.forEach((h, k) => { if (h && h.getBoundingClientRect().top < (end ? innerHeight : 140)) i = k; });
     if (i === last) return; if (links[last]) links[last].removeAttribute('aria-current');
     if (links[i]) { links[i].setAttribute('aria-current', 'location'); show(links[i]); } last = i;
   };
-  if (links.length) { addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true }); addEventListener('load', mark); mark(); }
+  if (document.querySelector('main').dataset.ch) { addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true }); addEventListener('load', mark); mark(); }
 }
 }

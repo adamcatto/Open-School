@@ -39,6 +39,8 @@ Every other picture, including the star fields, spectra, turbulence and planets,
 
 An AI assistant wrote the text, figures and programs at the direction of Adam Catto. The programs were run, and the output you see is what they printed. No specialist has reviewed the whole text yet. If you find a mistake, please report it in the project's repository.
 
+You may copy, change and share the text and figures if you give credit (Creative Commons Attribution 4.0), and use the programs freely (MIT licence). The observations listed above remain under the terms of their archives.
+
 ## A note on dates
 
 Facts about telescopes being built or commissioned are as of December 2026. Physics has a longer shelf life.

@@ -17,7 +17,7 @@ level = "must"
 text = "The top level holds only the listed entries. Material lives in generated-materials/<subject>/<topic>/."
 why = "A reader or agent can find anything without searching. New top-level folders are a decision, so they need a rule change."
 fix = "Move the file, or add the entry to `top_level` in rules.toml and say why in the pull request."
-top_level = [".gitattributes", ".github", ".gitignore", "AGENTS.md", "CLAUDE.md", "CONTRIBUTING.md", "LICENSE", "README.md", "generated-materials", "policies"]
+top_level = [".gitattributes", ".github", ".gitignore", "AGENTS.md", "CLAUDE.md", "CONTRIBUTING.md", "LICENSE", "LICENSE-CODE", "README.md", "generated-materials", "policies"]
 
 [[rule]]
 id = "REPO-2"
@@ -137,7 +137,7 @@ level = "must"
 text = "src/data/sources.toml has an entry for every data file: either origin, url, licence, credit and changes, or the program that made it."
 why = "Data without an origin cannot be checked, credited or legally shared."
 fix = "Add the entry. If you cannot find the origin, do not add the data."
-licences = ["CC0-1.0", "PDDL-1.0", "CC-BY-3.0", "CC-BY-4.0", "CC-BY-SA-4.0", "MIT", "BSD-3-Clause", "Apache-2.0", "public-domain", "public-archive"]
+licences = ["CC0-1.0", "PDDL-1.0", "CC-BY-3.0", "CC-BY-4.0", "MIT", "BSD-3-Clause", "Apache-2.0", "public-domain", "public-archive"]
 
 [[rule]]
 id = "CODE-1"

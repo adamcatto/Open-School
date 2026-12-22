@@ -2,10 +2,13 @@
  "pdf": {
   "inputs": {
    "_kit/book.js": "9ba4099b00630e02",
-   "_kit/build.py": "5a7107530a14696b",
+   "_kit/build.py": "fce5b1245f296a08",
    "_kit/favicon.svg": "f98cabd10390f362",
    "_kit/fonts/Archivo-Regular.ttf": "cb978000b52ec2ba",
    "_kit/fonts/Archivo-SemiBold.ttf": "d4459072c95733f7",
+   "_kit/fonts/OFL-Archivo.txt": "c3c8402eec0e31dc",
+   "_kit/fonts/OFL-IBMPlexMono.txt": "23b0a9d0c6d3f140",
+   "_kit/fonts/OFL-Spectral.txt": "22ca006c8a0edb51",
    "_kit/fonts/archivo-latin-wght-normal.woff2": "8f704806dbedeaae",
    "_kit/fonts/ibm-plex-mono-latin-400-normal.woff2": "7ced53420784c93c",
    "_kit/fonts/ibm-plex-mono-latin-600-normal.woff2": "cecb8f0bc58b996a",
@@ -61,7 +64,7 @@
    "astronomy/telescopes/src/chapters/14-planets.md": "7914f5fd30ae5fba",
    "astronomy/telescopes/src/chapters/15-limits.md": "b3a87df975ed68c4",
    "astronomy/telescopes/src/chapters/16-reference.md": "fb289be5acda8d07",
-   "astronomy/telescopes/src/chapters/17-credits.md": "42ffc39c54dd3534",
+   "astronomy/telescopes/src/chapters/17-credits.md": "0f33116c0f6372c7",
    "astronomy/telescopes/src/code/adaptive_optics.py": "a3153fda126f406b",
    "astronomy/telescopes/src/code/calibrate.py": "456ad8f318ba2c03",
    "astronomy/telescopes/src/code/clean.py": "aebab18adad249cc",
@@ -104,16 +107,19 @@
    "astronomy/telescopes/src/widgets/d_wave.js": "cc6fd31f53dede58"
   },
   "outputs": {
-   "astronomy/telescopes/telescopes.pdf": "132f09fd76c57c11"
+   "astronomy/telescopes/telescopes.pdf": "a36818215bc7d3d2"
   }
  },
  "web": {
   "inputs": {
    "_kit/book.js": "9ba4099b00630e02",
-   "_kit/build.py": "5a7107530a14696b",
+   "_kit/build.py": "fce5b1245f296a08",
    "_kit/favicon.svg": "f98cabd10390f362",
    "_kit/fonts/Archivo-Regular.ttf": "cb978000b52ec2ba",
    "_kit/fonts/Archivo-SemiBold.ttf": "d4459072c95733f7",
+   "_kit/fonts/OFL-Archivo.txt": "c3c8402eec0e31dc",
+   "_kit/fonts/OFL-IBMPlexMono.txt": "23b0a9d0c6d3f140",
+   "_kit/fonts/OFL-Spectral.txt": "22ca006c8a0edb51",
    "_kit/fonts/archivo-latin-wght-normal.woff2": "8f704806dbedeaae",
    "_kit/fonts/ibm-plex-mono-latin-400-normal.woff2": "7ced53420784c93c",
    "_kit/fonts/ibm-plex-mono-latin-600-normal.woff2": "cecb8f0bc58b996a",
@@ -169,7 +175,7 @@
    "astronomy/telescopes/src/chapters/14-planets.md": "7914f5fd30ae5fba",
    "astronomy/telescopes/src/chapters/15-limits.md": "b3a87df975ed68c4",
    "astronomy/telescopes/src/chapters/16-reference.md": "fb289be5acda8d07",
-   "astronomy/telescopes/src/chapters/17-credits.md": "42ffc39c54dd3534",
+   "astronomy/telescopes/src/chapters/17-credits.md": "0f33116c0f6372c7",
    "astronomy/telescopes/src/code/adaptive_optics.py": "a3153fda126f406b",
    "astronomy/telescopes/src/code/calibrate.py": "456ad8f318ba2c03",
    "astronomy/telescopes/src/code/clean.py": "aebab18adad249cc",
@@ -219,7 +225,7 @@
    "astronomy/telescopes/web/book.js": "9ba4099b00630e02",
    "astronomy/telescopes/web/cards.js": "4a6183741db61e84",
    "astronomy/telescopes/web/cover.jpg": "a7fb6c81dec149fd",
-   "astronomy/telescopes/web/credits.html": "f38c4b622df5c90f",
+   "astronomy/telescopes/web/credits.html": "f6d821b66eafcbb7",
    "astronomy/telescopes/web/designs.html": "d9a36c130155519b",
    "astronomy/telescopes/web/detectors.html": "a20d5de31a4d7d50",
    "astronomy/telescopes/web/diffraction.html": "7bc594de69e302e2",
@@ -354,6 +360,9 @@
    "astronomy/telescopes/web/fig/zernike-p-dark.svg": "4b9793c11576279b",
    "astronomy/telescopes/web/fig/zernike-p.svg": "f01dd06a867c2f37",
    "astronomy/telescopes/web/flaws.html": "a699f9c22d1dc6a2",
+   "astronomy/telescopes/web/fonts/OFL-Archivo.txt": "c3c8402eec0e31dc",
+   "astronomy/telescopes/web/fonts/OFL-IBMPlexMono.txt": "23b0a9d0c6d3f140",
+   "astronomy/telescopes/web/fonts/OFL-Spectral.txt": "22ca006c8a0edb51",
    "astronomy/telescopes/web/fonts/archivo-latin-wght-normal.woff2": "8f704806dbedeaae",
    "astronomy/telescopes/web/fonts/ibm-plex-mono-latin-400-normal.woff2": "7ced53420784c93c",
    "astronomy/telescopes/web/fonts/ibm-plex-mono-latin-600-normal.woff2": "cecb8f0bc58b996a",

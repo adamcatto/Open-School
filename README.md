@@ -17,3 +17,16 @@ The full list is in the [catalogue](generated-materials/README.md). GitHub shows
 3. Before you push, run `python3 policies/check.py`.
 
 All rules, the reasons for them and the code that enforces them are in [`policies/`](policies/README.md).
+
+## Licence
+
+Use, change and share this material, also commercially, as long as you give credit.
+
+| What | Licence |
+|---|---|
+| Text, figures, flashcards, built pages and PDFs, and everything not listed below | [CC BY 4.0](LICENSE) |
+| Code: programs in the text and in `src/`, the build kit, the policy checker, scripts and styles in built pages | [MIT](LICENSE-CODE) |
+| Data and images from others | their own terms, listed in each topic's `src/data/sources.toml` |
+| Fonts and KaTeX in the kit and in built pages | SIL Open Font License and MIT, with their texts beside the files |
+
+To give credit, name the topic, its authors and Open School, link to this repository and the licence, and say if you changed anything. For example: "Catching Light" by Adam Catto, Open School, CC BY 4.0.

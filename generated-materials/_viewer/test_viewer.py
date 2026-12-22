@@ -1,5 +1,6 @@
 """Tests for the viewer, on two small made-up courses: python3 generated-materials/_viewer/test_viewer.py"""
-import contextlib, importlib.util, io, json, tempfile, unittest
+import contextlib, importlib.util, io, json, socket, tempfile, threading, unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import library
 
@@ -57,6 +58,54 @@ class Viewer(unittest.TestCase):
     def test_only_built_files_are_served(self):
         self.assertEqual(self.get("/maths/knots/style.css")[0], 200)
         for p in ("/maths/knots/../src/book.json", "/maths/knots//etc/passwd", "/maths/knots/nope.html", "/_viewer/library.py", "/nope"): self.assertEqual(self.get(p)[0], 404, p)
+
+
+class Ports(unittest.TestCase):
+    def consecutive_free(self, n=3):
+        for start in range(20000, 40000):
+            held = []
+            try:
+                for p in range(start, start + n):
+                    s = socket.socket(); s.bind(("127.0.0.1", p)); held.append(s)
+                return start
+            except OSError: pass
+            finally:
+                for s in held: s.close()
+        self.fail("no free ports")
+
+    def occupy(self, port, handler):
+        server = ThreadingHTTPServer(("127.0.0.1", port), handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.shutdown); self.addCleanup(server.server_close)
+        return server
+
+    def other(self):
+        class Other(BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200); self.send_header("Content-Type", "text/plain"); self.end_headers(); self.wfile.write(b"no")
+            def log_message(self, *a): pass
+        return Other
+
+    def test_free_port_is_used(self):
+        start = self.consecutive_free(1); port, server = app.open_server(start)
+        self.addCleanup(server.server_close); self.assertEqual(port, start); self.assertIsNotNone(server)
+
+    def test_busy_default_moves_to_the_next_port(self):
+        start = self.consecutive_free(); self.occupy(start, self.other())
+        port, server = app.open_server(start, 3)
+        self.addCleanup(server.server_close); self.assertEqual(port, start + 1)
+
+    def test_asked_port_stays_put(self):
+        start = self.consecutive_free(); self.occupy(start, self.other())
+        with self.assertRaises(OSError): app.open_server(start, 1)
+
+    def test_running_viewer_is_reused(self):
+        start = self.consecutive_free(); self.occupy(start, app.Handler)
+        self.assertEqual(app.open_server(start, 3), (start, None))
+
+    def test_running_viewer_on_a_later_port_is_reused(self):
+        start = self.consecutive_free(); self.occupy(start, self.other()); self.occupy(start + 1, app.Handler)
+        self.assertEqual(app.open_server(start, 3), (start + 1, None))
 
 
 if __name__ == "__main__": unittest.main()

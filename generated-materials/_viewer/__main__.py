@@ -3,6 +3,7 @@
     python3 generated-materials/_viewer [--port 8765] [--no-open]
 
 Needs Python 3.9 or later and nothing else. Stop it with Ctrl+C.
+If 8765 is taken, the next free port is used, unless --port asked for one.
 """
 import argparse, mimetypes, sys, threading, urllib.request, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -14,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 OWN = {"viewer.css": HERE / "viewer.css", "viewer.js": HERE / "viewer.js",
        "favicon.svg": library.ROOT / "_kit/favicon.svg", "font.woff2": library.ROOT / "_kit/fonts/archivo-latin-wght-normal.woff2"}
 TYPES = {".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".html": "text/html"}
+HOST, FIRST, TRIES = "127.0.0.1", 8765, 20
 
 
 def answer(path):
@@ -66,17 +68,38 @@ def already_running(url):
     except OSError: return False
 
 
+def open_server(start, tries=1):
+    """(port, server) on the first free port from start, looking at `tries` ports.
+
+    The server is None when this viewer is already listening on that port.
+    Raises OSError if none of those ports can be used.
+    """
+    last = None
+    for port in range(start, min(start + tries, 65536)):
+        try: return port, Server((HOST, port), Handler)
+        except OSError as e:
+            last = e
+            if already_running(f"http://{HOST}:{port}/"): return port, None
+    raise last or OSError("no port in range")
+
+
 def main():
     a = argparse.ArgumentParser(prog="python3 generated-materials/_viewer", description=__doc__.split("\n")[0])
-    a.add_argument("--port", type=int, default=8765); a.add_argument("--no-open", action="store_true", help="do not open a browser")
-    a = a.parse_args(); url = f"http://localhost:{a.port}/"
-    try: server = Server(("127.0.0.1", a.port), Handler)
+    a.add_argument("--port", type=int, help="use this port only (default: 8765, or the next free port)")
+    a.add_argument("--no-open", action="store_true", help="do not open a browser")
+    a = a.parse_args(); start = FIRST if a.port is None else a.port
+    if not 1 <= start <= 65535: sys.exit(f"Port {start} is not a valid port number")
+    try: port, server = open_server(start, 1 if a.port is not None else TRIES)
     except OSError as e:
-        if not already_running(f"http://127.0.0.1:{a.port}/"): sys.exit(f"Port {a.port} is not available ({e.strerror}). Try --port {a.port + 1}")
+        if a.port is not None: sys.exit(f"Port {start} is not available ({e.strerror}). Try --port {start + 1}")
+        sys.exit(f"No free port from {start} to {min(start + TRIES, 65536) - 1} ({e.strerror})")
+    url = f"http://localhost:{port}/"
+    if server is None:
         print(f"The viewer is already running at {url}")
         if not a.no_open: webbrowser.open(url)
         return
-    print(f"Open School is at {url}  (Ctrl+C stops it)", flush=True)
+    if port != start: print(f"Port {start} is in use. Open School is at {url}  (Ctrl+C stops it)", flush=True)
+    else: print(f"Open School is at {url}  (Ctrl+C stops it)", flush=True)
     for c in library.courses(): print(f"  {c.title}: " + (url.rstrip("/") + c.url if c.built else "not built yet"), flush=True)
     if not a.no_open: threading.Timer(.3, webbrowser.open, [url]).start()
     try: server.serve_forever()

@@ -4,7 +4,7 @@ A topic should take a motivated beginner to working expertise. These guidelines 
 
 ## Teaching
 
-**Go in this order** (LEARN-2): a question worth asking, the idea in plain words, a picture, the formula, a program, a problem. Each step should make the next one feel obvious.
+**Go in this order** (LEARN-2): a question worth asking, the idea in plain words, a picture, the formula, a program, a problem. Each step should make the next one feel obvious. The question is the one that the chapter answers, so that the reader knows from the first paragraph what it is about (LEARN-6).
 
 **One new idea at a time.** If a paragraph needs two new terms, split it. If a chapter needs an "advanced" box in every section, it is two chapters.
 

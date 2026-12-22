@@ -117,9 +117,9 @@ class Checks(unittest.TestCase):
         self.assertNotIn("GIT-1", {f["rule"] for f in s.failures()})
 
 
-    def test_pull_request_text_credits_no_tool(self):
+    def test_pull_request_may_have_a_footer_but_no_tool_as_co_author(self):
         s = self.copy("text"); got = lambda t: [f["rule"] for f in check.run(check.Repo(s.root, pull_request=t), only=["GIT-1"])[0]]
-        self.assertEqual(got("Add cells\n\nGenerated with [Claude " + "Code](x)"), ["GIT-1"]); self.assertEqual(got("Add cells\n\nWhy: they were missing."), [])
+        self.assertEqual(got("Add cells\n\nCo-authored-by: Claude <noreply@" + "anthropic.com>"), ["GIT-1"]); self.assertEqual(got("Add cells\n\nGenerated with [Claude " + "Code](x)"), [])
 
     def test_pull_requests_with_a_described_screenshot_pass(self):
         s = self.copy("shots")

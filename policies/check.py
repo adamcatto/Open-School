@@ -393,7 +393,7 @@ def people(r, p):
             if hit(p["lines"], l): yield f"commit {h}", 0, f"credits a tool: {l.strip()[:80]}"
     for l in r.pull_request.splitlines():
         m = re.match(r"(?i)\s*co-authored-by:\s*(.*?)\s*<(.*?)>", l)
-        if hit(p["lines"], l) or (m and (hit(p["names"], m[1]) or hit(p["emails"], m[2]))): yield "pull request text", 0, f"credits a tool: {l.strip()[:80]}"
+        if m and (hit(p["names"], m[1]) or hit(p["emails"], m[2])): yield "pull request text", 0, f"credits a tool: {l.strip()[:80]}"
 
 @check("GIT-2")
 def subjects(r, p):

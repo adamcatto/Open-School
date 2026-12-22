@@ -1,0 +1,54 @@
+from _c import *
+import running as R
+rng = np.random.default_rng(1)
+# --- loops
+f = fig(6.5, 1.95); ax = flat(f, [0, 0, 1, 1], (0, 13), (0, 3.6)); t = np.linspace(0, 2 * np.pi, 100)
+wavy(ax, (.2, 2.2), (1.3, 2.2), n=4, amp=.1); line(ax, 2 + .7 * np.cos(t), 2.2 + .7 * np.sin(t), BLUE, 1.7); wavy(ax, (2.7, 2.2), (3.8, 2.2), n=4, amp=.1); ctr(ax, 2, 2.2, "k"); ctr(ax, 2, .75, "the vacuum hides charge")
+fermion(ax, (4.6, 1.7), (5.5, 1.7)); fermion(ax, (5.5, 1.7), (7.3, 1.7)); fermion(ax, (7.3, 1.7), (8.2, 1.7)); arcwave(ax, (6.4, 1.7), .9, 0, 180, n=9, amp=.09); ctr(ax, 6.4, 2.95, "k"); ctr(ax, 6.4, .75, "changes the mass")
+wavy(ax, (11, 3.5), (11, 2.7), n=3, amp=.1); fermion(ax, (9.3, 1.2), (11, 2.7)); fermion(ax, (11, 2.7), (12.7, 1.2)); wavy(ax, (9.95, 1.77), (12.05, 1.77), n=7, amp=.1); ctr(ax, 11, 1.38, "k"); ctr(ax, 11, .75, "changes the magnetism"); save(f, "loops")
+# --- screening
+f = fig(6.5, 2.8); ax = flat(f, [0, 0, .42, .92], (-3, 3), (-3, 3), "Pairs turn towards the charge"); ax.add_patch(plt.Circle((0, 0), .42, color=INK)); ctr(ax, 0, 0, "−", color=PAPER, fontsize=13)
+pts = []
+while len(pts) < 34:
+    p = rng.uniform(-2.8, 2.8, 2)
+    if np.hypot(*p) > .95 and np.hypot(*p) < 3 and all(np.hypot(*(p - q)) > .75 for q in pts): pts.append(p)
+for p in pts:
+    r = np.hypot(*p); d = -p / r; w = rng.normal(0, .12 * r**1.4); d = np.array([d[0] * np.cos(w) - d[1] * np.sin(w), d[0] * np.sin(w) + d[1] * np.cos(w)]); e, q = p - .17 * d, p + .17 * d
+    ax.add_patch(plt.Circle(e, .15, color=BLUE)); ax.add_patch(plt.Circle(q, .15, fc=PAPER, ec=INK, lw=.8)); ctr(ax, *e, "−", color=PAPER, fontsize=7); ctr(ax, *q, "+", fontsize=7)
+ax = f.add_axes([.54, .18, .44, .75]); Q = np.logspace(-3.5, 3, 200); y = [R.alpha_em_leptons(q) if q > 1e-3 else 137.036 for q in Q]; line(ax, Q, 1 / np.maximum.accumulate(1 / np.array(y)), GOLD, 2.2); ax.set_xscale("log"); ax.set_ylim(130.5, 138.4); ax.invert_yaxis(); ax.set_xlabel("energy of the probe (GeV)"); ax.set_ylabel("1/α   (stronger ↑)"); ax.set_xticks([1e-3, 1, 1e3]); ax.set_xticklabels(["0.001", "1", "1,000"])
+for m, n in ((.000511, "electron"), (.1057, "muon"), (1.777, "tau")): ax.plot([m, m], [138.4, 137.9], color=INK, lw=1.2); label(ax, m * 1.25, 138.1, n, fontsize=8, va="center")
+save(f, "screen")
+# --- muon g-2
+f = fig(6.5, 3.0); ax = f.add_axes([.27, .47, .7, .5]); from scipy import constants
+al = 1 / 137.035999177; rows = [("one photon (Schwinger)", al / (2 * np.pi), EM), ("more photons and leptons", 116584718.8e-11 - al / (2 * np.pi), EM), ("quarks and gluons", 7159e-11, STRONG), ("W, Z and Higgs", 154.4e-11, WEAK), ("uncertainty of theory", 62e-11, MUTE), ("uncertainty of experiment", 14.5e-11, MUTE)]
+for i, (n, v, c) in enumerate(rows): ax.barh([-i], [np.log10(v) + 11], .62, color=c); label(ax, -.12, -i, n, ha="right", va="center", clip_on=False); print("g2", n, v)
+ax.set_yticks([]); ax.spines["left"].set_visible(False); ax.set_xlim(0, 9); ax.set_xticks(range(0, 9, 2)); ax.set_xticklabels(["10⁻¹¹", "10⁻⁹", "10⁻⁷", "10⁻⁵", "10⁻³"])
+ax = f.add_axes([.27, .13, .7, .2]); ax.errorbar([-38], [1], xerr=[62], fmt="o", color=BLUE, ms=5, lw=1.6); ax.errorbar([0.], [0], xerr=[14.5], fmt="s", color=RED, ms=5, lw=1.6); label(ax, -210, 1, "theory 2025", ha="right", va="center", clip_on=False, color=BLUE); label(ax, -210, 0, "measured 2025", ha="right", va="center", clip_on=False, color=RED); ax.set_yticks([]); ax.set_ylim(-.7, 1.7); ax.set_xlim(-200, 200); ax.spines["left"].set_visible(False); ax.set_xlabel("difference from the measured value (in 10⁻¹¹)"); save(f, "gminus")
+# --- block spins, Swendsen-Wang
+from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+n = 486; idx = np.arange(n * n).reshape(n, n); Tc = 2 / np.log(1 + np.sqrt(2))
+def sample(T, sweeps):
+    s = rng.choice([-1, 1], (n, n)) if T > Tc else np.ones((n, n), int); p = 1 - np.exp(-2 / T)
+    for _ in range(sweeps):
+        I, J = [], []
+        for d in (0, 1): m = (s == np.roll(s, -1, d)) & (rng.random((n, n)) < p); I.append(idx[m]); J.append(np.roll(idx, -1, d)[m])
+        I, J = np.concatenate(I), np.concatenate(J); k, lab = connected_components(coo_matrix((np.ones(len(I), bool), (I, J)), (n * n,) * 2), directed=False); s = rng.choice([-1, 1], k)[lab].reshape(n, n)
+    return s if s.sum() > 0 else -s
+f = fig(6.5, 4.9)
+for j, (T, t) in enumerate(((.985 * Tc, "1.5% too cold"), (Tc, "special"), (1.03 * Tc, "3% too hot"))):
+    s = sample(T, 60)
+    for i in range(4):
+        w = 54; ax = bare(f.add_axes([.12 + i * .222, .655 - j * .325, .214, .3]), ["original", "blocks of 3", "blocks of 9", "blocks of 27"][i] if j == 0 else None); q = s
+        for _ in range(i): q = np.sign(q.reshape(len(q) // 3, 3, -1, 3).sum((1, 3)))
+        m = min(w, len(q)); ax.imshow(q[:m, :m], cmap=plt.matplotlib.colors.ListedColormap([FILL, INK]), vmin=-1, vmax=1)
+    f.text(.105, .805 - j * .325, t, ha="right", va="center", fontsize=8.5, color=INK)
+save(f, "blocks")
+# --- running lines to unification
+f = fig(6.5, 2.9); i0 = np.array([59.01, 29.59, 8.47]); L = np.linspace(2, 18, 300); l0 = np.log10(91.19); sm, ss = np.array([41/10, -19/6, -7]), np.array([33/5, 1, -3])
+for j, (t, M) in enumerate((("only known particles", 99), ("with partners at 1 TeV", 3.))):
+    ax = f.add_axes([.07 + j * .48, .16, .42, .75]); ax.set_title(t, fontweight="normal", fontsize=8.5)
+    for b, bs, a, c, n in zip(sm, ss, i0, (GOLD, TEAL, RED), ("hypercharge", "weak", "strong")):
+        y = a - np.log(10) / (2 * np.pi) * (b * (np.minimum(L, M) - l0) + bs * np.maximum(L - M, 0)); line(ax, L, y, c, 2); k = np.argmin(abs(L - 6)); label(ax, 6 if n != "strong" else 6.4, y[k] + {"hypercharge": 3, "weak": 3.2, "strong": -6.5}[n], n, color=c)
+    ax.set_ylim(0, 65); ax.set_xlim(2, 18); ax.set_xlabel("energy (GeV)"); ax.set_xticks([4, 8, 12, 16]); ax.set_xticklabels(["10⁴", "10⁸", "10¹²", "10¹⁶"])
+    if not j: ax.set_ylabel("1 / strength"); 
+save(f, "unify-p")

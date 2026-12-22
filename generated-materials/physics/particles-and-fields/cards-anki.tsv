@@ -1,0 +1,115 @@
+#separator:tab
+#html:true
+#tags column:3
+What did alpha particles bouncing back from metal foil show?	The atom’s positive charge and nearly all its mass sit in a tiny nucleus, not spread through the atom.	particles-and-fields::scale
+What energy do you need to see details of size d?	About ħc/d, with ħc = 197 MeV fm. Smaller details need more energy.	particles-and-fields::scale
+Roughly how large is a nucleus compared with its atom?	A few fm against about 100,000 fm: a pea in a stadium.	particles-and-fields::scale
+What are a proton and a neutron made of?	Quarks: up-up-down and up-down-down, held together by gluons.	particles-and-fields::scale
+What distinguishes the three families of matter particles?	Only their masses (and how they mix). Charges and forces are the same.	particles-and-fields::scale
+How much of the proton’s mass is the mass of its quarks?	About 1%: 9 of 938 MeV.	particles-and-fields::scale
+What experimental fact is special relativity built on?	Light in empty space has the same speed for every observer, however they move.	particles-and-fields::spacetime
+What is the stretch factor γ, and what does it do?	γ = 1/√(1 − v²/c²). Moving clocks run slow, and moving particles live longer, by this factor.	particles-and-fields::spacetime
+How are energy, momentum and mass related (c = 1)?	E² = p² + m². At rest E = m; with no mass, E = p and the speed is that of light.	particles-and-fields::spacetime
+What is the invariant mass of a group of particles, and why is it useful?	√((ΣE)² − (Σp)²). All observers agree on it, and it equals the mass of the parent that decayed into them.	particles-and-fields::spacetime
+Why must forces be carried by fields and not act instantly at a distance?	“At the same instant” differs between observers, so influence can only pass from point to neighbouring point, at most at light speed.	particles-and-fields::spacetime
+What is the action of a path?	The sum over time of the Lagrangian, kinetic minus potential energy.	particles-and-fields::action
+Which path does a classical object take?	The one for which the action is stationary: small changes of the path do not change it.	particles-and-fields::action
+What do the Euler–Lagrange equations give for L = ½mẋ² − V(x)?	Newton’s law, mass times acceleration equals −dV/dx.	particles-and-fields::action
+What does Noether’s theorem say?	Each continuous symmetry of the action gives a quantity that is conserved.	particles-and-fields::action
+Which symmetries give momentum, energy and angular momentum?	Sameness of the laws under shifts in space, shifts in time, and rotations.	particles-and-fields::action
+How do you make sure that a law is the same for all observers?	Build its Lagrangian only from quantities on which all observers agree.	particles-and-fields::action
+What are the three rules of quantum mechanics?	Each way something can happen has an arrow (amplitude). Add the arrows of ways that nothing can tell apart. The probability is the squared length of the sum.	particles-and-fields::quantum
+Why does detecting which slit an electron used destroy the stripes?	The two ways now leave different records, so their probabilities add, not their arrows, and nothing can cancel.	particles-and-fields::quantum
+In the path integral, what is the direction (phase) of a path’s arrow?	The action of the path divided by ħ.	particles-and-fields::quantum
+Why do large objects follow the path of stationary action?	Their action is enormous compared with ħ, so arrows of neighbouring paths spin and cancel, except where the action is flat.	particles-and-fields::quantum
+What are energy and momentum, in terms of a wave?	E = ħω and p = ħk: how fast the phase turns in time and along space.	particles-and-fields::quantum
+Why does the electron in hydrogen not fall onto the proton?	Squeezing it into a smaller space raises its momentum, and so its energy, by the uncertainty principle.	particles-and-fields::quantum
+What are the allowed energies of a quantum spring of frequency ω?	ħω(n + ½): equal steps, and a lowest energy that is not zero.	particles-and-fields::quantum
+What does going to imaginary time do to the path integral?	The spinning arrow exp(iS/ħ) becomes a positive weight exp(−S_E/ħ), so paths can be sampled at random by computer.	particles-and-fields::quantum
+What is a field?	A quantity with a value at every point of space, which changes in time and passes influence from point to neighbouring point.	particles-and-fields::fields
+In the row of springs, what is the mass of the particle?	The strength of the spring that ties the field to zero. It sets the lowest frequency, ω = m.	particles-and-fields::fields
+Which equation links frequency and wave number of a free field, and what does it become with E = ħω, p = ħk?	ω² = k² + m², which is E² = p² + m².	particles-and-fields::fields
+What is a particle, in quantum field theory?	One step of energy ħω in one wave of a field, carrying momentum ħk.	particles-and-fields::fields
+Why are all electrons exactly alike?	They are excitations of one and the same field.	particles-and-fields::fields
+What is the vacuum?	The lowest energy state of all fields. No particles, but every wave of the field still has its zero-point jitter.	particles-and-fields::fields
+What sets the reach of a force?	The mass of its carrier: reach = ħ/(mc). Massless carriers give unlimited reach, with a 1/r potential.	particles-and-fields::forces
+Why is the weak force weak at low energy?	Its carriers are heavy (80 and 91 GeV), so its reach is only about 0.002 fm.	particles-and-fields::forces
+In a Feynman diagram, what factors do a corner and an internal line stand for?	A corner: the coupling strength. An internal line: 1/(q² − m²), the propagator.	particles-and-fields::forces
+What is a virtual particle?	A disturbance of a field between two corners of a diagram, with q² ≠ m². It never appears in a detector.	particles-and-fields::forces
+Why does perturbation theory work so well for electricity?	Each further photon costs a factor of about α = 1/137.	particles-and-fields::forces
+What is a cross-section?	The effective target area of a particle for a given reaction. Rate = beam intensity × cross-section.	particles-and-fields::forces
+How is the lifetime of a very short-lived particle measured?	From the width of its peak: τ = ħ/Γ.	particles-and-fields::forces
+What happens to the amplitude of a spin-½ particle after a turn of 360°?	It changes sign. It takes 720° to come back.	particles-and-fields::dirac
+What spins do matter particles, force carriers and the Higgs boson have?	½, 1 and 0.	particles-and-fields::dirac
+Why can two fermions not be in the same state?	Swapping them changes the sign of the amplitude; for equal states it would equal minus itself, so it is zero.	particles-and-fields::dirac
+What was Dirac looking for, and what did he find besides?	An equation linear in energy and momentum whose square gives E² = p² + m². It came with spin ½ and antimatter.	particles-and-fields::dirac
+Why must every particle have an antiparticle?	Quantum particles leak outside the light cone, where the time order depends on the observer. A particle going from A to B for one is an opposite charge going from B to A for another.	particles-and-fields::dirac
+What does “left-handed” mean for a particle, and when do all observers agree on it?	Its spin points against its direction of flight. All agree only if it is massless, because then it cannot be overtaken.	particles-and-fields::dirac
+What does a mass term do to the left- and right-handed parts of a matter field?	It joins them: it turns left-handed into right-handed and back.	particles-and-fields::dirac
+How do we know that quarks come in three colours, from e⁺e⁻ collisions?	The rate into quarks, compared with muons, is three times the sum of the squared quark charges.	particles-and-fields::dirac
+What is renormalisation?	Writing predictions in terms of measured quantities, so that the unknown physics at very small distances drops out.	particles-and-fields::loops
+How does the strength of electricity change with energy, and why?	It grows (1/137 at rest, about 1/128 at the Z mass). Virtual pairs screen the charge, and at high energy you probe inside the screen.	particles-and-fields::loops
+How does the strong coupling change with energy?	It falls: about 0.31 at 1.8 GeV, 0.118 at the Z mass, 0.09 at 1 TeV.	particles-and-fields::loops
+What did Schwinger’s one-loop calculation give for (g − 2)/2?	α/2π = 0.00116, the same for electron and muon.	particles-and-fields::loops
+What does the renormalisation group do?	It blurs out small-scale detail step by step and follows how the numbers in the laws change.	particles-and-fields::loops
+How strongly does a term with units of energy^d in the Lagrangian act at energy E, far below its scale Λ?	As (E/Λ)^(d−4). For d &gt; 4 it fades at low energy.	particles-and-fields::loops
+What is an effective field theory?	A theory that is valid up to some energy and absorbs what lies beyond in a few measured numbers.	particles-and-fields::loops
+What is the difference between a global and a local (gauge) phase symmetry?	Global: all arrows turn by the same angle. Local: by a different angle at each point and time.	particles-and-fields::gauge
+What does the field A do in gauge theory?	It records how the zeros of phase at neighbouring points relate, so that arrows at different places can be compared.	particles-and-fields::gauge
+Write the covariant derivative of a field with charge q.	D_μψ = (∂_μ − iqA_μ)ψ.	particles-and-fields::gauge
+How is the field strength F related to the potential A, geometrically?	F is the turn an arrow gets when carried round a small loop, per charge and area. It does not depend on the choice of zeros.	particles-and-fields::gauge
+Why must the photon be massless?	A mass term A_μA^μ changes under a gauge change, so it is forbidden.	particles-and-fields::gauge
+What does the Aharonov–Bohm effect show?	Electrons are affected by a magnetic field that they never touch, through the phase around a loop that encloses it.	particles-and-fields::gauge
+What is new in a gauge theory where the order of turns matters?	The carriers carry the charge themselves, so they interact with each other.	particles-and-fields::colour
+How many gluons are there, and why?	Eight: the number of independent small turns in SU(3), the 3×3 matrices with U†U = 1 and determinant 1.	particles-and-fields::colour
+What combinations of quarks are found as free particles?	Only white (colourless) ones: quark–antiquark, three quarks, and rarer combinations.	particles-and-fields::colour
+What is asymptotic freedom?	The strong coupling shrinks as the energy rises (or the distance falls), because gluon loops strengthen colour at a distance more than quark loops hide it.	particles-and-fields::colour
+What does “confinement” mean, and what is the evidence from lattice calculations?	Quarks and gluons are never seen alone. The energy of a quark–antiquark pair rises in proportion to their distance.	particles-and-fields::colour
+What is a jet?	A spray of particles along the direction of an energetic quark or gluon, made as its colour tube snaps again and again.	particles-and-fields::colour
+Where does most of the proton’s mass come from?	The energy of moving quarks and of the gluon field. The quark masses give about 1%.	particles-and-fields::colour
+What sets the scale of the proton’s mass, if QCD’s coupling is a pure number?	The energy at which the running coupling becomes strong, Λ_QCD, a few hundred MeV.	particles-and-fields::colour
+What does “spontaneously broken symmetry” mean?	The laws have a symmetry, but the lowest-energy state does not: it has picked one of many equal options.	particles-and-fields::higgs
+What two kinds of ripple does the field in a hat-shaped energy have?	Around the ring: massless (Goldstone). Up the wall: massive (the Higgs boson).	particles-and-fields::higgs
+How does a gauge carrier get a mass from the Higgs field?	The kinetic term |Dφ|² with a constant φ = v/√2 contains ½g²v²A², a mass term, with m = gv. (For the W it is ½gv.)	particles-and-fields::higgs
+What happens to the massless ripple around the ring in a gauge theory?	It becomes the third polarisation of the now massive carrier.	particles-and-fields::higgs
+Why does the photon stay massless?	Its generator, electric charge, leaves the vacuum’s direction unchanged.	particles-and-fields::higgs
+How are the masses of W and Z related?	m_W = m_Z cos θ_W.	particles-and-fields::higgs
+How is the mass of a matter particle related to the Higgs field?	m = yv/√2, where y is the strength with which it couples to the Higgs field.	particles-and-fields::higgs
+What does the theory predict about the Higgs boson’s coupling to different particles?	It is proportional to their mass (mass squared for W and Z in the usual convention).	particles-and-fields::higgs
+What are the gauge freedoms of the Standard Model and their carriers?	SU(3) colour with 8 gluons, SU(2) weak with 3 carriers, U(1) hypercharge with 1. After the Higgs field acts: W⁺, W⁻, Z and the photon.	particles-and-fields::sm
+How is electric charge built from weak charge and hypercharge?	Q = T₃ + Y.	particles-and-fields::sm
+How do left- and right-handed matter differ in the Standard Model?	Left-handed particles come in weak pairs; right-handed ones do not feel the W at all.	particles-and-fields::sm
+What can the weak force do that no other force can?	Change one kind of quark or lepton into another, by giving off or absorbing a W.	particles-and-fields::sm
+What did Wu’s experiment show?	The weak force is not mirror-symmetric: cobalt nuclei emit electrons mostly against their spin.	particles-and-fields::sm
+How does the lifetime of a particle that decays weakly depend on its mass?	Roughly as 1/m⁵, for energies far below the W mass.	particles-and-fields::sm
+What is a gauge anomaly, and why must it cancel?	A gauge symmetry of the action that the quantum theory cannot keep. Charge would not be conserved and the theory would contradict itself.	particles-and-fields::sm
+What cancels the anomalies of the leptons?	Those of the quarks, with exactly three colours.	particles-and-fields::sm
+Roughly how many numbers must be measured to fix the Standard Model?	19, plus seven or more for neutrino masses and mixing.	particles-and-fields::sm
+Which layers does a muon cross in a collider detector, and what does a photon leave?	A muon crosses all layers and is seen in the outermost chambers. A photon leaves no track, only a shower in the first calorimeter.	particles-and-fields::evidence
+How is the momentum of a charged particle measured?	From the bend of its track in a magnetic field: p [GeV] = 0.3 B [T] R [m].	particles-and-fields::evidence
+How does a detector “see” a neutrino?	As momentum missing across the beam.	particles-and-fields::evidence
+What is the difference between a statistical and a systematic error?	A statistical error comes from the limited amount of data and shrinks with more. A systematic error comes from the method or instrument and does not.	particles-and-fields::evidence
+How does the significance of a real signal grow with the amount of data?	Like the square root: four times the data doubles it.	particles-and-fields::evidence
+What is the look-elsewhere effect?	If you search in many places, a rare fluctuation somewhere is likely. So the bar for a discovery (5σ) must be high.	particles-and-fields::evidence
+Why do neutrinos change flavour as they travel?	Flavours are mixtures of states with definite mass. Those have slightly different masses, so their phases drift apart.	particles-and-fields::flavour
+What does neutrino oscillation prove?	That neutrinos have (different) masses.	particles-and-fields::flavour
+How does the oscillation phase depend on distance L and energy E?	It is proportional to Δm² L/E.	particles-and-fields::flavour
+What does the CKM matrix describe?	How strongly the W connects each up-type quark to each down-type quark.	particles-and-fields::flavour
+Why are at least three families needed for CP violation from quark mixing?	With two families every phase in the mixing matrix can be removed by redefining the quarks. With three, one remains.	particles-and-fields::flavour
+What are Sakharov’s three conditions for a universe with more matter than antimatter?	Processes that change baryon number, a difference between matter and antimatter (C and CP violation), and a departure from thermal balance.	particles-and-fields::flavour
+What is freely chosen at each point in general relativity, and what is the “field strength”?	The local (freely falling) frame of reference. The field strength is the curvature of spacetime.	particles-and-fields::gravity
+How can you detect curvature from within a space?	Carry an arrow round a closed loop, keeping it straight. If it returns turned, the space is curved.	particles-and-fields::gravity
+What does Einstein’s equation say in words?	The curvature of spacetime is set by the energy and momentum in it.	particles-and-fields::gravity
+Why is gravity hard to turn into a complete quantum theory?	Its strength grows as energy squared, reaching 1 at the Planck energy (about 10¹⁹ GeV), and each order of loops needs new unknown numbers.	particles-and-fields::gravity
+What is surprising about the entropy of a black hole?	It is proportional to the area of its surface, not to its volume.	particles-and-fields::gravity
+Why is about a quarter of the universe’s ordinary matter helium?	When the weak force froze out, and after some decays, one neutron per seven protons was left. Nearly all neutrons were bound into helium: 2/(1+7) = 25%.	particles-and-fields::gravity
+What is freeze-out?	A particle species stops annihilating when expansion has thinned it so much that partners no longer meet. Its number then stays.	particles-and-fields::gravity
+Does a stronger annihilation rate leave more or fewer relics?	Fewer, roughly in inverse proportion.	particles-and-fields::gravity
+What do we know about dark matter?	It has mass and does not shine; there is about five times as much as ordinary matter; no known particle fits.	particles-and-fields::gravity
+Name four facts that the Standard Model cannot accommodate.	Dark matter, neutrino masses, the excess of matter over antimatter, and gravity.	particles-and-fields::open
+Why is it so hard to test theories of quantum gravity?	Their effects are expected near the Planck energy, about 10¹⁶ times beyond the LHC.	particles-and-fields::open
+What is the cosmological constant problem?	Known contributions to the energy of empty space are larger than the measured value by dozens of powers of ten (10¹²³ for a Planck cutoff).	particles-and-fields::open
+What is the hierarchy problem?	The Higgs mass term is sensitive to the highest energy scale, so it is puzzling that it is as small as 125 GeV.	particles-and-fields::open
+What is the strong CP problem, and what is its best-known solution?	The angle θ of QCD is less than about 10⁻¹⁰ though it could be anything. If θ is a field, it relaxes to zero, and its ripple is the axion.	particles-and-fields::open
+What does SU(5) unification explain, and what does it predict?	It explains the pattern of charges (quarks and leptons of a family fill two complete multiplets) and predicts that protons decay.	particles-and-fields::open
+What decides if our vacuum is the lowest one?	Whether the Higgs self-coupling λ becomes negative at high energy. That depends delicately on the top quark’s coupling.	particles-and-fields::open

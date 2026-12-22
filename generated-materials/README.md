@@ -5,6 +5,7 @@ Self-contained courses, one folder per topic, grouped by subject. Each takes a r
 | Subject | Topic | Read | What is inside | Expert review |
 |---|---|---|---|---|
 | Astronomy | [Catching Light: how telescopes work](astronomy/telescopes/) | [PDF](astronomy/telescopes/telescopes.pdf) · [web](astronomy/telescopes/web/index.html) | 15 chapters, 65 figures (11 interactive), 14 Python programs, 88 recall cards, 48 problems | not yet reviewed |
+| Physics | [Everything Ripples: the particles and forces the world is made of](physics/particles-and-fields/) | [PDF](physics/particles-and-fields/particles-and-fields.pdf) · [web](physics/particles-and-fields/web/index.html) | 16 chapters, 82 figures (15 interactive), 18 Python programs, 112 recall cards, 65 problems | not yet reviewed |
 
 GitHub shows the source of web pages, so clone the repository and run `python3 generated-materials/_viewer` to read every course in [one web app](_viewer/README.md). You can also open a topic's `web/index.html` as a file. Neither needs an internet connection.
 

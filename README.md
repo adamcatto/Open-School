@@ -7,6 +7,7 @@ Open, crowdsourced curriculum and learning materials. Contributions are welcome,
 | Subject | Start here |
 |---|---|
 | Astronomy | [Catching Light: how telescopes work](generated-materials/astronomy/telescopes/) as a [PDF](generated-materials/astronomy/telescopes/telescopes.pdf), or as a website with live simulations |
+| Physics | [Everything Ripples: the particles and forces the world is made of](generated-materials/physics/particles-and-fields/) as a [PDF](generated-materials/physics/particles-and-fields/particles-and-fields.pdf), or as a website with live simulations |
 
 The full list is in the [catalogue](generated-materials/README.md). GitHub shows the source of web pages, so to read the web editions, clone this repository and run this in its folder:
 

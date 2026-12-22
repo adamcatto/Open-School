@@ -1,0 +1,55 @@
+---
+id: credits
+n: -
+part: Reference
+title: Data, credits and further reading
+lede: Where the numbers came from, whose ideas these are, and where to go next.
+---
+
+## Measurements used
+
+- **Muon pairs** ({@ch:evidence}). CMS Collaboration, muon pairs from the 2010 run of the Large Hadron Collider at 7 TeV, selected for education and published on the CERN Open Data Portal under CC0 (record 700, DOI 10.7483/OPENDATA.CMS.CB8H.MFFA). The analysis, and any errors in it, are this booklet's and not the Collaboration's.
+- **Masses, lifetimes, couplings and mixing of quarks.** Particle Data Group, *Review of Particle Physics*, 2026 edition.
+- **Mixing of neutrinos.** NuFIT 6.0, I. Esteban and others, 2024.
+- **The muon's magnetism.** Muon g−2 Collaboration at Fermilab, final result, 2025. The prediction is that of the Muon g−2 Theory Initiative, 2025.
+- **Numbers for the running of the Higgs coupling.** G. Degrassi and others, "Higgs mass and vacuum stability in the Standard Model at NNLO", 2012.
+- **The state of the searches in {@ch:open}.** KATRIN (neutrino mass), Super-Kamiokande (proton decay), LUX-ZEPLIN (dark matter), JUNO (neutrinos) and DESI (dark energy), from their own papers.
+
+Everything else you see, from the scattered alphas to the cooling universe, is computed. The programs are in `src/code` and `src/figures`.
+
+## Papers behind the text
+
+- E. Rutherford, "The Scattering of α and β Particles by Matter and the Structure of the Atom", 1911. {@ch:scale}.
+- E. Noether, "Invariante Variationsprobleme", 1918. {@ch:action}.
+- P. A. M. Dirac, "The Quantum Theory of the Electron", 1928. {@ch:dirac}.
+- H. Yukawa, "On the Interaction of Elementary Particles", 1935. {@ch:forces}.
+- J. Schwinger, "On Quantum-Electrodynamics and the Magnetic Moment of the Electron", 1948. {@ch:loops}.
+- C. N. Yang and R. L. Mills, "Conservation of Isotopic Spin and Isotopic Gauge Invariance", 1954. {@ch:gauge}.
+- Y. Aharonov and D. Bohm, "Significance of Electromagnetic Potentials in the Quantum Theory", 1959. {@ch:gauge}.
+- F. Englert and R. Brout, "Broken Symmetry and the Mass of Gauge Vector Mesons", 1964, and P. W. Higgs, "Broken Symmetries and the Masses of Gauge Bosons", 1964. {@ch:higgs}.
+- S. Weinberg, "A Model of Leptons", 1967. {@ch:higgs}.
+- D. J. Gross and F. Wilczek, "Ultraviolet Behavior of Non-Abelian Gauge Theories", 1973, and H. D. Politzer, "Reliable Perturbative Results for Strong Interactions?", 1973. {@ch:colour}.
+- K. G. Wilson, "Confinement of Quarks", 1974. {@ch:colour}.
+- CMS Collaboration, "Observation of a new boson at a mass of 125 GeV with the CMS experiment at the LHC", 2012. {@ch:evidence}.
+- J. Maldacena, "The symmetry and simplicity of the laws of physics and the Higgs boson", 2014. Gauge theory explained with countries, currencies and exchange rates. Free to read online.
+
+## Books to grow into
+
+In order of difficulty.
+
+1. *QED: The Strange Theory of Light and Matter*, R. P. Feynman. {@ch:quantum} in the words of its inventor, with no mathematics at all.
+2. *Introduction to Elementary Particles*, D. Griffiths. The usual first textbook. You can start it now.
+3. *Modern Particle Physics*, M. Thomson. How real measurements are compared with theory.
+4. *Gauge Fields, Knots and Gravity*, J. Baez and J. P. Muniain. Gauge theory and gravity as geometry.
+5. *Quantum Field Theory in a Nutshell*, A. Zee. Ideas first, sums second.
+6. *Lectures on Quantum Field Theory*, *Gauge Theory* and *The Standard Model*, D. Tong. Free online.
+7. *An Introduction to Quantum Field Theory*, M. E. Peskin and D. V. Schroeder, or *Quantum Field Theory and the Standard Model*, M. D. Schwartz. Where you learn to compute loops for a living.
+8. *Spacetime and Geometry*, S. Carroll. General relativity, for {@ch:gravity}.
+
+The *Review of Particle Physics* is free online too. Beside its tables it holds short expert reviews of nearly every subject in this booklet.
+
+## How this booklet was made
+
+An AI assistant wrote the text, figures and programs at the direction of Adam Catto. The programs were run, and the output you see is what they printed. No specialist has reviewed the whole text yet. Statements about searches and future machines are as of December 2026. If you find a mistake, please report it in the project's repository.
+
+You may copy, change and share the text and figures if you give credit (Creative Commons Attribution 4.0), and use the programs freely (MIT licence). The CMS data are free of any conditions (CC0).

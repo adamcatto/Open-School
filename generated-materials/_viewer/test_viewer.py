@@ -2,7 +2,7 @@
 import contextlib, importlib.util, io, json, socket, tempfile, threading, unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import library
+import landing, library
 
 spec = importlib.util.spec_from_file_location("viewer_main", Path(__file__).with_name("__main__.py"))
 app = importlib.util.module_from_spec(spec); spec.loader.exec_module(app)
@@ -33,8 +33,8 @@ class Viewer(unittest.TestCase):
     def get(self, path):
         status, kind, body, to = app.answer(path); return status, body.decode()
 
-    def test_front_page_lists_every_course(self):
-        s, b = self.get("/"); self.assertEqual(s, 200); self.assertIn("/art/drawing/", b); self.assertIn("/maths/knots/", b); self.assertIn("Drawing &amp; Seeing", b)
+    def test_courses_page_lists_every_course(self):
+        s, b = self.get("/courses/"); self.assertEqual(s, 200); self.assertIn("/art/drawing/", b); self.assertIn("/maths/knots/", b); self.assertIn("Drawing &amp; Seeing", b)
 
     def test_page_keeps_its_text_and_scripts_but_not_its_old_layout(self):
         s, b = self.get("/maths/knots/one.html"); self.assertEqual(s, 200)
@@ -55,9 +55,22 @@ class Viewer(unittest.TestCase):
         f.write_text(f.read_text().replace("Idea of", "A new idea about")); self.assertIn("A new idea about one</a>", self.get("/maths/knots/two.html")[1])
 
     def test_new_unbuilt_and_broken_courses(self):
-        self.course("maths/sets", "Sets", built=False); self.assertIn("build.py maths/sets", self.get("/")[1]); self.assertEqual(self.get("/maths/sets/")[0], 404)
+        self.course("maths/sets", "Sets", built=False); self.assertIn("build.py maths/sets", self.get("/courses/")[1]); self.assertEqual(self.get("/maths/sets/")[0], 404)
         (self.root / "maths/sets/src/book.json").write_text("{ half")
         with contextlib.redirect_stdout(io.StringIO()): self.assertEqual(self.get("/")[0], 200)
+
+    def test_landing_page_leads_to_the_courses(self):
+        s, b = self.get("/"); self.assertEqual(s, 200)
+        for x in ('href="/courses/"', 'href="/art/drawing/"', 'href="/maths/knots/one.html"'): self.assertIn(x, b)
+        self.assertNotIn("<iframe", b); self.course("maths/sets", "Sets", built=False); self.assertNotIn("Sets", self.get("/")[1])
+
+    def test_landing_page_shows_a_piece_of_a_course(self):
+        f = self.root / "maths/knots/web/one.html"
+        f.write_text(f.read_text().replace("</main>", '<div>before</div>\n<div id="it">a<div>b</div><a href="#q">c</a></div><div>after</div></main>'))
+        old = landing.FIGURE; landing.FIGURE = ("maths/knots", "one.html", 'id="it"'); self.addCleanup(setattr, landing, "FIGURE", old)
+        self.assertIn('<iframe src="/_viewer/piece/maths/knots/one.html"', self.get("/")[1]); s, b = self.get("/_viewer/piece/maths/knots/one.html")
+        self.assertEqual(s, 200); self.assertIn('<main><div id="it">a<div>b</div><a href="one.html#q">c</a></div></main>', b); self.assertIn("book.js", b)
+        self.assertEqual(self.get("/_viewer/piece/maths/knots/two.html")[0], 404)
 
     def test_only_built_files_are_served(self):
         self.assertEqual(self.get("/maths/knots/style.css")[0], 200)

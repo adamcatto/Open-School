@@ -9,10 +9,11 @@ import argparse, mimetypes, sys, threading, urllib.request, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
-import library, pages
+import landing, library, pages
 
 HERE = Path(__file__).resolve().parent
-OWN = {"viewer.css": HERE / "viewer.css", "viewer.js": HERE / "viewer.js",
+OWN = {"landing.css": HERE / "landing.css", "landing.js": HERE / "landing.js",
+       "viewer.css": HERE / "viewer.css", "viewer.js": HERE / "viewer.js",
        "favicon.svg": library.ROOT / "_kit/favicon.svg", "font.woff2": library.ROOT / "_kit/fonts/archivo-latin-wght-normal.woff2"}
 TYPES = {".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".html": "text/html"}
 HOST, FIRST, TRIES = "127.0.0.1", 8765, 20
@@ -22,7 +23,12 @@ def answer(path):
     """(status, content type, body, new address or None) for a URL path."""
     parts = path.lstrip("/").split("/"); all_courses = library.courses()
     page = lambda s, status=200: (status, "text/html; charset=utf-8", s.encode(), None)
-    if path == "/": return page(pages.library(all_courses))
+    if path == "/": return page(landing.landing(all_courses))
+    if path == "/courses": return 301, "text/plain", b"", "/courses/"
+    if path == "/courses/": return page(pages.library(all_courses))
+    if path.startswith("/_viewer/piece/"):
+        excerpt = landing.excerpt_at(path, all_courses)
+        if excerpt: return page(excerpt)
     if parts[0] == "_viewer" and len(parts) == 2 and parts[1] in OWN: return send(OWN[parts[1]])
     course = next((c for c in all_courses if c.built and [c.subject, c.topic] == parts[:2]), None)
     if course:

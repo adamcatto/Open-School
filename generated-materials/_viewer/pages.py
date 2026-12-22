@@ -19,7 +19,7 @@ def bar(courses, current=None, menu=False):
     button = '<button class="v-menu" type="button" aria-expanded="false" aria-controls="v-side">Contents</button>' if menu else ""
     return (f'<header class="v-bar">{button}<a class="v-brand" href="/">Open School</a>'
             f'<details class="v-courses"><summary>{current.title if current else "Courses"}</summary>'
-            f'<nav aria-label="Courses">{rows}<a class="v-all" href="/">All courses</a></nav></details>'
+            f'<nav aria-label="Courses">{rows}<a class="v-all" href="/courses/">All courses</a></nav></details>'
             f'<span class="v-progress"></span></header>')
 
 
@@ -91,4 +91,4 @@ def library(courses):
 
 
 def missing(path, courses):
-    return shell("Not found, Open School", f'<h1>Not found</h1><p>There is no page at <code>{html.escape(path)}</code>. <a href="/">See all courses</a>.</p>', courses)
+    return shell("Not found, Open School", f'<h1>Not found</h1><p>There is no page at <code>{html.escape(path)}</code>. <a href="/courses/">See all courses</a>.</p>', courses)

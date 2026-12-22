@@ -25,6 +25,10 @@ The last line makes git run the fast checks before each commit. They need Python
 
 If you cannot run the build, open the pull request anyway and say so. Someone will rebuild it for you.
 
+## Licence of what you contribute
+
+By opening a pull request you agree to share your text and figures under [CC BY 4.0](LICENSE) and your code under [MIT](LICENSE-CODE), and you confirm that you have the right to do so. You keep your copyright. Do not contribute anything you may not share this way (FACT-4).
+
 ## What reviewers look for
 
 - **Is it true?** Every number has a source ([content.md](policies/content.md)).

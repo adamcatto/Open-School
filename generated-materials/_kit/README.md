@@ -14,7 +14,7 @@ Add one word to build a part: `figs`, `code`, `web` or `pdf`. Add `--force` to i
 - [pandoc](https://pandoc.org) 3
 - Node with `playwright` and its Chromium (for the PDF)
 
-Fonts (SIL Open Font License) and KaTeX (MIT) are included.
+Fonts (SIL Open Font License) and KaTeX (MIT) are included, with their licences beside them. Keep those files when you copy the fonts.
 
 ## A topic folder
 

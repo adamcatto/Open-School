@@ -24,7 +24,7 @@ A reader with the stated background can go from the first page to the last witho
 
 ## Legal
 
-This repository is public. Contribute only what you wrote, made or may share (FACT-4).
+Our text and figures are shared under [CC BY 4.0](../LICENSE) and our code under [MIT](../LICENSE-CODE). Contribute only what you wrote, made or may share on those terms (FACT-4). Material under a share-alike, non-commercial or no-derivatives licence does not fit, because our readers could not reuse it freely.
 
 | You want to use | You may |
 |---|---|

@@ -180,7 +180,7 @@ fav = "data:image/svg+xml," + re.sub(r"[#%<>\"]", lambda m: "%%%02X" % ord(m[0])
 
 if only in (None, "web"):
     for d in ("fonts", "katex"): shutil.rmtree(WEB / d, ignore_errors=True)
-    (WEB / "fonts").mkdir(); [shutil.copy(f, WEB / "fonts") for f in (KIT / "fonts").glob("*.woff2")]
+    (WEB / "fonts").mkdir(); [shutil.copy(f, WEB / "fonts") for g in ("*.woff2", "OFL-*.txt") for f in (KIT / "fonts").glob(g)]
     shutil.copytree(KIT / "vendor/katex/fonts", WEB / "katex/fonts"); shutil.copy(KIT / "vendor/katex/katex.min.css", WEB / "katex"); shutil.copy(KIT / "vendor/katex/LICENSE", WEB / "katex")
     shutil.copy(KIT / "style.css", WEB); shutil.copy(KIT / "book.js", WEB)
     (WEB / "widgets.js").write_text((KIT / "widgetlib.js").read_text() + "\n" + "\n".join(f.read_text() for f in sorted((SRC / "widgets").glob("*.js"))))

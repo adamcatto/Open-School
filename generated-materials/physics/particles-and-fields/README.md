@@ -1,4 +1,6 @@
-# Everything Ripples: the particles and forces the world is made of
+# Everything Ripples: Fundamental Particle Physics
+
+The particles and forces the world is made of, from throwing a ball to the edge of what is known.
 
 - **PDF**: [`particles-and-fields.pdf`](particles-and-fields.pdf)
 - **Web edition**: open [`web/index.html`](web/index.html) in a browser

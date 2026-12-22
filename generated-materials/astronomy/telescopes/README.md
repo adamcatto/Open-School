@@ -1,4 +1,6 @@
-# Catching Light: how telescopes work, from a single lens to an instrument the size of the Earth
+# Catching Light: How Telescopes Work
+
+From a single lens to an instrument the size of the Earth.
 
 - **PDF**: [`telescopes.pdf`](telescopes.pdf)
 - **Web edition**: open [`web/index.html`](web/index.html) in a browser

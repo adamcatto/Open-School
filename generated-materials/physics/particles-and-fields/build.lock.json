@@ -51,7 +51,7 @@
    "physics/particles-and-fields/src/book.json": "f98be9fa633b26a6",
    "physics/particles-and-fields/src/chapters/00-start.md": "30ebfe60975fd8c8",
    "physics/particles-and-fields/src/chapters/01-scale.md": "6e24908edd9d1c9c",
-   "physics/particles-and-fields/src/chapters/02-spacetime.md": "82bf78f5ff106132",
+   "physics/particles-and-fields/src/chapters/02-spacetime.md": "54438992404093ce",
    "physics/particles-and-fields/src/chapters/03-action.md": "b2351a69a60b8451",
    "physics/particles-and-fields/src/chapters/04-quantum.md": "0c39d5b4b8a7a150",
    "physics/particles-and-fields/src/chapters/05-fields.md": "4fad68f6b4467e7c",
@@ -67,7 +67,7 @@
    "physics/particles-and-fields/src/chapters/15-gravity.md": "7e95a85e085a6aa4",
    "physics/particles-and-fields/src/chapters/16-open.md": "eecc5f0d8699c19e",
    "physics/particles-and-fields/src/chapters/17-reference.md": "21ef664307ecc188",
-   "physics/particles-and-fields/src/chapters/18-credits.md": "925123853e6baafe",
+   "physics/particles-and-fields/src/chapters/18-credits.md": "12f114c8775d1bbb",
    "physics/particles-and-fields/src/code/anomalies.py": "41817fb99f423a37",
    "physics/particles-and-fields/src/code/dimuon.py": "5cdefdc3887234e2",
    "physics/particles-and-fields/src/code/dirac.py": "59fbd05055605726",
@@ -112,7 +112,7 @@
    "physics/particles-and-fields/src/widgets/d_world.js": "5556f7d2696e5185"
   },
   "outputs": {
-   "physics/particles-and-fields/particles-and-fields.pdf": "8e2fc665ebf0d464"
+   "physics/particles-and-fields/particles-and-fields.pdf": "96a78c39177af763"
   }
  },
  "web": {
@@ -167,7 +167,7 @@
    "physics/particles-and-fields/src/book.json": "f98be9fa633b26a6",
    "physics/particles-and-fields/src/chapters/00-start.md": "30ebfe60975fd8c8",
    "physics/particles-and-fields/src/chapters/01-scale.md": "6e24908edd9d1c9c",
-   "physics/particles-and-fields/src/chapters/02-spacetime.md": "82bf78f5ff106132",
+   "physics/particles-and-fields/src/chapters/02-spacetime.md": "54438992404093ce",
    "physics/particles-and-fields/src/chapters/03-action.md": "b2351a69a60b8451",
    "physics/particles-and-fields/src/chapters/04-quantum.md": "0c39d5b4b8a7a150",
    "physics/particles-and-fields/src/chapters/05-fields.md": "4fad68f6b4467e7c",
@@ -183,7 +183,7 @@
    "physics/particles-and-fields/src/chapters/15-gravity.md": "7e95a85e085a6aa4",
    "physics/particles-and-fields/src/chapters/16-open.md": "eecc5f0d8699c19e",
    "physics/particles-and-fields/src/chapters/17-reference.md": "21ef664307ecc188",
-   "physics/particles-and-fields/src/chapters/18-credits.md": "925123853e6baafe",
+   "physics/particles-and-fields/src/chapters/18-credits.md": "12f114c8775d1bbb",
    "physics/particles-and-fields/src/code/anomalies.py": "41817fb99f423a37",
    "physics/particles-and-fields/src/code/dimuon.py": "5cdefdc3887234e2",
    "physics/particles-and-fields/src/code/dirac.py": "59fbd05055605726",
@@ -234,7 +234,7 @@
    "physics/particles-and-fields/web/cards.js": "af406c65ac78db72",
    "physics/particles-and-fields/web/colour.html": "c31bf468f82ba4cc",
    "physics/particles-and-fields/web/cover.jpg": "b0867aa1c32b2d81",
-   "physics/particles-and-fields/web/credits.html": "1935468e4002c05e",
+   "physics/particles-and-fields/web/credits.html": "3b1e83b6d0321c9f",
    "physics/particles-and-fields/web/dirac.html": "dad2150d49d676bd",
    "physics/particles-and-fields/web/evidence.html": "871c085f96cdc7ac",
    "physics/particles-and-fields/web/fields.html": "2f676a3dc4c79182",
@@ -450,7 +450,7 @@
    "physics/particles-and-fields/web/review.html": "f4c8fce4b6c9e9e9",
    "physics/particles-and-fields/web/scale.html": "1390d924cb87d271",
    "physics/particles-and-fields/web/sm.html": "453ada9b79b699c3",
-   "physics/particles-and-fields/web/spacetime.html": "e540ec92c88238c8",
+   "physics/particles-and-fields/web/spacetime.html": "15da09cc6ad67628",
    "physics/particles-and-fields/web/start.html": "cc5ae71b1cc8f98d",
    "physics/particles-and-fields/web/style.css": "16d646a584c88841",
    "physics/particles-and-fields/web/widgets.js": "9bf77eecdf68c059"

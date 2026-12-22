@@ -30,9 +30,16 @@ Every pull request shows what it adds or changes (GIT-4), so that a reviewer kno
 
 Say in the text alternative what the picture shows. Take the pictures from the version you push, and take them again if it changes. Use only pictures of this project, without names, mail or other private things from your screen.
 
-On GitHub, drag the picture into the description. Do not commit it to the branch that will be merged, because it would stay in the history for good. An agent cannot drag, so it puts the pictures on a separate branch that is never merged, such as `viewer/screenshots`, and links to them by commit. Do not delete that branch, or the pictures disappear from the pull request.
+On GitHub, drag the picture into the description. Do not commit it to the branch that will be merged, because it would stay in the history for good. An agent cannot drag, so it puts the pictures on a separate branch and links to them by commit.
 
 The check sees only that there is a described picture. Whether it shows the change is for the reviewer to decide.
+
+### Screenshot branches
+
+Name such a branch `<area>/screenshots`, for example `viewer/screenshots`, and start it empty with `git switch --orphan viewer/screenshots`. It is never merged and never deleted (GIT-5). Merging would put the pictures in the history of `main` for good, and deleting would remove them from the pull requests that show them. GitHub may offer to open a pull request for it after a push. Ignore that.
+
+- **Merging**: the check fails for a pull request from such a branch, and for any change whose history contains one, even under another name.
+- **Deleting**: a file in the repository cannot prevent this, so GitHub has to. A maintainer imports [`screenshot-branches.json`](../.github/rulesets/screenshot-branches.json) once: in the repository's settings, open Rulesets, then New ruleset, Import a ruleset. Import [`main.json`](../.github/rulesets/main.json) the same way: without it a failed check is only a warning, and the merge button still works.
 
 ## Comments
 

@@ -422,6 +422,13 @@ def screenshots(r, p):
     for a in images:
         if a.strip().lower() in ("", "image", "screenshot"): yield "pull request text", 0, "an image has no text that says what it shows"
 
+@check("GIT-5")
+def picture_branches(r, p):
+    if r.pull_request.strip() and re.search(p["names"], r.branch): yield f"branch {r.branch}", 0, "this branch only holds pictures for pull requests and is never merged"
+    if r.git("rev-parse", "--is-shallow-repository").strip() == "true": return   # a cut history has false beginnings
+    roots = lambda *a: r.git("log", "--max-parents=0", "--format=%h %s", *a, "HEAD", ok=True).splitlines()
+    for c in sorted(set(roots()) - set(roots("--first-parent"))): yield f"commit {c.split()[0]}", 0, f"a history that began outside main was merged in: {c}"
+
 def rules_page(register):
     out = ["# Rules", "", "Made from [`rules.toml`](rules.toml) by `python3 policies/check.py --write-rules`. Do not edit.", "",
            "**Must** rules block a merge. **Should** rules warn, and need a reason in the pull request if you do not follow them."]

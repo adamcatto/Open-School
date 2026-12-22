@@ -2,12 +2,15 @@
 
 Open, crowdsourced curriculum and learning materials. Contributions are welcome, from people and from people working with AI agents.
 
+AI can generate a lot of beautiful content, structure content well, and give intuitive explanations of concepts. Even still, using it to one-shot generate entire courses is bound to produce slop. A chief aim of this project -- and a reason to crowdsource contributions -- is to combat slop. We will treat these courses as a garden to which we must consistently tend, in order to produce excellent content, with or without the aid of AI, especially for production of content in the format and
+style used in this interface. Tending to the garden is especially important in education, and also especially rewarding.
+
 ## Learn
 
 | Subject | Start here |
 |---|---|
-| Astronomy | [Catching Light: how telescopes work](generated-materials/astronomy/telescopes/) as a [PDF](generated-materials/astronomy/telescopes/telescopes.pdf), or as a website with live simulations |
-| Physics | [Everything Ripples: the particles and forces the world is made of](generated-materials/physics/particles-and-fields/) as a [PDF](generated-materials/physics/particles-and-fields/particles-and-fields.pdf), or as a website with live simulations |
+| Astronomy | [Catching Light: How Telescopes Work](generated-materials/astronomy/telescopes/) as a [PDF](generated-materials/astronomy/telescopes/telescopes.pdf), or as a website with live simulations |
+| Physics | [Everything Ripples: Fundamental Particle Physics](generated-materials/physics/particles-and-fields/) as a [PDF](generated-materials/physics/particles-and-fields/particles-and-fields.pdf), or as a website with live simulations |
 
 The full list is in the [catalogue](generated-materials/README.md). GitHub shows the source of web pages, so to read the web editions, clone this repository and run this in its folder:
 
@@ -36,4 +39,4 @@ Use, change and share this material, also commercially, as long as you give cred
 | Data and images from others | their own terms, listed in each topic's `src/data/sources.toml` |
 | Fonts and KaTeX in the kit and in built pages | SIL Open Font License and MIT, with their texts beside the files |
 
-To give credit, name the topic, its authors and Open School, link to this repository and the licence, and say if you changed anything. For example: "Catching Light" by Adam Catto, Open School, CC BY 4.0.
+To give credit, name the topic, its authors and Open School, link to this repository and the licence, and say if you changed anything. For example: "Catching Light: How Telescopes Work" by Adam Catto, Open School, CC BY 4.0.

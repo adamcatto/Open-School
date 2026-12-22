@@ -60,23 +60,34 @@ def shell(title, body, courses):
             f'<body class="v">{bar(courses)}\n<main class="v-library">{body}</main>{JS}</body></html>\n')
 
 
+def outline(course):
+    """A closed list of the course's chapters, by part."""
+    out = ""
+    for title, chapters in course.parts:
+        rows = "".join(f'<li><i>{c.number}</i><a href="{course.url}{c.file}">{c.title}</a></li>' for c in chapters)
+        out += f"<section><h4>{title}</h4><ul>{rows}</ul></section>"
+    return f'<details class="v-outline"><summary>Chapters<span class="v-hidden"> of {course.title}</span></summary><div>{out}</div></details>' if out else ""
+
+
 def library(courses):
-    """The front page: every course on this computer."""
+    """The courses page: every course on this computer, one row each."""
     out = "<h1>Courses</h1>"
     for subject, group in groupby(courses, key=lambda c: c.subject):
-        cards = ""
+        rows = ""
         for c in group:
             if not c.built:
-                cards += (f'<li class="v-unbuilt"><h3>{c.title}</h3><p>{c.subtitle}</p><p>Not built yet. Run '
-                          f"<code>python generated-materials/_kit/build.py {c.subject}/{c.topic}</code></p></li>")
+                rows += (f'<li class="v-unbuilt"><div><h3>{c.title}</h3><p>{c.subtitle}</p><p>Not built yet. Run '
+                         f"<code>python generated-materials/_kit/build.py {c.subject}/{c.topic}</code></p></div></li>")
                 continue
             n = sum(bool(x.number) for _, chapters in c.parts for x in chapters)
             cover = f'<img src="{c.url}cover.jpg" alt="">' if (c.web / "cover.jpg").is_file() else ""
-            pdf = f' · <a href="{c.url}{c.pdf.name}">PDF</a>' if c.pdf.is_file() else ""
-            cards += f'<li><a class="v-card" href="{c.url}">{cover}<h3>{c.title}</h3><p>{c.subtitle}</p></a><p class="v-meta">{n} chapters{pdf}</p></li>'
-        out += f'<section><h2>{subject_name(subject)}</h2><ul class="v-grid">{cards}</ul></section>'
+            pdf = f'<a href="{c.url}{c.pdf.name}">PDF</a>' if c.pdf.is_file() else ""
+            cards = f'<a href="{c.url}review.html">Review cards</a>' if (c.web / "review.html").is_file() else ""
+            rows += (f'<li><a class="v-cover" href="{c.url}" tabindex="-1" aria-hidden="true">{cover}</a><div><h3><a href="{c.url}">{c.title}</a></h3><p>{c.subtitle}</p>'
+                     f'<p class="v-meta"><span>{n} chapter{"" if n == 1 else "s"}</span>{cards}{pdf}</p>{outline(c)}</div></li>')
+        out += f'<section><h2>{subject_name(subject)}</h2><ul class="v-list">{rows}</ul></section>'
     if not courses: out += "<p>No courses found. Each one is a folder generated-materials/&lt;subject&gt;/&lt;topic&gt;/.</p>"
-    return shell("Open School", out, courses)
+    return shell("Courses, Open School", out, courses)
 
 
 def missing(path, courses):

@@ -46,6 +46,10 @@ class Viewer(unittest.TestCase):
         b = self.get("/maths/knots/one.html")[1]
         for x in ('href="two.html"', 'href="#one-s1">Idea of one</a>', 'href="two.html#two-s1"', 'href="/art/drawing/"'): self.assertIn(x, b)
 
+    def test_courses_page_lists_the_chapters_of_a_course(self):
+        b = app.pages.library(library.courses())
+        for x in ("2 chapters", '<h4>Part A</h4>', '<a href="/maths/knots/one.html">First</a>'): self.assertIn(x, b)
+
     def test_rebuilt_course_shows_without_a_restart(self):
         self.get("/maths/knots/"); f = self.root / "maths/knots/web/one.html"
         f.write_text(f.read_text().replace("Idea of", "A new idea about")); self.assertIn("A new idea about one</a>", self.get("/maths/knots/two.html")[1])

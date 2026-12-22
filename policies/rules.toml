@@ -257,6 +257,16 @@ why = "A picture shows a reviewer in seconds what a diff of built files hides, a
 fix = "Edit the description on GitHub and drag a screenshot into it. Between the square brackets, say what it shows. See policies/review.md."
 
 [[rule]]
+id = "GIT-5"
+title = "Screenshot branches are never merged"
+kind = "check"
+level = "must"
+text = "A branch that holds pictures for pull requests is named `<area>/screenshots`, or ends in `-shots`, and shares no history with main. No pull request comes from such a branch, and no change brings in a history that began outside main."
+why = "Once merged, the pictures stay in the history that everyone clones. They are needed only where pull requests link to them."
+fix = "Close a pull request that comes from a screenshot branch. If you merged one into your branch, move your own commits to a new branch from main. Keep the screenshot branch, because pull requests link to it."
+names = '(^|/)screenshots$|-shots$'
+
+[[rule]]
 id = "POL-1"
 title = "The register is sound"
 kind = "check"

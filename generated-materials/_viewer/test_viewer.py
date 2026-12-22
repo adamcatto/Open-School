@@ -41,6 +41,7 @@ class Viewer(unittest.TestCase):
         for x in ('<h2 id="one-s1">', "book.js", "style.css", "viewer.css"): self.assertIn(x, b)
         for x in ("OLD BAR", "OLD MENU", "page.css", "page.js"): self.assertNotIn(x, b)
         self.assertEqual(b.count('id="v-side"'), 1)
+        self.assertIn('class="v-menu" type="button" aria-expanded="false" aria-controls="v-side" aria-label="Contents"', b)
 
     def test_menu_reaches_chapters_sections_and_other_courses(self):
         b = self.get("/maths/knots/one.html")[1]

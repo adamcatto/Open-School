@@ -16,7 +16,7 @@ def bar(courses, current=None, menu=False):
         links = "".join(f'<li><a href="{c.url}"{" aria-current=true" if current and c.url == current.url else ""}>'
                         f'<b>{c.title}</b><span>{c.subtitle}</span></a></li>' for c in group)
         rows += f"<h2>{subject_name(subject)}</h2><ul>{links}</ul>"
-    button = '<button class="v-menu" type="button" aria-expanded="false" aria-controls="v-side">Contents</button>' if menu else ""
+    button = '<button class="v-menu" type="button" aria-expanded="false" aria-controls="v-side" aria-label="Contents" title="Contents"></button>' if menu else ""
     return (f'<header class="v-bar">{button}<a class="v-brand" href="/">Open School</a>'
             f'<details class="v-courses"><summary>{current.title if current else "Courses"}</summary>'
             f'<nav aria-label="Courses">{rows}<a class="v-all" href="/courses/">All courses</a></nav></details>'
@@ -51,7 +51,7 @@ def frame(course, file, courses):
     if not m: return page
     head, main, scripts = (re.sub(OWN_LAYOUT, "", x) for x in m.groups())
     return (f'<!DOCTYPE html>\n<html lang="en"><head>{head}{CSS}</head>\n<body class="v">{bar(courses, course, True)}\n'
-            f'<div class="v-shell">{menu(course, file)}\n<div class="v-page">{main}</div></div>{scripts}{JS}</body></html>\n')
+            f'{menu(course, file)}\n<div class="v-page">{main}</div>{scripts}{JS}</body></html>\n')
 
 
 def shell(title, body, courses):

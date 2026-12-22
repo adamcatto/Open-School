@@ -411,6 +411,17 @@ def branch_name(r, p):
     if m := next((m for x in p["tools"] if (m := re.search(x, b, re.I))), None): yield f"branch {b}", 0, f"names a tool: {m[0].strip('/._-')}"
     if m := next((m for x in p["random"] if (m := re.search(x, b))), None): yield f"branch {b}", 0, f"has a random code near `{m[0]}`"
 
+@check("GIT-4")
+def screenshots(r, p):
+    text = re.sub(r"<!--.*?-->|^(```|~~~).*?^\1|`[^`\n]*`", "", r.pull_request, flags=re.S | re.M)
+    if not r.pull_request.strip(): return           # no pull request to look at
+    images = [m[1] for m in re.finditer(r"!\[([^\]]*)\](?:\([^)\s]+[^)]*\)|\[[^\]]+\])", text)]
+    for m in re.finditer(r"<img\b[^>]*>", text, re.I):
+        a = re.search(r"""\balt\s*=\s*(?:"([^"]*)"|'([^']*)')""", m[0], re.I); images.append((a[1] or a[2] or "") if a else "")
+    if not images: yield "pull request text", 0, "has no screenshot of what it changes"
+    for a in images:
+        if a.strip().lower() in ("", "image", "screenshot"): yield "pull request text", 0, "an image has no text that says what it shows"
+
 def rules_page(register):
     out = ["# Rules", "", "Made from [`rules.toml`](rules.toml) by `python3 policies/check.py --write-rules`. Do not edit.", "",
            "**Must** rules block a merge. **Should** rules warn, and need a reason in the pull request if you do not follow them."]

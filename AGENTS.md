@@ -31,6 +31,7 @@ python3 policies/test_check.py                                  # after changing
 7. Leave no trace of an AI tool as author. Commit under the person's name, without co-author lines, "generated with" lines or session links in commits or pull requests (GIT-1). Record how material was made in `book.json`.
 8. Name the branch after the change, for example `astronomy/add-pulsar-chapter`. If your tool gave it a name with the tool in it or a random code, rename it before you push (GIT-3).
 9. Do not open the pull request. Push the branch, then give the person a link and a draft of the text, so that they open it as themselves.
+10. Put screenshots of what you add or change in the text of every pull request (GIT-4). [How](policies/review.md#screenshots).
 
 ## Ask first
 

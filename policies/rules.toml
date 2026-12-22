@@ -248,6 +248,15 @@ tools = ['(^|[/._-])(claude|anthropic|copilot|chatgpt|openai)($|[/._-])', '^(aid
 random = ['\d[a-z]+\d', '\d{6,}', '[0-9a-f]{12,}']
 
 [[rule]]
+id = "GIT-4"
+title = "Pull requests show what they change"
+kind = "check"
+level = "must"
+text = "The description of every pull request has at least one screenshot of what it adds or changes, and every image in it has a text alternative. If no page changed, show the result another way, such as the output of a command or a rendered document."
+why = "A picture shows a reviewer in seconds what a diff of built files hides, and it proves that the writer looked."
+fix = "Edit the description on GitHub and drag a screenshot into it. Between the square brackets, say what it shows. See policies/review.md."
+
+[[rule]]
 id = "POL-1"
 title = "The register is sound"
 kind = "check"

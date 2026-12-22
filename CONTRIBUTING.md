@@ -21,7 +21,7 @@ The last line makes git run the fast checks before each commit. They need Python
 3. Rebuild: `python generated-materials/_kit/build.py <subject>/<topic>`
 4. Look at what you changed, on a narrow screen, in dark mode and in the PDF (LEARN-5).
 5. Check: `python3 policies/check.py`
-6. Open a pull request and fill in the form.
+6. Open a pull request and fill in the form, with screenshots of what you changed (GIT-4).
 
 If you cannot run the build, open the pull request anyway and say so. Someone will rebuild it for you.
 

@@ -1,0 +1,30 @@
+# Where every file in this folder comes from. Rule DATA-1 checks that it is complete.
+# "public-archive": released by a public archive for reuse with credit, without a named licence.
+
+[[file]]
+name = "eht_m87_2017_101_lo.csv.gz"
+origin = "Event Horizon Telescope Collaboration, First M87 EHT Results: Calibrated Data, 2019-D01-01. Observation of 11 April 2017, low band."
+url = "https://github.com/eventhorizontelescope/2019-d01-01"
+licence = "PDDL-1.0"
+credit = "Event Horizon Telescope Collaboration"
+changes = "Compressed with gzip."
+
+[[file]]
+name = "eht_result.npz"
+made_by = "code/eht_image.py"
+
+[[file]]
+name = "jwst_star.npz"
+origin = "JWST programme 1536, observation 60, NIRCam F200W and F444W, SUB160, of 2MASS J18022716+6043356, 8 July 2022. MAST archive, stage 3 images."
+url = "https://stpubdata.s3.amazonaws.com/?list-type=2&prefix=jwst/public/jw01536/L3/"
+licence = "public-archive"
+credit = "NASA, ESA, CSA, STScI"
+changes = "Cropped around the star."
+
+[[file]]
+name = "m51.npz"
+origin = "M51 in eight bands. X-ray: Chandra observation 13814. Ultraviolet: GALEX GR6, NGA_M51. Visible and near infrared (g, i, y): Pan-STARRS1 stacks, projection cell 2261. Infrared (W1, W3): AllWISE."
+url = "https://stpubdata.s3.amazonaws.com/?list-type=2&prefix=panstarrs/ps1/public/rings.v3.skycell/2261/ , https://stpubdata.s3.amazonaws.com/?list-type=2&prefix=galex/GR6/pipe/01-vsn/05280-NGA_M51/ , https://nasa-heasarc.s3.amazonaws.com/?list-type=2&prefix=chandra/data/byobsid/4/13814/ , https://nasa-irsa-wise.s3.amazonaws.com/?list-type=2&prefix=wise/allwise/"
+licence = "public-archive"
+credit = "NASA/CXC; NASA/JPL-Caltech; Pan-STARRS1 Surveys, Institute for Astronomy, University of Hawaii, and partners; NASA/JPL-Caltech/UCLA"
+changes = "Resampled to one 720 x 720 grid, 11.5 arcminutes wide; the X-ray events were binned."

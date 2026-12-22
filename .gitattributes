@@ -1,0 +1,14 @@
+# Same bytes on every system, so that the hashes in build.lock.json hold.
+* text=auto eol=lf
+*.pdf binary
+*.npz binary
+*.gz binary
+*.jpg binary
+*.png binary
+*.woff2 binary
+*.ttf binary
+# Built files: collapsed in diffs and left out of language statistics.
+generated-materials/*/*/web/** linguist-generated
+generated-materials/*/*/build.lock.json linguist-generated
+generated-materials/*/*/cards-anki.tsv linguist-generated
+generated-materials/_kit/vendor/** linguist-vendored

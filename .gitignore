@@ -1,0 +1,17 @@
+__pycache__/
+.cache/
+.print.html
+.DS_Store
+Thumbs.db
+*.aux
+*.log
+*.synctex.gz
+*~
+*.swp
+.ipynb_checkpoints/
+node_modules/
+.env
+.venv/
+venv/
+.idea/
+.vscode/

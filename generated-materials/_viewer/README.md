@@ -6,7 +6,7 @@ Shows every course in one web app, on your own computer:
 python3 generated-materials/_viewer
 ```
 
-It opens your browser at `http://localhost:8765/`. Stop it with Ctrl+C. It needs Python 3.9 or later and nothing else: no build, no packages, no internet. Add `--port 9000` for another port, or `--no-open` to leave the browser alone.
+It opens your browser at `http://localhost:8765/`. Stop it with Ctrl+C. It needs Python 3.9 or later and nothing else: no build, no packages, no internet. If 8765 is taken by something else, it tries the next ports, up to 20, and prints the address it got. If this viewer is already running, it opens that copy instead of starting another. Add `--port 9000` to use that port only, or `--no-open` to leave the browser alone.
 
 - **Side menu**: parts, chapters and sections, with the one you are reading marked. On a phone it is behind "Contents".
 - **Course switcher** in the top bar, and a front page with all courses.

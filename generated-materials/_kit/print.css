@@ -11,11 +11,11 @@ body{font-size:10.2pt;line-height:1.48;overflow:visible}
 article{--m:1.27in}
 article>p,article>ul,article>ol,article>h2,article>h3,article>h4,article>.box,article>.eq,article>blockquote,article>figure,article>section{max-width:4.9in;margin-inline:0}
 article>figure.wide,article>.code,article>.scroll,article>section.probs,article>section.cards{max-width:none}
-.ch{padding:0 0 4pt;max-width:none}.cn{font-size:52pt}h1{font-size:29pt}.lede{font-size:12.5pt;margin-bottom:16pt;max-width:5.4in}
+.ch{padding:0 0 4pt;max-width:none}.cn{font-size:52pt}h1{font-size:29pt}.lede{font-size:12.5pt;margin-bottom:16pt}
 h2{font-size:15.5pt;margin:20pt 0 6pt}h3{font-size:11.5pt;margin:13pt 0 4pt}h4{font-size:10pt}h1,h2,h3,h4{break-after:avoid}
 p{margin-bottom:7pt;orphans:2;widows:2}li{margin-bottom:2pt}
 a{text-decoration:none}a.x{color:var(--blue)}
-.sn{float:right;display:inline;width:1.27in;margin:1pt -1.45in 7pt 0;padding:0;border:0;font-size:7.9pt;line-height:1.38}.box .sn{margin-right:-1.62in}
+.sn{float:right;clear:right;display:inline;width:1.27in;margin:1pt -1.45in 7pt 0;padding:0;border:0;font-size:7.9pt;line-height:1.38}.box .sn{margin-right:-1.62in}
 figure{margin:13pt 0;break-inside:avoid}figcaption{font-size:8.1pt;line-height:1.42;margin-top:6pt;max-width:5.6in}
 .katex{font-size:1.04em}.katex-display{margin:8pt 0;overflow:visible}.eq .katex-display>.katex{padding-right:0}
 .box{padding:10pt 13pt 3pt;margin:12pt 0;font-size:9.4pt;line-height:1.45;-webkit-box-decoration-break:clone;box-decoration-break:clone}.box.key{font-size:10.4pt;break-inside:avoid}.box.history{break-inside:avoid}

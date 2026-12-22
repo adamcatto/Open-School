@@ -182,7 +182,7 @@ if only in (None, "web"):
     for d in ("fonts", "katex"): shutil.rmtree(WEB / d, ignore_errors=True)
     (WEB / "fonts").mkdir(); [shutil.copy(f, WEB / "fonts") for g in ("*.woff2", "OFL-*.txt") for f in (KIT / "fonts").glob(g)]
     shutil.copytree(KIT / "vendor/katex/fonts", WEB / "katex/fonts"); shutil.copy(KIT / "vendor/katex/katex.min.css", WEB / "katex"); shutil.copy(KIT / "vendor/katex/LICENSE", WEB / "katex")
-    shutil.copy(KIT / "style.css", WEB); shutil.copy(KIT / "book.js", WEB)
+    [shutil.copy(KIT / f, WEB) for f in ("style.css", "book.js", "page.css", "page.js")]
     (WEB / "widgets.js").write_text((KIT / "widgetlib.js").read_text() + "\n" + "\n".join(f.read_text() for f in sorted((SRC / "widgets").glob("*.js"))))
     if (SRC / "cover.jpg").exists(): shutil.copy(SRC / "cover.jpg", WEB)
     bodies = [math_all(convert(c, False)) for c in chs]
@@ -199,11 +199,11 @@ if only in (None, "web"):
 <html lang="en"><head><meta charset="utf-8"><title>{html.escape(title)}</title>
 <meta name="claude:search" content="{html.escape(desc, quote=True)}">
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="{fav}">
-<link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="page.css"></head>
 <body class="{cls}"><header class="bar"><button id="menu" type="button" aria-expanded="false" aria-controls="toc">Contents</button><a href="index.html">{html.escape(meta["title"])}</a><span class="pg"></span></header>
 {nav(cur)}
 {body}
-<script src="cards.js"></script><script src="book.js"></script>{'<script src="widgets.js"></script>' if widgets else ''}</body></html>
+<script src="cards.js"></script><script src="book.js"></script><script src="page.js"></script>{'<script src="widgets.js"></script>' if widgets else ''}</body></html>
 """
     for i, (c, b) in enumerate(zip(chs, bodies)):
         pv = chs[i-1] if i else None; nx = chs[i+1] if i + 1 < len(chs) else None

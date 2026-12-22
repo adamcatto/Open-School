@@ -22,11 +22,11 @@ Content, formatting and layout are in different folders, so that people and agen
 |---|---|---|
 | What a course says | `<subject>/<topic>/src/` | that topic |
 | How text, figures, formulas and cards look | `_kit/` | every topic |
-| Bar, menu, course switcher, front page, launch command | `_viewer/` | nothing |
+| Bar, menus, columns, cover, front page, launch command | `_viewer/` | nothing |
 
 The viewer only reads courses. It never writes to them, and `build.lock.json` does not cover it, so a change here cannot make a course out of date.
 
-`_kit/` still draws a simple bar and contents list of its own, for reading a course's `web/index.html` as a file without the viewer. The viewer leaves those out.
+A course's `web/index.html` can also be opened as a file, without the viewer. That plain layout is in `_kit/page.css` and `_kit/page.js`. The viewer leaves both out, so a change to one layout never affects the other.
 
 ## What the viewer expects from a course
 
@@ -38,8 +38,10 @@ This is the whole contract. Change either side of it only together with the othe
 | `web/index.html` | the parts and chapters in `<div class="contents">` |
 | `web/<chapter>.html` | `<head>`, `<main>` and the scripts after it, and each `<h2 id="...">` as a section |
 | `web/cover.jpg`, `<topic>.pdf`, `web/review.html` | if they exist |
-| `web/book.js` | it opens the menu and shows progress through `#menu`, `#toc` and `.pg`, and marks links with `data-ch` as read |
-| `_kit/` | the icon and the Archivo font; the page grid in `style.css`, which `viewer.css` adjusts at the end for the narrower column |
+| `web/book.js` | it gives links with `data-ch` the class `done` when the chapter was read |
+| `web/style.css` | the looks of the text. It sets no columns and no positions |
+| names in `<main>` | `ch`, `lede`, `secs`, `article`, `wide`, `sn`, `box`, `pn`, `nx`, and on the cover `hero`, `intro`, `contents`, `go`: `viewer.css` places these |
+| `_kit/` | the icon and the Archivo font |
 
 ## Files
 

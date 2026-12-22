@@ -30,6 +30,16 @@ web/  *.pdf  cards-anki.tsv     built files, do not edit
 build.lock.json      hashes of sources and built files, written by the build
 ```
 
+## Looks and layout
+
+| File | Decides | Used by |
+|---|---|---|
+| `style.css`, `book.js` | how text, figures, formulas, boxes and cards look and behave | files, viewer and PDF (`style.css`) |
+| `page.css`, `page.js` | where things sit when a page is opened as a file | files only |
+| `print.css` | the same for paper | PDF only |
+
+The layout of the web app is in [`_viewer/`](../_viewer/README.md) and needs no rebuild. Keep columns, positions, bars and menus out of `style.css`.
+
 ## Markup
 
 Pandoc Markdown, with a few additions. A chapter starts with `id`, `n` (its number, or `-`), `part`, `title` and `lede` between `---` lines.

@@ -4,21 +4,23 @@ from itertools import groupby
 from library import read, subject_name
 
 CSS = '<link rel="stylesheet" href="/_viewer/viewer.css">'
+# page.css and page.js lay out a course that is opened as files. The viewer does that itself.
+OWN_LAYOUT = r'<link rel="stylesheet" href="page\.css">|<script src="page\.js"></script>'
 JS = '<script src="/_viewer/viewer.js"></script>'
 
 
 def bar(courses, current=None, menu=False):
-    """The top bar. #menu, #toc and .pg are the names the course's own script (book.js) looks for."""
+    """The top bar."""
     rows = ""
     for subject, group in groupby((c for c in courses if c.built), key=lambda c: c.subject):
         links = "".join(f'<li><a href="{c.url}"{" aria-current=true" if current and c.url == current.url else ""}>'
                         f'<b>{c.title}</b><span>{c.subtitle}</span></a></li>' for c in group)
         rows += f"<h2>{subject_name(subject)}</h2><ul>{links}</ul>"
-    button = '<button id="menu" class="v-menu" type="button" aria-expanded="false" aria-controls="toc">Contents</button>' if menu else ""
+    button = '<button class="v-menu" type="button" aria-expanded="false" aria-controls="v-side">Contents</button>' if menu else ""
     return (f'<header class="v-bar">{button}<a class="v-brand" href="/">Open School</a>'
             f'<details class="v-courses"><summary>{current.title if current else "Courses"}</summary>'
             f'<nav aria-label="Courses">{rows}<a class="v-all" href="/">All courses</a></nav></details>'
-            f'<span class="pg v-progress"></span></header>')
+            f'<span class="v-progress"></span></header>')
 
 
 def menu(course, file):
@@ -39,7 +41,7 @@ def menu(course, file):
         opened = " open" if any(c.file == file for c in chapters) else ""
         out += f"<details{opened}><summary>{title}</summary><ul>{rows}</ul></details>"
     if (course.web / "review.html").is_file(): out += f'<a class="v-row"{here("review.html")} href="review.html">Review cards</a>'
-    return f'<nav class="v-side" id="toc" aria-label="Contents">{out}</nav>'
+    return f'<nav class="v-side" id="v-side" aria-label="Contents">{out}</nav>'
 
 
 def frame(course, file, courses):
@@ -47,7 +49,7 @@ def frame(course, file, courses):
     page = read(course.web / file)
     m = re.search(r"<head>(.*?)</head>.*?(<main\b.*</main>)(.*)</body>", page, re.S)
     if not m: return page
-    head, main, scripts = m.groups()
+    head, main, scripts = (re.sub(OWN_LAYOUT, "", x) for x in m.groups())
     return (f'<!DOCTYPE html>\n<html lang="en"><head>{head}{CSS}</head>\n<body class="v">{bar(courses, course, True)}\n'
             f'<div class="v-shell">{menu(course, file)}\n<div class="v-page">{main}</div></div>{scripts}{JS}</body></html>\n')
 

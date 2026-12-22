@@ -29,9 +29,10 @@ python3 policies/test_check.py                                  # after changing
 4. Do what was asked and nothing else. Report other problems (AGENT-7).
 5. After two failed attempts at the same problem, stop, undo them and report (AGENT-6).
 6. Report what you ran, what it printed and what you did not check (AGENT-4).
-7. Leave no trace of an AI tool as author. Commit under the person's name, without co-author lines, "generated with" lines or session links in commits or pull requests (GIT-1). Record how material was made in `book.json`.
+7. Leave no trace of an AI tool as author. Commit under the person's name, without co-author lines, "generated with" lines or session links in commits (GIT-1). Do not add them to pull requests either, but a footer that your tool adds by itself may stay. Record how material was made in `book.json`.
 8. Name the branch after the change, for example `astronomy/add-pulsar-chapter`. If your tool gave it a name with the tool in it or a random code, rename it before you push (GIT-3).
-9. Do not open the pull request. Push the branch, then give the person a link and a draft of the text, so that they open it as themselves.
+9. You may push your branch and open a pull request whenever the work needs one, without asking. Leave the "I have read" box for the person to tick, and never merge or approve.
+10. Put screenshots of what you add or change in the text of every pull request (GIT-4). [How](policies/review.md#screenshots).
 
 ## Ask first
 

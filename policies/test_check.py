@@ -44,7 +44,8 @@ class Sandbox:
         h = lambda fs: {f.relative_to(self.root / G).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest()[:16] for f in fs if f.is_file()}
         t = self.root / T; src = [f for d in (self.root / G / "_kit", t / "src") for f in d.rglob("*") if f.name != "sources.toml"]
         self.write(f"{T}/build.lock.json", json.dumps(dict(web=dict(inputs=h(src), outputs=h((t / "web").rglob("*"))), pdf=dict(inputs=h(src), outputs=h(t.glob("*.pdf"))))))
-    def failures(self, **k): return check.run(check.Repo(self.root), **k)[0]
+    pull_request = ""
+    def failures(self, **k): return check.run(check.Repo(self.root, pull_request=self.pull_request), **k)[0]
 
 
 CH, WEB, CODE = f"{T}/src/chapters/01-one.md", f"{T}/web/index.html", f"{T}/src/code/count.py"
@@ -77,6 +78,8 @@ BREAK = {
               lambda s: s.commit("Add\n\nGenerated with [Claude Code](x)")],
     "GIT-2": [lambda s: s.commit("x" * 73), lambda s: s.commit("Add this.")],
     "GIT-3": [lambda s: s.git("checkout", "-qb", b) for b in ("claude/add-cells", "Add-Cells", "cells", "stoic-hopper-9a8j2t", "fix-1766426593", "codex/add-cells")],
+    "GIT-4": [lambda s, t=t: setattr(s, "pull_request", t) for t in ("Add cells\n\nWhy: they were missing.", "Add cells\n\n<!-- ![A cell](x.png) -->",
+              "Add cells\n\n```\n![A cell](x.png)\n```", "Add cells\n\n![](x.png)", "Add cells\n\n![image](x.png)", 'Add cells\n\n<img src="x.png">')],
     "POL-1": [lambda s: s.edit("policies/rules.toml", 'id = "REPO-1"', 'id = "REPO-99"'), lambda s: s.write("policies/RULES.md", ""), lambda s: s.write("AGENTS.md", "See REPO-" + "77.")],
     "POL-2": [lambda s: s.write("policies/waivers.toml", '[[waiver]]\nrule = "REPO-4"\npath = "x"\nreason = "r"\napproved_by = "ann"\n'),
               lambda s: s.write("policies/waivers.toml", '[[waiver]]\nrule = "REPO-4"\npath = "x"\n')],
@@ -114,9 +117,14 @@ class Checks(unittest.TestCase):
         self.assertNotIn("GIT-1", {f["rule"] for f in s.failures()})
 
 
-    def test_pull_request_text_credits_no_tool(self):
-        s = self.copy("text"); got = lambda t: [f["rule"] for f in check.run(check.Repo(s.root, pull_request=t))[0]]
-        self.assertEqual(got("Add cells\n\nGenerated with [Claude " + "Code](x)"), ["GIT-1"]); self.assertEqual(got("Add cells\n\nWhy: they were missing."), [])
+    def test_pull_request_may_have_a_footer_but_no_tool_as_co_author(self):
+        s = self.copy("text"); got = lambda t: [f["rule"] for f in check.run(check.Repo(s.root, pull_request=t), only=["GIT-1"])[0]]
+        self.assertEqual(got("Add cells\n\nCo-authored-by: Claude <noreply@" + "anthropic.com>"), ["GIT-1"]); self.assertEqual(got("Add cells\n\nGenerated with [Claude " + "Code](x)"), [])
+
+    def test_pull_requests_with_a_described_screenshot_pass(self):
+        s = self.copy("shots")
+        for t in ("", "\n\n\n", "Add cells\n\n![A cell under the microscope](x.png)", 'Add cells\n\n<img width="300" alt="A cell" src="x.png">', "Add cells\n\n![A cell][1]\n\n[1]: x.png"):
+            with self.subTest(text=t): self.assertEqual(check.run(check.Repo(s.root, pull_request=t))[0], [])
 
     def test_descriptive_branches_pass(self):
         s = self.copy("branches")

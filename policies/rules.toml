@@ -217,9 +217,9 @@ id = "GIT-1"
 title = "People are the authors, not tools"
 kind = "check"
 level = "must"
-text = "The author and committer are people. No AI tool appears as author or co-author, or in a \"generated with\" line or session link, in a commit message, pull request title or pull request description."
+text = "The author and committer are people. No AI tool appears as author or co-author, or in a \"generated with\" line or session link, in a commit message. A pull request has no co-author line for a tool, but its description may carry the footer that a tool adds by itself."
 why = "Authorship means answering for the change, and a tool cannot. How the material was made is recorded in book.json, where readers see it."
-fix = "Correct the author and message with git commit --amend, or git rebase for older commits. Edit the pull request text on GitHub."
+fix = "Correct the author and message with git commit --amend, or git rebase for older commits. Delete a co-author line from the pull request text on GitHub."
 emails = ['@anthropic\.com$', '@openai\.com$', '@cursor\.com$', '@aider\.chat$', '\+copilot@users\.noreply\.github\.com$', 'devin-ai-integration', 'google-labs-jules']
 names = ['^claude( (code|opus|sonnet|haiku|fable)\b.*)?$', '^(github )?copilot\b', '^chatgpt\b', '^(openai )?codex\b', '^cursor( agent)?$', '^gemini( cli| code assist)?$', '^aider\b', '^devin( ai)?$']
 lines = ['generated (with|by) \W*(claude|copilot|chatgpt|codex|cursor|gemini|aider|devin)\b', '^claude-session:', 'claude\.ai/code', 'claude\.com/claude-code']
@@ -246,6 +246,15 @@ exempt = ["main"]
 shape = '[a-z0-9]+([/._-][a-z0-9]+)+'
 tools = ['(^|[/._-])(claude|anthropic|copilot|chatgpt|openai)($|[/._-])', '^(aider|codex|cursor|devin|gemini|jules)/']
 random = ['\d[a-z]+\d', '\d{6,}', '[0-9a-f]{12,}']
+
+[[rule]]
+id = "GIT-4"
+title = "Pull requests show what they change"
+kind = "check"
+level = "must"
+text = "The description of every pull request has at least one screenshot of what it adds or changes, and every image in it has a text alternative. If no page changed, show the result another way, such as the output of a command or a rendered document."
+why = "A picture shows a reviewer in seconds what a diff of built files hides, and it proves that the writer looked."
+fix = "Edit the description on GitHub and drag a screenshot into it. Between the square brackets, say what it shows. See policies/review.md."
 
 [[rule]]
 id = "POL-1"
@@ -360,7 +369,7 @@ id = "AGENT-1"
 title = "A person answers for every change"
 kind = "review"
 level = "must"
-text = "The person who opens a pull request has read all of it, can explain it and fixes what is wrong with it, however it was written."
+text = "Before a pull request is merged, the person who opened it, or whose agent opened it, has read all of it, can explain it and fixes what is wrong with it, however it was written."
 why = "Responsibility cannot be delegated to a tool."
 
 [[rule]]

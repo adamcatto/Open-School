@@ -2,6 +2,12 @@
 
 
 
+## Screenshots
+
+<!-- Every pull request needs at least one (GIT-4). Drag pictures in here, and say what each one shows between the square brackets. For a changed page, include a narrow screen and dark mode. If no page changed, show the output of a command or the rendered document. -->
+
+
+
 ## How you know it is right
 
 <!-- Commands you ran and their last line. Sources you opened for new numbers. -->

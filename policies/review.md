@@ -20,6 +20,20 @@ Do not spend time on spacing or spelling that a check could find. If you keep fi
 
 Look hardest where the prose is smoothest. Generated text is seldom clumsy and sometimes wrong, so its polish tells you nothing.
 
+## Screenshots
+
+Every pull request shows what it adds or changes (GIT-4), so that a reviewer knows what to expect before opening a file.
+
+- **New or changed page, figure or layout**: the page on a wide screen, on a narrow one and in dark mode. For a change, show before and after.
+- **New topic**: the cover, a typical chapter, a live figure and a page of the PDF.
+- **Program, build or rule**: the output of the command, or the rendered document.
+
+Say in the text alternative what the picture shows. Take the pictures from the version you push, and take them again if it changes. Use only pictures of this project, without names, mail or other private things from your screen.
+
+On GitHub, drag the picture into the description. Do not commit it to the branch that will be merged, because it would stay in the history for good. An agent cannot drag, so it puts the pictures on a separate branch that is never merged, such as `viewer/screenshots`, and links to them by commit. Do not delete that branch, or the pictures disappear from the pull request.
+
+The check sees only that there is a described picture. Whether it shows the change is for the reviewer to decide.
+
 ## Comments
 
 Say what is wrong, quote the rule if there is one, and suggest a repair. Mark each comment as one of:

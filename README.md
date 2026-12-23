@@ -28,6 +28,18 @@ It opens every course in one place in your browser, with a menu for chapters and
 
 All rules, the reasons for them and the code that enforces them are in [`policies/`](policies/README.md).
 
+## Why branches are named "de-slop"
+
+Some branches here have names like `de-slop/muon-clocks`. A de-slop branch repairs a passage that readers find hard to follow.
+
+AI can produce great content, and it can still be slop. The facts may be right and the sentences smooth, but the text does not consider what its reader knows. It gives a number without saying what to compare it with, uses a term before explaining it, or starts an example without saying what it is for. People who know their subject well write this way too.
+
+For example, a chapter of the physics course used to open with muons made "about 15 km up". That was true, but it did not say above what, what a muon is, or why a chapter on space and time starts there. The [repair](https://github.com/adamcatto/Open-School/pull/48) opens with the question the chapter answers, then introduces the muons and says what they show.
+
+To de-slop a passage is to add the missing context, reorder or reword what is unclear, and cut what does not help. The claims stay the same. The name tells a reviewer what to check: can a newcomer follow the text now?
+
+To repair a passage yourself, read [the de-slopping guide](policies/de-slop.md) and name your branch `de-slop/<passage>`.
+
 ## Licence
 
 Use, change and share this material, also commercially, as long as you give credit.

@@ -267,7 +267,7 @@ class GitHub(BaseHTTPRequestHandler):
     """A stand-in for GitHub: a sign-in, and repositories with trees, commits, branches and pull requests, kept in memory."""
     @classmethod
     def start(cls, home, push=False):
-        cls.home, cls.push, cls.trees, cls.commits, cls.blobs, cls.refs, cls.pulls, cls.tried, cls.challenge, cls.revoked = home, push, {"T0": {}}, {}, {}, {}, [], [], None, []
+        cls.home, cls.push, cls.trees, cls.commits, cls.blobs, cls.refs, cls.pulls, cls.tried, cls.challenge, cls.revoked, cls.gists, cls.scope, cls.between = home, push, {"T0": {}}, {}, {}, {}, [], [], None, [], [], "public_repo,gist", None
         s = ThreadingHTTPServer(("127.0.0.1", 0), cls); threading.Thread(target=s.serve_forever, args=(.05,), daemon=True).start(); return s, f"http://127.0.0.1:{s.server_address[1]}"
 
     def log_message(self, *a): pass
@@ -286,10 +286,11 @@ class GitHub(BaseHTTPRequestHandler):
         if path == "/login/oauth/authorize": G.challenge = args["code_challenge"]; return 302, {"to": args["redirect_uri"] + "?code=c0de&state=" + args["state"]}
         if path == "/login/oauth/access_token":
             made = base64.urlsafe_b64encode(hashlib.sha256(q["code_verifier"].encode()).digest()).rstrip(b"=").decode()
-            return 200, {"access_token": "gho_key", "scope": "public_repo"} if (q["code"], q["client_secret"], made) == ("c0de", "secret", G.challenge) else {"error": "bad_verification_code"}
+            return 200, {"access_token": "gho_key", "scope": G.scope} if (q["code"], q["client_secret"], made) == ("c0de", "secret", G.challenge) else {"error": "bad_verification_code"}
         if path.startswith("/applications/"): G.revoked.append(q["access_token"]); return 204, {}
         if self.headers.get("Authorization") != "Bearer gho_key": return 401, {"message": "Bad credentials"}
         if path == "/user": return 200, {"login": "ann", "id": 7, "name": "Ann A"}
+        if path.startswith("/gists"): return self.gist(how, path.split("/")[2:], q)
         m = re.fullmatch(r"/repos/([^/]+/[^/]+)(/.*)?", path); repo, rest = m[1], m[2] or ""; refs = G.refs.setdefault(repo, {})
         if not rest: return 200, {"full_name": repo, "default_branch": "main", "permissions": {"push": G.push}}
         if rest == "/forks": G.refs["ann/open-school"] = {"main": "old", **G.refs.get("ann/open-school", {})}; return 202, {"full_name": "ann/open-school"}
@@ -302,12 +303,26 @@ class GitHub(BaseHTTPRequestHandler):
         if rest.startswith("/git/ref/heads/"): return 200, {"object": {"sha": refs[rest[15:]]}}
         if rest.startswith("/git/refs/heads/"): refs[rest[16:]]; refs[rest[16:]] = q["sha"]; return 200, {}
         if rest.startswith("/compare/"): return 200, {"behind_by": 0}
-        if rest == "/pulls" and how == "GET": return 200, [p for p in G.pulls if p["state"] == "open" and p["asked"]["head"] == args["head"]]
+        if rest == "/pulls" and how == "GET": return 200, [p for p in G.pulls if (args["state"] == "all" or p["state"] == "open") and args.get("head", p["asked"]["head"]) == p["asked"]["head"]]
+        if rest.endswith("/files"): return 200, [{"filename": f} for f in G.pulls[int(rest.split("/")[2]) - 1]["files"]]
         if rest == "/pulls":
-            owner, branch = q["head"].split(":"); G.pulls.append({"number": len(G.pulls) + 1, "state": "open", "title": q["title"], "body": q["body"], "html_url": f"https://github.com/{repo}/pull/{len(G.pulls) + 1}", "asked": q, "head": {"ref": branch, "repo": {"full_name": f"{owner}/open-school"}}}); return 201, G.pulls[-1]
+            owner, branch = q["head"].split(":"); G.pulls.append({"number": len(G.pulls) + 1, "state": "open", "title": q["title"], "body": q["body"], "html_url": f"https://github.com/{repo}/pull/{len(G.pulls) + 1}", "asked": q, "user": {"login": "ann"}, "created_at": "2026-12-23T10:00:00Z", "merged_at": None, "files": ["generated-materials/maths/sums/src/chapters/01-one.md"], "head": {"ref": branch, "repo": {"full_name": f"{owner}/open-school"}}}); return 201, G.pulls[-1]
         if rest.startswith("/pulls/"):
             p = G.pulls[int(rest[7:]) - 1]; p["head"]["sha"] = G.refs[p["head"]["repo"]["full_name"]][p["head"]["ref"]]; p.update(q); return 200, p
         raise KeyError(path)
+
+
+    def gist(self, how, at, q):
+        """Gists with all their versions. What GitHub.between holds is written by another device just before the next change."""
+        G = GitHub; show = lambda g, n=-1: {"id": g["id"], "created_at": g["id"], "html_url": f"https://gist.github.com/ann/{g['id']}", "files": {k: {"content": v} for k, v in g["versions"][n].items()}, "history": [{"version": f"v{i}"} for i in reversed(range(len(g["versions"])))]}
+        if not at and how == "GET": return 200, [show(g) for g in G.gists]
+        if not at: G.gists.append({"id": f"g{len(G.gists)}", "public": q["public"], "versions": [{k: v["content"] for k, v in q["files"].items()}]}); return 201, show(G.gists[-1])
+        g = next((g for g in G.gists if g["id"] == at[0]), None)
+        if not g: return 404, {"message": "Not Found"}
+        if how == "PATCH":
+            for files in filter(None, (G.between, q["files"])): new = {**g["versions"][-1], **{k: v and v["content"] for k, v in files.items()}}; g["versions"].append({k: v for k, v in new.items() if v})
+            G.between = None
+        return 200, show(g, int(at[1][1:]) if len(at) > 1 else -1)
 
 
 class Site(SmallCourse):
@@ -368,7 +383,7 @@ class Site(SmallCourse):
         for to in ("//evil.example", "https://evil.example", "/\\evil.example", "/a%0d%0aSet-Cookie:x"): self.assertIn("|/changes/;", self.ask("GET", f"/_viewer/sign-in?to={to}")[2]["Set-Cookie"], to)
 
     def test_who_is_signed_in_and_signing_out(self):
-        me = lambda: json.loads(self.ask("GET", "/_viewer/api/me")[1]); self.assertIsNone(me()["login"]); self.signed_in(); self.assertEqual(me(), {"login": "ann", "name": "Ann A"}); s, b, h = self.ask("GET", "/_viewer/api/me"); self.assertNotIn(b"gho_", b); self.assertEqual(h["Cache-Control"], "no-store")
+        me = lambda: json.loads(self.ask("GET", "/_viewer/api/me")[1]); self.assertIsNone(me()["login"]); self.signed_in(); self.assertEqual(me(), {"login": "ann", "name": "Ann A", "follows": True}); s, b, h = self.ask("GET", "/_viewer/api/me"); self.assertNotIn(b"gho_", b); self.assertEqual(h["Cache-Control"], "no-store")
         self.call("sign-out", {}); self.assertEqual(GitHub.revoked, ["gho_key"])
 
     def test_other_websites_cannot_ask(self):
@@ -405,6 +420,51 @@ class Site(SmallCourse):
 
     def test_someone_who_may_write_to_the_original_gets_no_copy(self):
         GitHub.push = True; self.signed_in(); self.change((0, 1, ["Mine, {@eq:sum}."])); self.call("contribute", {"title": "Say it", "what": "Why."}); self.assertIn("maths/say-it", GitHub.refs["school/open-school"]); self.assertNotIn(("POST", "/repos/school/open-school/forks"), GitHub.tried)
+
+    def device(self):
+        """A browser that is signed in: change(*splices) edits chapter one, and follow() brings it and the account together."""
+        class Device:
+            def __init__(d): d.draft, d.seen, d.touched = {}, None, False
+            def change(d, *splices): self.draft = d.draft; self.change(*splices); d.draft, d.touched = self.draft, True
+            def follow(d):
+                mine = {"course": "maths/sums", **d.draft} if d.draft.get("files") else None; a = self.call("follow", {"seen": d.seen, "changed": {"draft:maths/sums": mine} if d.touched else {}})
+                if "items" in a: d.draft = a["items"].get("draft:maths/sums", {})
+                if a.get("id"): d.seen = {"id": a["id"], "version": a["version"]}
+                d.touched = False; return a
+            def text(d): return d.draft.get("files", {}).get("chapters/01-one.md", "")
+        return Device()
+
+    def test_changes_reach_every_device_of_the_account(self):
+        self.call("follow", {}, says="Sign in"); self.signed_in(); phone, desk = self.device(), self.device(); self.assertEqual(desk.follow()["items"], {}); self.assertEqual(GitHub.gists, [])
+        phone.change((0, 1, ["From the phone, {@eq:sum}."])); phone.follow(); self.assertFalse(GitHub.gists[0]["public"]); desk.follow(); self.assertIn("From the phone", desk.text()); self.assertTrue(desk.follow()["same"])
+        desk.change((7, 0, ["From the desk."])); phone.change((0, 1, ["Again from the phone, {@eq:sum}."])); self.assertEqual(desk.follow()["clashes"], []); self.assertEqual(phone.follow()["clashes"], []); desk.follow()
+        for d in (phone, desk): self.assertIn("Again from the phone", d.text()); self.assertIn("From the desk", d.text())
+        phone.draft, phone.touched = {}, True; phone.follow(); desk.follow(); self.assertEqual(desk.draft, {})                  # sent or thrown away on one device: gone on the other
+
+    def test_two_devices_that_changed_the_same_passage(self):
+        self.signed_in(); phone, desk = self.device(), self.device(); phone.change((0, 1, ["Phone, {@eq:sum}."])); desk.change((0, 1, ["Desk, {@eq:sum}."]), (7, 0, ["More."])); phone.follow()
+        self.assertEqual(desk.follow()["clashes"], ["First"]); self.assertIn("Desk, ", desk.text()); self.assertIn("Phone, ", str(GitHub.gists[0]["versions"][-2])); phone.follow(); self.assertEqual(phone.text(), desk.text())
+
+    def test_two_devices_that_write_at_the_same_moment(self):
+        self.signed_in(); phone, desk = self.device(), self.device(); phone.change((0, 1, ["Phone, {@eq:sum}."])); phone.follow(); desk.follow()
+        phone.change((7, 0, ["Late words."])); name = "draft.maths.sums.json"; GitHub.between = {name: {"content": json.dumps({"name": "draft:maths/sums", "kept": {"course": "maths/sums", **phone.draft}})}}
+        desk.change((0, 1, ["Desk, {@eq:sum}."])); desk.follow(); self.assertIn("Desk, ", desk.text()); self.assertIn("Late words.", desk.text()); self.assertIn("Late words.", GitHub.gists[0]["versions"][-1][name])
+
+    def test_a_deleted_gist_is_made_again_from_what_the_device_has(self):
+        self.signed_in(); d = self.device(); d.change((0, 1, ["Mine, {@eq:sum}."])); d.follow(); GitHub.gists.clear(); self.assertEqual(d.follow(), {"all": True}); self.assertIn("Mine, ", d.text())
+        d.seen, d.touched = None, True; d.follow(); self.assertEqual(len(GitHub.gists), 1); self.assertIn("Mine, ", d.text())
+
+    def test_only_drafts_and_sent_changes_are_kept_on_the_account(self):
+        self.signed_in(); sent = {"url": "https://github.com/school/open-school/pull/1", "number": 1, "title": "x", "at": 1, "draft": {}}
+        for name, x in (("other", {}), ("draft:maths/sums", {"course": "maths/other", "files": {}, "base": {}}), ("sent:1", {**sent, "url": "javascript:alert(1)"}), ("sent:2", sent)): self.call("follow", {"changed": {name: x}}, says="cannot be read")
+        self.assertEqual(GitHub.gists, []); self.assertEqual(self.call("follow", {"changed": {"sent:1": sent}})["items"], {"sent:1": sent})
+
+    def test_without_the_second_permission_changes_stay_in_the_browser(self):
+        GitHub.scope = "public_repo"; self.signed_in(); self.assertEqual(json.loads(self.ask("GET", "/_viewer/api/me")[1]), {"login": "ann", "name": "Ann A", "follows": False})
+
+    def test_own_pull_requests_are_listed(self):
+        self.signed_in(); self.change((0, 1, ["Mine, {@eq:sum}."])); self.call("contribute", {"title": "Say it", "what": "Why."}); GitHub.pulls += [{**GitHub.pulls[0], "number": 2, "user": {"login": "bob"}}, {**GitHub.pulls[0], "number": 3, "state": "closed", "merged_at": "2026-12-23"}, {**GitHub.pulls[0], "number": 4, "files": ["README.md"]}]
+        self.assertEqual([(p["number"], p["state"], p["text"]) for p in self.call("pulls", {})["pulls"]], [(1, "waits for review", True), (3, "accepted", False), (4, "waits for review", False)])
 
     def test_a_key_that_ended_signs_the_person_out(self):
         self.signed_in(); self.change((0, 1, ["Mine, {@eq:sum}."])); self.cookie = f"{app.SiteHandler.KEY}=" + base64.urlsafe_b64encode(b'{"token": "gone"}').decode(); self.call("contribute", {"title": "Say it", "what": "Why."}, says="Sign in again")

@@ -239,6 +239,10 @@ function editHead() {
 addEventListener('beforeunload', e => { if (open && open.dirty && open.dirty()) e.preventDefault(); });
 
 let resume = false; try { resume = !!sessionStorage.getItem('v-edit'); } catch { }
+if (site) {                               // changes that arrive from the reader's other devices
+  site.onmove(async names => { if (names.includes(`draft:${course}`) && !open) try { await fetchState(); if (!open) { tools(-1); draw(); } } catch (e) { say(e.message, true); } });
+  site.follow().catch(() => { });
+}
 if (resume) toggle(true); else if (site) site.touches(course, chapter).then(yes => yes && fetchState().then(draw)).catch(e => say(e.message, true));
 else if ('changed' in document.body.dataset) fetchState().then(draw).catch(e => say(e.message, true));
 }

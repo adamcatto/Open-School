@@ -10,7 +10,7 @@ import argparse, base64, hashlib, hmac, json, mimetypes, os, re, sys, threading,
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qsl, unquote, urlsplit
-import api, drafts, landing, library, pages, send, source, work
+import api, drafts, follow, landing, library, pages, send, source, work
 
 HERE = Path(__file__).resolve().parent
 OWN = {"landing.css": HERE / "landing.css", "landing.js": HERE / "landing.js",
@@ -132,7 +132,8 @@ class SiteHandler(PublicHandler):
     """
     KEY, TRY = "__Host-github", "__Host-github-try"     # a browser takes such cookies only from this very site, over https
     CALLS = {"chapter": drafts.chapter, "edit": drafts.edit, "changes": drafts.changes}
-    SMALL, LARGE = 2_000_000, 24_000_000                # bytes in a request; the larger one only to send a contribution
+    ACCOUNT = {"contribute": lambda q, who: send.contribute(q, who["token"]), "follow": lambda q, who: follow.follow(q, who["token"]), "pulls": lambda q, who: follow.pulls(who.get("login"), who["token"])}
+    SMALL, LARGE = 2_000_000, {"contribute": 24_000_000, "follow": 8_000_000}       # bytes in a request
     busy, sending = (threading.BoundedSemaphore(4) for _ in range(2))       # how many are worked on at the same time; sending waits for GitHub
 
     def find(self, path): return site_answer(path) or public_answer(path)
@@ -141,7 +142,7 @@ class SiteHandler(PublicHandler):
         url = urlsplit(self.path); q = dict(parse_qsl(url.query))
         if url.path == "/_viewer/sign-in": return self.sign_in(q)
         if url.path == "/_viewer/signed-in": return self.signed_in(q)
-        if url.path == "/_viewer/api/me": who = self.who(); return self.json(200, {"login": who.get("login"), "name": who.get("name", "")})
+        if url.path == "/_viewer/api/me": who = self.who(); return self.json(200, {"login": who.get("login"), "name": who.get("name", ""), "follows": bool(who.get("gists"))})
         super().do_GET()
 
     def do_POST(self):
@@ -149,19 +150,19 @@ class SiteHandler(PublicHandler):
         try: size = int(self.headers.get("Content-Length") or 0)
         except ValueError: size = -1
         if self.headers.get("Origin") != self.origin() or self.headers.get("Content-Type", "").split(";")[0] != "application/json": return self.reply(403, "text/plain", REFUSAL)
-        token = self.who().get("token")
-        if name == "contribute" and not token: return self.json(401, {"error": "Sign in with GitHub first."})
-        if not 0 <= size <= (self.LARGE if name == "contribute" else self.SMALL): return self.json(413, {"error": "That is too large. Use fewer or smaller pictures."})
+        who = self.who(); token = who.get("token")
+        if name in self.ACCOUNT and not token: return self.json(401, {"error": "Sign in with GitHub first."})
+        if not 0 <= size <= self.LARGE.get(name, self.SMALL): return self.json(413, {"error": "That is too large. Use fewer or smaller pictures."})
         try: q = json.loads(self.rfile.read(size))
         except (ValueError, RecursionError): q = None
         if not isinstance(q, dict): return self.json(400, {"error": "The request could not be read."})
         if name == "sign-out":
             if token: send.forget(token)
             return self.json(200, {}, [self.cookie(self.KEY, "", 0)])
-        if name != "contribute" and name not in self.CALLS: return self.json(404, {"error": "This site cannot do that."})
-        turn = self.sending if name == "contribute" else self.busy
+        if name not in self.ACCOUNT and name not in self.CALLS: return self.json(404, {"error": "This site cannot do that."})
+        turn = self.sending if name in self.ACCOUNT else self.busy
         if not turn.acquire(timeout=20): return self.json(503, {"error": "The site is busy. Try again in a moment."})
-        try: self.json(200, send.contribute(q, token) if name == "contribute" else self.CALLS[name](q))
+        try: self.json(200, self.ACCOUNT[name](q, who) if name in self.ACCOUNT else self.CALLS[name](q))
         except send.SignedOut as e: self.json(401, {"error": str(e)}, [self.cookie(self.KEY, "", 0)])
         except source.Refused as e: self.json(400, {"error": str(e)})
         except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError) as e:

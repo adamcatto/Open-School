@@ -258,6 +258,46 @@ class Safety(unittest.TestCase):
     def test_changes_cannot_be_asked_for_with_a_link(self): self.assertEqual(self.ask("GET", "/_viewer/api/name?name=x")[0], 404)
 
 
+class Public(unittest.TestCase):
+    """The server with --public, started as a web host starts it, on the real courses."""
+    @classmethod
+    def setUpClass(cls):
+        with socket.socket() as s: s.bind(("127.0.0.1", 0)); cls.port = s.getsockname()[1]
+        cls.program = subprocess.Popen([app.sys.executable, str(app.HERE), "--public"], env={**os.environ, "PORT": str(cls.port)}, stdout=subprocess.PIPE, text=True)
+        cls.addClassCleanup(cls.program.stdout.close); cls.addClassCleanup(cls.program.wait); cls.addClassCleanup(cls.program.kill); cls.said = cls.program.stdout.readline()
+        cls.course = next(c for c in library.courses() if c.built); cls.chapter = cls.course.url + cls.course.parts[0][1][0].file
+
+    def ask(self, method, path, body=None, **headers):
+        c = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10); self.addCleanup(c.close)
+        c.request(method, path, body, {"Host": "open-school.example", **{k.replace("_", "-"): v for k, v in headers.items()}}); r = c.getresponse(); return r.status, r.read(), r.headers
+
+    def test_anyone_can_read(self):
+        self.assertIn(str(self.port), self.said)
+        for p in ("/", "/courses/", self.course.url, self.chapter, self.course.url + "book.js", "/_viewer/viewer.js"): self.assertEqual(self.ask("GET", p)[0], 200, p)
+        s, body, h = self.ask("HEAD", "/"); self.assertEqual((s, body), (200, b"")); self.assertGreater(int(h["Content-Length"]), 0)
+
+    def test_pages_offer_nothing_to_edit_or_set_up(self):
+        for p in ("/", "/courses/", self.course.url, self.chapter, "/nope"):
+            text = self.ask("GET", p)[1].decode()
+            for x in ("/profile/", "/changes/", "edit.js", "edit.css", "kitmark.js", "setup.js", "v-edit", "v-you", "data-course", str(library.ROOT.parent)): self.assertNotIn(x, text, p)
+
+    def test_nothing_of_the_editor_can_be_reached(self):
+        for name in [*api.READ, *api.CHANGE]:
+            self.assertEqual(self.ask("GET", f"/_viewer/api/{name}")[0], 404, name)
+            for method in ("POST", "PUT", "DELETE", "PATCH", "OPTIONS"): self.assertEqual(self.ask(method, f"/_viewer/api/{name}", "{}", Origin="http://open-school.example", Content_Type="application/json")[0], 501, name)
+        for p in ("/profile/", "/changes/", "/_viewer/changes.patch", "/_viewer/formulas.js", *(f"/_viewer/{f}" for f in app.EDITOR), f"/_viewer/picture{self.course.url}a.png", self.course.url + "src/book.json",
+                  self.course.url + "..%2fsrc/book.json", self.course.url + "%2fetc/passwd", "/.open-school/profile.json", "/.git/config"): self.assertEqual(self.ask("GET", p)[0], 404, p)
+        self.assertIn(self.ask("GET", self.course.url + "%00")[0], (400, 404)); self.assertIn(self.ask("GET", self.course.url + "x" * 5000)[0], (400, 404))
+
+    def test_a_file_is_sent_again_only_when_it_changed(self):
+        s, body, h = self.ask("GET", self.chapter); self.assertEqual(s, 200)
+        for tag in (h["ETag"], "W/" + h["ETag"]): self.assertEqual(self.ask("GET", self.chapter, If_None_Match=tag)[:2], (304, b""))
+        self.assertEqual(self.ask("GET", self.chapter, If_None_Match='"other"')[1], body)
+
+    def test_a_wrong_port_is_explained(self):
+        r = subprocess.run([app.sys.executable, str(app.HERE), "--public"], env={**os.environ, "PORT": "x"}, capture_output=True, text=True); self.assertEqual(r.returncode, 1); self.assertIn("not a number", r.stderr)
+
+
 class Ports(unittest.TestCase):
     def consecutive_free(self, n=3):
         for start in range(20000, 40000):

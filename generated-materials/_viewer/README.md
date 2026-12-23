@@ -38,9 +38,29 @@ The profile is the file `.open-school/profile.json` at the top of the copy you s
 
 ### Who can do what
 
-The server listens on your computer only. It refuses requests from other websites and changes that do not come from its own pages. Another person or program that can use your computer can still reach it. Programs that you run in the editor have the same rights as you, so read a program before you run it.
+Without `--public`, the server listens on your computer only. It refuses requests from other websites and changes that do not come from its own pages. Another person or program that can use your computer can still reach it. Programs that you run in the editor have the same rights as you, so read a program before you run it.
 
 An agent is started so that it can read the folder but is not allowed to change files. Its answer goes into the editor and is saved only when you press Save. It uses your own account with that agent.
+
+## Put it online
+
+```bash
+python3 generated-materials/_viewer --public
+```
+
+This serves the built courses to anyone who can reach the computer, for reading only. It listens on all network addresses, on the port in the variable `PORT` (which web hosts set), or in `--port`, or else 8765. It opens no browser and never tries another port.
+
+A public server has no editor, profile, changes page or agents. It answers only requests to read a page (GET and HEAD) and has no route to `api.py`, so a visitor cannot write a file, run a program or see the sources, the profile or git. Progress and recall cards stay in each visitor's browser. Never put the viewer online without `--public`.
+
+On [Render](https://render.com/docs/web-services), make a web service from this repository with the language Python 3 and:
+
+| Field | Value |
+|---|---|
+| Branch | `main` |
+| Build Command | `echo "nothing to build"` |
+| Start Command | `python3 generated-materials/_viewer --public` |
+
+Render then publishes each change to `main` by itself.
 
 ## Who changes what
 

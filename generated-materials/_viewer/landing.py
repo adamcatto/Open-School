@@ -1,6 +1,7 @@
 """The landing page: what Open School is, shown with real pieces of its courses."""
 import re
 from html.parser import HTMLParser
+import pages
 from library import read
 from pages import CSS, OWN_LAYOUT, shell, you
 
@@ -100,13 +101,16 @@ def landing(courses):
     program = example(courses, PROGRAM, "Programs you can run", "Short Python programs, each with the output it printed.", "A short program with its output", "program")
     card = example(courses, CARD, "Recall cards", "Questions on what you just read. They come back for review after longer and longer gaps.", "A recall card to try", "card")
     routes = "".join(route(c) for c in built)
+    setup = edit = ""
+    if pages.EDITING:
+        setup = '<a href="/profile/">Set up editing</a>'
+        edit = ('<p>You can edit a course where you read it. Open a chapter and press Edit. Your changes are saved as files in your own folder, where git tracks them, until you send them.</p>\n'
+                f'<div class="l-connect">{connect()}</div>\n')
     return shell("Open School", f'''{STYLE}
 <section class="l-hero"><div><h1>Open courses that anyone can contribute to</h1>
 <p>Open School is a free, crowdsourced curriculum. Each course covers one topic from the basics up, with interactive figures, short programs and practice questions.</p>
-<p class="l-go"><a href="/courses/">See all courses</a><a href="/profile/">Set up editing</a></p></div><ul>{covers}</ul></section>
+<p class="l-go"><a href="/courses/">See all courses</a>{setup}</p></div><ul>{covers}</ul></section>
 {figure}<div class="l-pair">{program}{card}</div>
 {f'<section class="l-routes"><h2>What each course covers</h2>{routes}</section>' if routes else ""}
 <section class="l-open"><h2>Contribute</h2><p>Report or fix a mistake, add a figure or a problem, review a topic you know, or write a new course. Text and figures are licensed under CC BY 4.0: you can use, change and share them if you give credit.</p>
-<p>You can edit a course where you read it. Open a chapter and press Edit. Your changes are saved as files in your own folder, where git tracks them, until you send them.</p>
-<div class="l-connect">{connect()}</div>
-<p><a href="{REPO}/blob/main/CONTRIBUTING.md">How to contribute</a><a href="{REPO}/issues">Report a mistake</a><a href="{REPO}">Source on GitHub</a></p></section>''', courses).replace('class="v-library"', 'class="l-page"').replace("</body>", SCRIPT + "</body>")
+{edit}<p><a href="{REPO}/blob/main/CONTRIBUTING.md">How to contribute</a><a href="{REPO}/issues">Report a mistake</a><a href="{REPO}">Source on GitHub</a></p></section>''', courses).replace('class="v-library"', 'class="l-page"').replace("</body>", SCRIPT + "</body>")

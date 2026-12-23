@@ -363,7 +363,7 @@ id = "LEARN-6"
 title = "The idea comes first"
 kind = "review"
 level = "should"
-text = "Each chapter and section opens with its central idea and why it matters. Examples and stories come after it, and the text says what they are there to show."
+text = "Each chapter and section opens with its central idea and why it matters. Examples and stories come after it, and the text says what they are there to show. A chapter takes up what the one before left open, and leads into the next."
 why = "A reader who does not know why they are reading about something stops reading."
 
 [[rule]]

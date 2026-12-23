@@ -8,9 +8,22 @@ Use this page when you write, when you review, and when you repair a passage tha
 
 Open every chapter and section with its central idea and why it matters (LEARN-6). Then bring in the example, and say what the example is there to show. Keep that idea in view: each later paragraph should add to it.
 
-A chapter on space and time that starts with "Muons are made about 15 km up" loses its reader at once. Why muons? Start with the idea, that a moving clock runs slow. Then the muons have a job, because they are the evidence.
+A chapter on space and time that starts with "Muons are made about 15 km up" loses its reader at once. Why muons? Start with the reason for the chapter: it finds out how energy of motion can become mass. The way there leads through moving clocks, which run slow. Then the muons have a job, because they are the evidence.
 
 **Test:** cover the title and the summary under it, and read only the first paragraph. Can you say what the chapter is about? A question or a story may still come first, if it raises the chapter's own question and the reader can see that it does.
+
+## Link the chapters
+
+A reader who finishes a chapter should want the next one, and know why it comes next (LEARN-6).
+
+- **At the start**, take up something the last chapter left open, and say how this chapter answers it. This belongs in the first paragraph, because it is the reason for the chapter.
+- **Near the end**, raise the question that the next chapter answers, and link to it. Let the question grow out of what the reader has just learned. "In the next chapter we will look at time" announces a topic and gives no reason to care.
+
+For example, a chapter that lists the particles gives their masses in electronvolts, a unit of energy. It can end by asking how energy becomes mass. The next chapter, on space, time and energy, opens with that question.
+
+The first chapter has nothing to take up, and the last has nothing to point to. If you cannot find a link between two neighbours, ask whether they are in the right order.
+
+**Test:** read only the end of one chapter and the first paragraph of the next. Do they sound like one conversation?
 
 ## Build the scene
 

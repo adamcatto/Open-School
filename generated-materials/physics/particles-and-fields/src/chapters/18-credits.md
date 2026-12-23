@@ -10,6 +10,7 @@ lede: Where the numbers came from, whose ideas these are, and where to go next.
 
 - **Muon pairs** ({@ch:evidence}). CMS Collaboration, muon pairs from the 2010 run of the Large Hadron Collider at 7 TeV, selected for education and published on the CERN Open Data Portal under CC0 (record 700, DOI 10.7483/OPENDATA.CMS.CB8H.MFFA). The analysis, and any errors in it, are this booklet's and not the Collaboration's.
 - **Masses, lifetimes, couplings and mixing of quarks.** Particle Data Group, *Review of Particle Physics*, 2026 edition.
+- **Muons from the sky** ({@ch:spacetime}). Where they are made, and how many arrive: Particle Data Group, *Review of Particle Physics*, review of cosmic rays, 2022 edition.
 - **Mixing of neutrinos.** NuFIT 6.0, I. Esteban and others, 2024.
 - **The muon's magnetism.** Muon g−2 Collaboration at Fermilab, final result, 2025. The prediction is that of the Muon g−2 Theory Initiative, 2025.
 - **Numbers for the running of the Higgs coupling.** G. Degrassi and others, "Higgs mass and vacuum stability in the Standard Model at NNLO", 2012.

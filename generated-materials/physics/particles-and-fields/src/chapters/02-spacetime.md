@@ -6,19 +6,33 @@ title: Space, time and energy
 lede: Nothing outruns light, and everybody measures the same speed for it. From that alone, moving clocks slow down and mass turns out to be energy at rest.
 ---
 
-Muons are made about 15 km up, when particles from space hit the air. A muon at rest lives 2.2 millionths of a second on average. Even at the speed of light it should cover 660 m and die. Yet they arrive: about one per minute crosses each square centimetre of the ground, and several pass through you every second.
+In {@ch:scale} we met particles that are made by smashing other particles together: the energy of motion becomes the mass of something new. How can motion turn into matter, and how much energy does a given mass cost? This chapter finds the answer. **Mass is a form of energy**, the energy that a thing has when it is at rest. That is what $E = mc^2$ says, and it is why we can give masses in electronvolts.
 
-The muons are not breaking a rule. Their clocks run slow.
+The way to that answer leads through time. The particles in these collisions move at nearly the speed of light, and at such speeds time does not pass at the same rate for everyone. A clock that moves past you runs slower than the one on your wrist, and the faster it moves, the slower it runs. The clock is not broken. As you measure it, everything that travels with it slows down in the same way. At everyday speeds the effect is far too small to notice. Once we know how motion changes time and space, the rule for energy and mass follows.
+
+So we begin with clocks. Do moving ones really run slow? The evidence is falling on you now.
+
+## Muons: clocks that fall from the sky
+
+Fast particles from space, mostly protons, hit the Earth's air all the time. They are called **cosmic rays**. When one strikes an atom high in the air, new particles come out of the collision, and among what they leave behind are **muons**, the heavy copies of the electron from {@ch:scale}. This typically happens 15 km above the ground, higher than airliners fly. Many of the muons head down towards us.
+
+A muon does not last. It falls apart into lighter particles. A muon at rest does so after 2.2 millionths of a second on average. That makes muons a kind of clock. A clock, in this chapter, is anything that happens at a known pace: a swinging pendulum, a heartbeat, or a crowd of muons dying out. If half as many have decayed as you expected, less time has passed for them than you thought.
+
+Now compare the time with the distance. Nothing outruns light, and in 2.2 millionths of a second light itself covers only 660 m. The ground is 15 km down, more than 20 times as far. Almost every muon should be gone long before it arrives. Yet about one per minute crosses each square centimetre of the ground, and several pass through you every second.
+
+They arrive because the 2.2 millionths of a second are counted on the muon's own clock. The muon rushes past us at nearly the speed of light, so we see that clock run slow. While 2.2 millionths of a second pass for the muon, many times more pass for us, and in that time it can reach the ground.^[If you rode along with the muon, your clock and its clock would agree, and it would live no longer than usual. What changes for you is the distance. The air rushes up at you, and for a typical muon its 15 km measure only about 400 m.]
 
 ## One speed for everyone
 
-The rule behind it is an experimental fact. **Light in empty space passes everyone at the same speed**, $c = 299{,}792{,}458$ m/s, whether they run towards the lamp or away from it.
+Why would moving make a clock run slow? Because of something found by experiment: **light in empty space passes everyone at the same speed**, $c = 299{,}792{,}458$ m/s, whether they run towards the lamp or away from it.
 
-Build a clock in which a flash of light bounces between two mirrors, and one round trip is one tick. Now watch such a clock fly past.
+To see what that does to time, take the simplest clock we can think of. A flash of light bounces between two mirrors, and one round trip is one tick. Now watch such a clock fly past.
 
 {{fig clock wide | A light clock at rest (left) and flying to the right at 80% of the speed of light (right). The light in the moving clock has further to go. As its speed must be the same, each tick takes longer.}}
 
-In the moving clock the flash travels along a slant, so further. At the same speed, further takes longer. The moving clock ticks slowly, and so does everything that moves with it, muons included, or you could tell from inside who was "really" moving.
+In the moving clock the mirrors move on while the flash is on its way, so the flash travels along a slant. That path is longer. At the same speed, a longer path takes more time, so the moving clock ticks slowly.
+
+This is not a quirk of clocks made of light. Suppose you fly along with the light clock and wear a watch. If only the light clock slowed down, the two would disagree, and you could tell from inside your ship that you were moving. No experiment has ever been able to tell that: at a steady speed, everything on board happens just as it does at rest. So the watch must slow down with the light clock, and so must your heartbeat, and the decay of a muon.
 
 ::: math How much slower?
 Let the mirrors be a height $h$ apart. At rest one crossing takes $\tau = h/c$. Seen moving at speed $v$, the crossing takes $t$, the clock advances $vt$, and Pythagoras gives $(ct)^2 = h^2 + (vt)^2$. So
@@ -28,11 +42,11 @@ $$t = \gamma\,\tau, \qquad \gamma = \frac{1}{\sqrt{1-v^2/c^2}}.$$
 At $v = 0.8c$, $\gamma = 5/3$. At $v=0.9998c$ it is 50.
 :::
 
-The number $\gamma$ is the **stretch factor**. With it, the muons make sense.
+The number $\gamma$ is the **stretch factor**. With it we can work out how many muons should reach the ground, first as if time were the same for all, and then with slow clocks.
 
 {{code muons.py | Do muons reach the ground?}}
 
-If clocks were the same for all, one muon in ten thousand million would arrive. In fact a large share do. The program ignores the energy that muons lose in the air, which makes the real share smaller, but does not come close to closing a gap of a billion.
+If clocks were the same for all, one muon in ten thousand million would arrive. With slow clocks, more than half of those with an energy of 4 GeV do. The program leaves out the energy that muons lose in the air. That makes the real share smaller, but nowhere near a billion times smaller.
 
 ::: cards
 Q: What experimental fact is special relativity built on?
@@ -65,7 +79,7 @@ With $c$ put back, $E^2 = (pc)^2 + (mc^2)^2$. **Mass is what everyone agrees on*
 
 {{fig triangle wide | Left: the equation is Pythagoras, with energy as the long side. Right: energy against momentum. With no mass, the line is straight, as for light. With mass, there is a lowest energy, the energy of just existing: E = m.}}
 
-Read off two cases. At rest, $p=0$, so $E=m$, better known as $E = mc^2$. Without mass, $E=p$, and the thing must move at the speed of light, since speed is $v = p/E$. Photons and gluons do, always.
+Read off two cases. At rest, $p=0$, so $E=m$, better known as $E = mc^2$. This is the price we asked for at the start: to make a new particle of mass $m$, a collision must have at least the energy $mc^2$ to spare. Without mass, $E=p$, and the thing must move at the speed of light, since speed is $v = p/E$. Photons and gluons do, always.
 
 ::: math Where the equations come from
 Put $x = vt$ in {@eq:interval}: a clock moving at $v$ shows $\tau = t\sqrt{1-v^2} = t/\gamma$, as before. Now build a momentum that transforms like position. Take the position $(t,\mathbf x)$ and divide by something all observers agree on, the proper time, then multiply by $m$:

@@ -25,7 +25,7 @@ Run `python3 generated-materials/_viewer`, open a chapter and press **Edit**. Th
 3. Rebuild: `python generated-materials/_kit/build.py <subject>/<topic>`
 4. Look at what you changed, on a narrow screen, in dark mode and in the PDF (LEARN-5).
 5. Check: `python3 policies/check.py`
-6. Open a pull request and fill in the form, with screenshots of what you changed (GIT-4).
+6. Open a pull request and fill in the form, with screenshots of what you changed (GIT-4). They are optional if you only edited existing text, without AI.
 
 If you cannot run the build, open the pull request anyway and say so. The check for BUILD-1 then fails, and after the merge the action [Rebuild courses](.github/workflows/rebuild.yml) builds the course.
 

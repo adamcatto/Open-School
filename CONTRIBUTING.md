@@ -4,7 +4,15 @@ Useful contributions, smallest first: report a mistake, fix one, [de-slop](polic
 
 You do not need permission to fix something. For a new topic or a change to the rules, open an issue first, so that nobody writes the same thing twice.
 
+## Make a change in the web app
+
+Open <https://open-school-1.onrender.com>, also on a phone, go to a chapter and press **Edit**. There is nothing to install. Your changes stay in your browser until you open **Your changes**, sign in with GitHub and press **Contribute**, which opens the pull request for you. [How it works](generated-materials/_viewer/README.md#let-readers-contribute).
+
+To change a program, or to rebuild the course and run the checks yourself, use the web app on your own computer. After the setup below, run `python3 generated-materials/_viewer`. There **Edit** saves to `src/`. [How it works](generated-materials/_viewer/README.md#edit-a-course).
+
 ## Set up once
+
+You need this only to work on your own computer.
 
 ```bash
 git clone https://github.com/adamcatto/open-school
@@ -13,10 +21,6 @@ git config core.hooksPath policies/hooks
 ```
 
 The last line makes git run the fast checks before each commit. They need Python 3.11 or later and nothing else. To rebuild a topic you also need the tools listed in [the kit](generated-materials/_kit/README.md#requirements).
-
-## Make a change in the web app
-
-Run `python3 generated-materials/_viewer`, open a chapter and press **Edit**. The app saves to `src/`, and helps you check, commit and send the change. [How it works](generated-materials/_viewer/README.md#edit-a-course).
 
 ## Make a change by hand
 

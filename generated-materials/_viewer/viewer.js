@@ -1,7 +1,7 @@
 { // side menu, course switcher and progress line; the course's own script (book.js) marks chapters as read
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], side = document.querySelector('.v-side'), courses = document.querySelector('.v-courses'), you = document.querySelector('.v-you');
 const button = document.querySelector('.v-menu'), line = document.querySelector('.v-progress');
-for (const m of [courses, you]) {
+for (const m of [courses, you].filter(Boolean)) {     // a public server shows no profile menu
   document.addEventListener('click', e => { if (!m.contains(e.target) || e.target.closest('nav a')) m.open = false; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.open) { m.open = false; m.firstElementChild.focus({ preventScroll: true }); } });
 }

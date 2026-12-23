@@ -4,6 +4,7 @@ from itertools import groupby
 import source, work
 from library import read, subject_name
 
+EDITING = True      # False on a public server: pages then show no editor, profile or changes
 CSS = '<link rel="stylesheet" href="/_viewer/viewer.css">'
 # page.css and page.js lay out a course that is opened as files. The viewer does that itself.
 OWN_LAYOUT = r'<link rel="stylesheet" href="page\.css">|<script src="page\.js"></script>'
@@ -37,12 +38,18 @@ def bar(courses, current=None, menu=False, edit=False):
                         f'<b>{c.title}</b><span>{c.subtitle}</span></a></li>' for c in group)
         rows += f"<h2>{subject_name(subject)}</h2><ul>{links}</ul>"
     button = '<button class="v-menu" type="button" aria-expanded="false" aria-controls="v-side" aria-label="Contents" title="Contents"></button>' if menu else ""
-    name = you()[0]; pencil = '<button class="v-edit" type="button" aria-pressed="false">Edit</button>' if edit else ""
-    person = (f'<details class="v-you"><summary aria-label="Profile" title="Profile">{html.escape(name[:1].upper()) or "<i></i>"}</summary><nav aria-label="Profile">{you_links(name)}</nav></details>')
+    end = f'<div class="v-end">{tools(edit)}</div>' if EDITING else ""
     return (f'<header class="v-bar">{button}<a class="v-brand" href="/">Open School</a>'
             f'<details class="v-courses"><summary>{current.title if current else "Courses"}</summary>'
             f'<nav aria-label="Courses">{rows}<a class="v-all" href="/courses/">All courses</a></nav></details>'
-            f'<div class="v-end">{pencil}{person}</div><span class="v-progress"></span></header>')
+            f'{end}<span class="v-progress"></span></header>')
+
+
+def tools(edit):
+    """The Edit button and the profile menu, at the end of the bar."""
+    name = you()[0]; pencil = '<button class="v-edit" type="button" aria-pressed="false">Edit</button>' if edit else ""
+    person = (f'<details class="v-you"><summary aria-label="Profile" title="Profile">{html.escape(name[:1].upper()) or "<i></i>"}</summary><nav aria-label="Profile">{you_links(name)}</nav></details>')
+    return pencil + person
 
 
 def menu(course, file):
@@ -63,7 +70,7 @@ def menu(course, file):
         opened = " open" if any(c.file == file for c in chapters) else ""
         out += f"<details{opened}><summary>{title}</summary><ul>{rows}</ul></details>"
     if (course.web / "review.html").is_file(): out += f'<a class="v-row"{here("review.html")} href="review.html">Review cards</a>'
-    out += f'<section class="v-profile" aria-label="Profile">{you_links(you()[0])}</section>'
+    if EDITING: out += f'<section class="v-profile" aria-label="Profile">{you_links(you()[0])}</section>'
     return f'<nav class="v-side" id="v-side" aria-label="Contents">{out}</nav>'
 
 
@@ -74,9 +81,9 @@ def frame(course, file, courses):
     if not m: return page
     head, main, scripts = (re.sub(OWN_LAYOUT, "", x) for x in m.groups())
     m = re.match(r'<main data-ch="([^"]+)"', main); chapter = m[1] if m else None; more = data = ""
-    if chapter:
+    if chapter and EDITING:
         data = f' data-course="{course.subject}/{course.topic}" data-chapter="{html.escape(chapter)}"' + (" data-changed" if source.is_changed(course, chapter) else ""); more = EDITOR
-    return (f'<!DOCTYPE html>\n<html lang="en"><head>{head}{CSS}{EDIT_CSS}</head>\n<body class="v"{data}>{bar(courses, course, True, bool(chapter))}\n'
+    return (f'<!DOCTYPE html>\n<html lang="en"><head>{head}{CSS}{EDIT_CSS if EDITING else ""}</head>\n<body class="v"{data}>{bar(courses, course, True, bool(chapter))}\n'
             f'{menu(course, file)}\n<div class="v-page">{main}</div>{scripts}{JS}{more}</body></html>\n')
 
 

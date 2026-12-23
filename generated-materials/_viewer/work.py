@@ -302,10 +302,15 @@ def identity():
     return ["-c", f"user.name={p['name'] or g['login']}", "-c", f"user.email={g['id']}+{g['login']}@users.noreply.github.com"]
 
 
-def commit(title, branch="", anyway=False):
-    """Commit the changed course files, and nothing else, on a branch of their own."""
+def headline(title):
     title = " ".join(str(title).split()).rstrip(".")
     if not 1 <= len(title) <= 72: raise Refused("Say what you changed in 1 to 72 characters.")
+    return title
+
+
+def commit(title, branch="", anyway=False):
+    """Commit the changed course files, and nothing else, on a branch of their own."""
+    title = headline(title)
     with guard:
         rows = changed()
         if not rows: raise Refused("There is nothing to commit.")
@@ -329,6 +334,17 @@ def home():
     info = json.loads(gh("api", f"repos/{m[1]}", "--jq", "{up: (.parent.full_name // .full_name), push: .permissions.push}")); return info["up"], m[1] if info["push"] else None
 
 
+NO_PICTURES = "<!-- Drag pictures of the changed page in here (GIT-4), one on a narrow screen and one in dark mode. -->"
+
+
+def description(what, known, unsure, helped, pictures=NO_PICTURES):
+    """The text of a pull request, with the headings of .github/pull_request_template.md."""
+    return (f"## What changes, and why\n\n{what.strip()}\n\n## Screenshots\n\n{pictures}\n\n"
+            f"## How you know it is right\n\n{known.strip()}\n\n## Not checked, or unsure\n\n{unsure.strip()}\n" + ("\nAn AI agent wrote part of this text.\n" if helped else "") + "\n## Before review\n\n"
+            "- [ ] I have read the whole change, can explain it and answer for it (AGENT-1)\n- [ ] New numbers come from a program, a derivation or a source I opened (FACT-1)\n"
+            "- [ ] I looked at the pages on a narrow screen, in dark mode and in the PDF, or no page changed (LEARN-5)\n- [ ] `made_with` in `book.json` is still true, including any use of AI (TOPIC-1)\n")
+
+
 def contribute(title, what="", known="", unsure="", helped=False):
     """Send the branch to GitHub and give the address of a filled-in pull request form. The person sends the form."""
     state = folder_state(); main = main_branch(); branch = state["branch"]
@@ -344,10 +360,7 @@ def contribute(title, what="", known="", unsure="", helped=False):
             time.sleep(1)                                           # GitHub makes the copy in the background
     login = ["-c", "credential.https://github.com.helper=", "-c", "credential.https://github.com.helper=!gh auth git-credential"]
     git(*login, "push", "-q", url, f"HEAD:refs/heads/{branch}")
-    body = (f"## What changes, and why\n\n{what.strip()}\n\n## Screenshots\n\n<!-- Drag pictures of the changed page in here (GIT-4), one on a narrow screen and one in dark mode. -->\n\n"
-            f"## How you know it is right\n\n{known.strip()}\n\n## Not checked, or unsure\n\n{unsure.strip()}\n" + ("\nAn AI agent wrote part of this text.\n" if helped else "") + "\n## Before review\n\n"
-            "- [ ] I have read the whole change, can explain it and answer for it (AGENT-1)\n- [ ] New numbers come from a program, a derivation or a source I opened (FACT-1)\n"
-            "- [ ] I looked at the pages on a narrow screen, in dark mode and in the PDF, or no page changed (LEARN-5)\n- [ ] `made_with` in `book.json` is still true, including any use of AI (TOPIC-1)\n")
+    body = description(what, known, unsure, helped)
     return {"url": f"https://github.com/{up}/compare/{main}...{mine.split('/')[0]}:{branch}?" + urlencode({"expand": 1, "title": title, "body": body[:5500]}), "branch": branch}
 
 

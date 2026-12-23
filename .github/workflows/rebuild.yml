@@ -49,7 +49,7 @@ jobs:
         env:
           TOPICS: ${{ steps.old.outputs.topics }}
         run: |
-          for t in $TOPICS; do python generated-materials/_kit/build.py "$t"; done
+          for t in $TOPICS; do python .github/keep_results.py "$t"; python generated-materials/_kit/build.py "$t"; done
           python policies/check.py --only BUILD-1 WEB-1 WEB-2 WEB-3
           git add -A generated-materials
           git diff --cached --stat

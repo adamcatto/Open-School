@@ -27,7 +27,7 @@ Run `python3 generated-materials/_viewer`, open a chapter and press **Edit**. Th
 5. Check: `python3 policies/check.py`
 6. Open a pull request and fill in the form, with screenshots of what you changed (GIT-4).
 
-If you cannot run the build, open the pull request anyway and say so. Someone will rebuild it for you.
+If you cannot run the build, open the pull request anyway and say so. The check for BUILD-1 then fails, and after the merge the action [Rebuild courses](.github/workflows/rebuild.yml) builds the course.
 
 ## Licence of what you contribute
 

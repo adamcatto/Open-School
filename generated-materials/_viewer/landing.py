@@ -106,6 +106,7 @@ def landing(courses):
         setup = '<a href="/profile/">Set up editing</a>'
         edit = ('<p>You can edit a course where you read it. Open a chapter and press Edit. Your changes are saved as files in your own folder, where git tracks them, until you send them.</p>\n'
                 f'<div class="l-connect">{connect()}</div>\n')
+    if pages.SITE: edit = '<p>You can edit a course where you read it, also on a phone. Open a chapter and press Edit. Your changes stay in your browser until you send them with your GitHub account.</p>\n'
     return shell("Open School", f'''{STYLE}
 <section class="l-hero"><div><h1>Open courses that anyone can contribute to</h1>
 <p>Open School is a free, crowdsourced curriculum. Each course covers one topic from the basics up, with interactive figures, short programs and practice questions.</p>

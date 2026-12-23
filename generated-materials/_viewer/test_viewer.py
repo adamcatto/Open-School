@@ -1,9 +1,10 @@
 """Tests for the viewer, on small made-up courses and, for reading only, on the real ones: python3 generated-materials/_viewer/test_viewer.py"""
-import base64, contextlib, http.client, importlib.util, io, json, os, re, socket, subprocess, tempfile, threading, time, unittest
+import base64, contextlib, hashlib, http.client, importlib.util, io, json, os, re, socket, subprocess, tempfile, threading, time, unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from html.parser import HTMLParser
 from pathlib import Path
-import agents, api, landing, library, source, work
+from urllib.parse import parse_qsl, urlsplit
+import agents, api, drafts, landing, library, send, source, work
 
 spec = importlib.util.spec_from_file_location("viewer_main", Path(__file__).with_name("__main__.py"))
 app = importlib.util.module_from_spec(spec); spec.loader.exec_module(app)
@@ -135,7 +136,8 @@ class RealCourses(unittest.TestCase):
                     want = self.SHOWN[source.kind(b)]; self.assertTrue(re.fullmatch(want[0], tag) and want[1] in cls, (f, tag, cls, b[:60]))
 
 
-class Editing(unittest.TestCase):
+class SmallCourse(unittest.TestCase):
+    """A small course in a git repository of its own."""
     def setUp(self):
         d = tempfile.TemporaryDirectory(); self.addCleanup(d.cleanup); self.repo = Path(d.name).resolve() / "school"; root = self.repo / "generated-materials"; self.src = root / "maths/sums/src"
         for f, text in {"_kit/build.py": "", "README.md": "", "maths/sums/src/book.json": '{"title": "Sums"}', "maths/sums/src/chapters/01-one.md": CHAPTER, "maths/sums/src/code/add.py": '"""Add."""\nprint(1 + 1)\n',
@@ -148,6 +150,9 @@ class Editing(unittest.TestCase):
         self.id = {"course": "maths/sums", "chapter": "one"}; self.file = self.src / "chapters/01-one.md"
 
     def git(self, *a): return subprocess.run(["git", "-C", str(self.repo), *a], check=True, capture_output=True, text=True).stdout
+
+
+class Editing(SmallCourse):
     def state(self): return self.ok("chapter", self.id, False)
     def ok(self, name, q, change=True): status, a = api.call(name, q, change); self.assertEqual(status, 200, a); return a
     def no(self, name, q, says): status, a = api.call(name, q, True); self.assertEqual(status, 400, a); self.assertIn(says, a["error"])
@@ -258,12 +263,165 @@ class Safety(unittest.TestCase):
     def test_changes_cannot_be_asked_for_with_a_link(self): self.assertEqual(self.ask("GET", "/_viewer/api/name?name=x")[0], 404)
 
 
+class GitHub(BaseHTTPRequestHandler):
+    """A stand-in for GitHub: a sign-in, and repositories with trees, commits, branches and pull requests, kept in memory."""
+    @classmethod
+    def start(cls, home, push=False):
+        cls.home, cls.push, cls.trees, cls.commits, cls.blobs, cls.refs, cls.pulls, cls.tried, cls.challenge, cls.revoked = home, push, {"T0": {}}, {}, {}, {}, [], [], None, []
+        s = ThreadingHTTPServer(("127.0.0.1", 0), cls); threading.Thread(target=s.serve_forever, args=(.05,), daemon=True).start(); return s, f"http://127.0.0.1:{s.server_address[1]}"
+
+    def log_message(self, *a): pass
+
+    def handle_any(self):
+        n = int(self.headers.get("Content-Length") or 0); q = json.loads(self.rfile.read(n)) if n else {}; url = urlsplit(self.path); GitHub.tried.append((self.command, url.path))
+        try: status, a = self.reply(self.command, url.path, q, dict(parse_qsl(url.query)))
+        except KeyError as e: status, a = 404, {"message": f"Not Found {e}"}
+        body = json.dumps(a).encode(); self.send_response(status)
+        if status == 302: self.send_header("Location", a["to"])
+        self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
+    do_GET = do_POST = do_PATCH = do_DELETE = handle_any
+
+    def reply(self, how, path, q, args):
+        G = GitHub; new = lambda store, letter, x: store.setdefault(f"{letter}{len(store) + 1}", x) is x and list(store)[-1]
+        if path == "/login/oauth/authorize": G.challenge = args["code_challenge"]; return 302, {"to": args["redirect_uri"] + "?code=c0de&state=" + args["state"]}
+        if path == "/login/oauth/access_token":
+            made = base64.urlsafe_b64encode(hashlib.sha256(q["code_verifier"].encode()).digest()).rstrip(b"=").decode()
+            return 200, {"access_token": "gho_key", "scope": "public_repo"} if (q["code"], q["client_secret"], made) == ("c0de", "secret", G.challenge) else {"error": "bad_verification_code"}
+        if path.startswith("/applications/"): G.revoked.append(q["access_token"]); return 204, {}
+        if self.headers.get("Authorization") != "Bearer gho_key": return 401, {"message": "Bad credentials"}
+        if path == "/user": return 200, {"login": "ann", "id": 7, "name": "Ann A"}
+        m = re.fullmatch(r"/repos/([^/]+/[^/]+)(/.*)?", path); repo, rest = m[1], m[2] or ""; refs = G.refs.setdefault(repo, {})
+        if not rest: return 200, {"full_name": repo, "default_branch": "main", "permissions": {"push": G.push}}
+        if rest == "/forks": G.refs["ann/open-school"] = {"main": "old", **G.refs.get("ann/open-school", {})}; return 202, {"full_name": "ann/open-school"}
+        if repo == G.home and not G.push and how != "GET" and rest != "/pulls" and not rest.startswith("/pulls/"): return 403, {"message": "Must have push access"}
+        if rest == "/git/blobs": return 201, {"sha": new(G.blobs, "B", base64.b64decode(q["content"]))}
+        if rest == "/git/trees": return 201, {"sha": next((k for k, t in G.trees.items() if t == made), None) or new(G.trees, "T", made)} if (made := {**G.trees[q.get("base_tree", "T0")], **{x["path"]: x.get("content", G.blobs.get(x.get("sha"))) for x in q["tree"]}}) is not None else None
+        if rest == "/git/commits": return 201, {"sha": new(G.commits, "C", q)}
+        if rest.startswith("/git/commits/"): c = G.commits.get(rest[13:], {"tree": "T0"}); return 200, {"sha": rest[13:], "tree": {"sha": c["tree"]}}
+        if rest == "/git/refs": refs[q["ref"][11:]] = q["sha"]; return 201, {}
+        if rest.startswith("/git/ref/heads/"): return 200, {"object": {"sha": refs[rest[15:]]}}
+        if rest.startswith("/git/refs/heads/"): refs[rest[16:]]; refs[rest[16:]] = q["sha"]; return 200, {}
+        if rest.startswith("/compare/"): return 200, {"behind_by": 0}
+        if rest == "/pulls" and how == "GET": return 200, [p for p in G.pulls if p["state"] == "open" and p["asked"]["head"] == args["head"]]
+        if rest == "/pulls":
+            owner, branch = q["head"].split(":"); G.pulls.append({"number": len(G.pulls) + 1, "state": "open", "title": q["title"], "body": q["body"], "html_url": f"https://github.com/{repo}/pull/{len(G.pulls) + 1}", "asked": q, "head": {"ref": branch, "repo": {"full_name": f"{owner}/open-school"}}}); return 201, G.pulls[-1]
+        if rest.startswith("/pulls/"):
+            p = G.pulls[int(rest[7:]) - 1]; p["head"]["sha"] = G.refs[p["head"]["repo"]["full_name"]][p["head"]["ref"]]; p.update(q); return 200, p
+        raise KeyError(path)
+
+
+class Site(SmallCourse):
+    """The public site where readers contribute, with a stand-in for GitHub."""
+    def setUp(self):
+        super().setUp(); source.write(self.repo / "generated-materials/README.md", "| [Sums](maths/sums/) | 2 chapters, 0 figures (0 interactive), 1 Python programs, 2 recall cards, 0 problems |\n")
+        github, at = GitHub.start("school/open-school"); self.addCleanup(github.server_close); self.addCleanup(github.shutdown)
+        for where, name, value in ((send, "WEB", at), (send, "API", at), (send, "ID", "id"), (send, "SECRET", "secret"), (send, "HOME", "school/open-school"), (app.pages, "EDITING", False), (app.pages, "SITE", True)):
+            old = getattr(where, name); setattr(where, name, value); self.addCleanup(setattr, where, name, old)
+        self.server = app.Server(("127.0.0.1", 0), app.SiteHandler); self.port = self.server.server_address[1]; threading.Thread(target=self.server.serve_forever, args=(.05,), daemon=True).start(); self.addCleanup(self.server.server_close); self.addCleanup(self.server.shutdown)
+        self.draft, self.cookie = {}, ""; self.before = self.disk()
+
+    def tearDown(self): self.assertEqual(self.disk(), self.before, "the site wrote something")
+    def disk(self): return {p: p.read_bytes() for p in self.repo.rglob("*") if p.is_file()}
+
+    def ask(self, method, path, body=None, **headers):
+        c = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10); self.addCleanup(c.close); h = {"Host": f"localhost:{self.port}", "Cookie": self.cookie, **{k.replace("_", "-"): v for k, v in headers.items()}}
+        c.request(method, path, body, h); r = c.getresponse(); return r.status, r.read(), r.headers
+
+    def call(self, name, q, says=None, **headers):
+        s, b, h = self.ask("POST", f"/_viewer/api/{name}", json.dumps({"course": "maths/sums", "draft": self.draft, **q}), **{"Origin": f"http://localhost:{self.port}", "Content_Type": "application/json", **headers}); a = json.loads(b)
+        if says is not None: self.assertIn(says, a["error"]); self.assertGreaterEqual(s, 400); return
+        self.assertEqual(s, 200, a); self.draft = a.pop("draft", self.draft); return a
+
+    def change(self, *splices, says=None, **more):
+        v = self.call("chapter", {"chapter": "one"})["version"]; return self.call("edit", {"chapter": "one", "version": v, "splices": [dict(zip(("at", "remove", "add"), s)) for s in splices], **more}, says)
+
+    def sign_in(self):
+        s, _, h = self.ask("GET", "/_viewer/sign-in?to=/maths/sums/one.html"); self.assertEqual(s, 302); self.assertIn("scope=public_repo", h["Location"]); self.cookie = h["Set-Cookie"].split(";")[0]
+        for x in ("HttpOnly", "Secure", "SameSite=Lax"): self.assertIn(x, h["Set-Cookie"])
+        c = http.client.HTTPConnection(urlsplit(h["Location"]).netloc); c.request("GET", h["Location"][len(send.WEB):]); back = c.getresponse().headers["Location"]; c.close(); return urlsplit(back)
+
+    def signed_in(self):
+        b = self.sign_in(); s, _, h = self.ask("GET", f"{b.path}?{b.query}"); self.assertEqual((s, h["Location"]), (302, "/maths/sums/one.html")); self.cookie = next(c for c in h.get_all("Set-Cookie") if "Max-Age=0" not in c).split(";")[0]
+
+    def test_a_draft_goes_with_the_reader_and_nothing_is_written(self):
+        a = self.change((0, 1, ["Mine, {@eq:sum}."])); self.assertEqual([o for o in a["ops"] if o[0] == "equal"], [["equal", 1, 7, 1, 7]]); self.assertEqual(list(self.draft["files"]), ["chapters/01-one.md"]); self.assertFalse(a["behind"])
+        self.assertEqual(self.call("chapter", {"chapter": "one"})["blocks"][0]["text"], "Mine, {@eq:sum}."); c = self.call("changes", {}); self.assertEqual((c["files"][0]["page"], c["files"][0]["state"]), ("/maths/sums/one.html", "changed")); self.assertIn("+Mine", c["files"][0]["diff"])
+        self.change((0, 1, [a["base"][0]["text"]])); self.assertEqual(self.draft, {"files": {}, "base": {}})
+        self.change((0, 1, ["See {@fig:none}."]), says="referred to"); self.change(programs={"add.py": "1"}, says="own computer")
+
+    def test_drafts_that_reach_for_other_files_are_refused(self):
+        for f in ("../../../policies/check.py", "code/add.py", "chapters/../book.json", "chapters/09-new.md", "book.json", "/etc/passwd"): self.draft = {"files": {f: "x"}, "base": {}}; self.call("changes", {}, says="")
+        self.draft = {"files": {"chapters/01-one.md": CHAPTER.replace("id: one", "id: other")}, "base": {}}; self.call("changes", {}, says="cannot be read")
+        for bad in ({"files": [1]}, {"files": {"chapters/01-one.md": 7}}, {"files": {"chapters/01-one.md": "x" * 300_000}}, {"files": {"data/x.png": "text"}}): self.draft = bad; self.call("changes", {}, says="")
+
+    def test_a_draft_follows_the_published_course(self):
+        self.change((0, 1, ["Mine, {@eq:sum}."]), (7, 0, ["At the end."])); keep = self.draft
+        self.file.write_text(CHAPTER.replace("Last words.", "Their last words.").replace("title: First", "title: Newer")); a = self.call("chapter", {"chapter": "one"})
+        self.assertEqual(([b["text"] for b in a["blocks"]][0], [b["text"] for b in a["blocks"]][-2:], a["head"]["title"], a["clashes"], a["behind"]), ("Mine, {@eq:sum}.", ["Their last words.", "At the end."], "Newer", [], True))
+        self.draft = keep; self.file.write_text(CHAPTER.replace("First words", "Their words")); a = self.call("chapter", {"chapter": "one"}); self.assertEqual((a["blocks"][0]["text"], a["clashes"]), ("Mine, {@eq:sum}.", ["First"]))
+        self.file.write_text(keep["files"]["chapters/01-one.md"]); self.call("chapter", {"chapter": "one"}); self.assertEqual(self.draft["files"], {}); self.file.write_text(CHAPTER)
+
+    def test_sign_in_must_have_begun_in_this_browser(self):
+        b = self.sign_in(); mine, self.cookie = self.cookie, ""; self.assertEqual(self.ask("GET", f"{b.path}?{b.query}")[2]["Location"], "/changes/?sign-in=stopped"); self.cookie = mine
+        self.assertEqual(self.ask("GET", b.path + "?code=c0de&state=other")[2]["Location"], "/changes/?sign-in=stopped"); self.assertEqual(self.ask("GET", b.path + "?error=access_denied")[2]["Location"], "/changes/?sign-in=stopped")
+        with contextlib.redirect_stdout(io.StringIO()): self.assertEqual(self.ask("GET", f"{b.path}?{b.query.replace('c0de', 'wrong')}")[2]["Location"], "/changes/?sign-in=failed")
+        for to in ("//evil.example", "https://evil.example", "/\\evil.example", "/a%0d%0aSet-Cookie:x"): self.assertIn("|/changes/;", self.ask("GET", f"/_viewer/sign-in?to={to}")[2]["Set-Cookie"], to)
+
+    def test_who_is_signed_in_and_signing_out(self):
+        me = lambda: json.loads(self.ask("GET", "/_viewer/api/me")[1]); self.assertIsNone(me()["login"]); self.signed_in(); self.assertEqual(me(), {"login": "ann", "name": "Ann A"}); s, b, h = self.ask("GET", "/_viewer/api/me"); self.assertNotIn(b"gho_", b); self.assertEqual(h["Cache-Control"], "no-store")
+        self.call("sign-out", {}); self.assertEqual(GitHub.revoked, ["gho_key"])
+
+    def test_other_websites_cannot_ask(self):
+        self.signed_in()
+        for h in ({"Origin": "https://evil.example"}, {"Origin": "null"}, {"Origin": ""}, {"Content_Type": "text/plain"}): self.assertEqual(self.ask("POST", "/_viewer/api/contribute", "{}", **{"Origin": f"http://localhost:{self.port}", "Content_Type": "application/json", **h})[0], 403, h)
+        self.assertEqual(self.ask("POST", "/_viewer/api/changes", "{}", Host="school.example", Origin="http://school.example", Content_Type="application/json")[0], 403); self.assertEqual(self.ask("POST", "/_viewer/api/changes", '{"course": "maths/sums"}', Host="school.example", Origin="https://school.example", Content_Type="application/json")[0], 200)
+
+    def test_nothing_of_the_local_viewer_can_be_reached(self):
+        for name in {*api.READ, *api.CHANGE} - {"chapter", "edit", "changes", "me", "contribute"}: self.call(name, {}, says="cannot do that"); self.assertEqual(self.ask("GET", f"/_viewer/api/{name}")[0], 404, name)
+        for p in ("/profile/", "/_viewer/changes.patch", "/_viewer/setup.js", "/maths/sums/src/book.json", "/.git/config"): self.assertEqual(self.ask("GET", p)[0], 404, p)
+        text = self.ask("GET", "/maths/sums/one.html")[1].decode()
+        for x in ("site.js", "edit.js", "v-edit", "/changes/"): self.assertIn(x, text)
+        self.assertNotIn("/profile/", text); self.assertNotIn(str(self.repo), text + self.ask("GET", "/changes/")[1].decode())
+
+    CARDS = "::: cards\nQ: Two?\nA: Yes.\n:::"
+    PNG = base64.b64encode(base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")).decode()
+
+    def test_contribute_opens_a_pull_request_from_the_persons_own_account(self):
+        p = {"id": "dot", "type": "png", "w": 1, "h": 1, "data": self.PNG[:16], "origin": "Made for this course.", "url": "https://example.org", "licence": "CC-BY-4.0", "credit": "Ann"}
+        self.change((0, 1, ["Mine, {@eq:sum}."]), (7, 0, [self.CARDS, "{{fig dot | One dot.}}"]), picture=p); self.assertIsNone(self.draft["files"]["data/dot.png"])
+        q = {"title": "Say it better.", "what": "Why.", "pictures": {"data/dot.png": {"data": self.PNG}}, "shots": [{"data": self.PNG}]}
+        self.call("contribute", q, says="Sign in"); self.signed_in(); self.call("contribute", {**q, "what": ""}, says="Say what changes"); self.call("contribute", {**q, "pictures": {}}, says="one piece"); self.assertEqual(GitHub.pulls, [])
+        a = self.call("contribute", q); self.assertEqual((a["number"], a["title"]), (1, "Say it better")); pull, refs = GitHub.pulls[0], GitHub.refs["ann/open-school"]; self.assertEqual((pull["asked"]["head"], pull["asked"]["base"]), ("ann:maths/say-it-better", "main"))
+        c = GitHub.commits[refs["maths/say-it-better"]]; self.assertEqual((c["message"], c["author"], c["parents"]), ("Say it better", {"name": "Ann A", "email": "7+ann@users.noreply.github.com"}, [self.git("rev-parse", "HEAD").strip()]))
+        files = GitHub.trees[c["tree"]]; here = "generated-materials/maths/sums/src/"; self.assertEqual(sorted(files), ["generated-materials/README.md", *(here + f for f in ("chapters/01-one.md", "data/dot.png", "data/sources.toml", "figures/dot.py"))])
+        self.assertEqual(files[here + "data/dot.png"], base64.b64decode(self.PNG)); self.assertIn("Mine, ", files[here + "chapters/01-one.md"]); self.assertIn("2 chapters, 1 figures (0 interactive), 1 Python programs, 3 recall cards, 0 problems", files["generated-materials/README.md"])
+        shots = refs["maths/screenshots"]; self.assertEqual(GitHub.commits[shots]["parents"], []); self.assertIn(f"![The changed page, picture 1 of 1](https://raw.githubusercontent.com/ann/open-school/{shots}/say-it-better/1.png)", pull["body"]); self.assertIn("- [ ] I have read", pull["body"])
+        self.assertEqual(self.call("contribute", {**q, "shots": []})["number"], 1); self.assertEqual(len(GitHub.pulls), 1)     # the answer got lost and the person pressed again
+        self.change((0, 1, ["Even better, {@eq:sum}."])); a = self.call("contribute", {**q, "title": "Say it best", "number": 1}); self.assertTrue(a["added"]); self.assertEqual(len(GitHub.pulls), 1); self.assertEqual(GitHub.commits[GitHub.refs["ann/open-school"]["maths/say-it-better"]]["message"], "Say it best")
+
+    def test_unused_pictures_are_not_sent(self):
+        p = {"id": "dot", "type": "png", "w": 1, "h": 1, "data": self.PNG[:16], "origin": "x", "url": "https://example.org", "licence": "CC-BY-4.0", "credit": "Ann"}
+        self.change((0, 1, ["Mine, {@eq:sum}."]), (7, 0, ["{{fig dot | One dot.}}"]), picture=p); self.change((7, 1, [])); self.assertIn("data/dot.png", self.draft["files"]); self.assertEqual([f["path"] for f in self.call("changes", {})["files"]], ["chapters/01-one.md"])
+
+    def test_someone_who_may_write_to_the_original_gets_no_copy(self):
+        GitHub.push = True; self.signed_in(); self.change((0, 1, ["Mine, {@eq:sum}."])); self.call("contribute", {"title": "Say it", "what": "Why."}); self.assertIn("maths/say-it", GitHub.refs["school/open-school"]); self.assertNotIn(("POST", "/repos/school/open-school/forks"), GitHub.tried)
+
+    def test_a_key_that_ended_signs_the_person_out(self):
+        self.signed_in(); self.change((0, 1, ["Mine, {@eq:sum}."])); self.cookie = f"{app.SiteHandler.KEY}=" + base64.urlsafe_b64encode(b'{"token": "gone"}').decode(); self.call("contribute", {"title": "Say it", "what": "Why."}, says="Sign in again")
+
+
+class Counts(unittest.TestCase):
+    def test_the_catalogue_is_counted_as_the_checker_counts_it(self):
+        text = library.read(library.ROOT / "README.md")
+        for c in library.courses(): self.assertIn(drafts.counts(source.texts(c)), text)
+
+
 class Public(unittest.TestCase):
-    """The server with --public, started as a web host starts it, on the real courses."""
+    """The server with --public and not registered with GitHub, started as a web host starts it, on the real courses."""
     @classmethod
     def setUpClass(cls):
         with socket.socket() as s: s.bind(("127.0.0.1", 0)); cls.port = s.getsockname()[1]
-        cls.program = subprocess.Popen([app.sys.executable, str(app.HERE), "--public"], env={**os.environ, "PORT": str(cls.port)}, stdout=subprocess.PIPE, text=True)
+        cls.program = subprocess.Popen([app.sys.executable, str(app.HERE), "--public"], env={**{k: v for k, v in os.environ.items() if not k.startswith("GITHUB_CLIENT_")}, "PORT": str(cls.port)}, stdout=subprocess.PIPE, text=True)
         cls.addClassCleanup(cls.program.stdout.close); cls.addClassCleanup(cls.program.wait); cls.addClassCleanup(cls.program.kill); cls.said = cls.program.stdout.readline()
         cls.course = next(c for c in library.courses() if c.built); cls.chapter = cls.course.url + cls.course.parts[0][1][0].file
 
@@ -279,13 +437,13 @@ class Public(unittest.TestCase):
     def test_pages_offer_nothing_to_edit_or_set_up(self):
         for p in ("/", "/courses/", self.course.url, self.chapter, "/nope"):
             text = self.ask("GET", p)[1].decode()
-            for x in ("/profile/", "/changes/", "edit.js", "edit.css", "kitmark.js", "setup.js", "v-edit", "v-you", "data-course", str(library.ROOT.parent)): self.assertNotIn(x, text, p)
+            for x in ("/profile/", "/changes/", "edit.js", "edit.css", "kitmark.js", "setup.js", "site.js", "contribute.js", "v-edit", "v-you", "data-course", str(library.ROOT.parent)): self.assertNotIn(x, text, p)
 
     def test_nothing_of_the_editor_can_be_reached(self):
         for name in [*api.READ, *api.CHANGE]:
             self.assertEqual(self.ask("GET", f"/_viewer/api/{name}")[0], 404, name)
             for method in ("POST", "PUT", "DELETE", "PATCH", "OPTIONS"): self.assertEqual(self.ask(method, f"/_viewer/api/{name}", "{}", Origin="http://open-school.example", Content_Type="application/json")[0], 501, name)
-        for p in ("/profile/", "/changes/", "/_viewer/changes.patch", "/_viewer/formulas.js", *(f"/_viewer/{f}" for f in app.EDITOR), f"/_viewer/picture{self.course.url}a.png", self.course.url + "src/book.json",
+        for p in ("/profile/", "/changes/", "/_viewer/changes.patch", "/_viewer/formulas.js", "/_viewer/sign-in", "/_viewer/signed-in", *(f"/_viewer/{f}" for f in {**app.EDITOR, **app.SITE}), f"/_viewer/picture{self.course.url}a.png", self.course.url + "src/book.json",
                   self.course.url + "..%2fsrc/book.json", self.course.url + "%2fetc/passwd", "/.open-school/profile.json", "/.git/config"): self.assertEqual(self.ask("GET", p)[0], 404, p)
         self.assertIn(self.ask("GET", self.course.url + "%00")[0], (400, 404)); self.assertIn(self.ask("GET", self.course.url + "x" * 5000)[0], (400, 404))
 

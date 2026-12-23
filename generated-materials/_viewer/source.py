@@ -93,6 +93,14 @@ class Text:
 def digest(data): return hashlib.sha256(data).hexdigest()[:16]
 
 
+class Files:
+    """A course's src/ with changes laid over it that are not on disk: {path in src/: text, or None for a picture}."""
+    def __init__(self, course, over=None): self.src = course.folder / "src"; self.over = over or {}
+    def name(self, f): return f.relative_to(self.src).as_posix()
+    def has(self, f): return self.name(f) in self.over or f.is_file()
+    def read(self, f): name = self.name(f); return self.over[name] if name in self.over else library.read(f)
+
+
 def chapter_file(course, chapter):
     """The Markdown file of a chapter, found by its id."""
     for f in sorted((course.folder / "src/chapters").glob("*.md")):
@@ -139,7 +147,7 @@ def is_changed(course, chapter):
     return file in changed or any(f.name in library.read(file) for f in changed if f.suffix == ".py")
 
 
-def texts(course): return {f: Text(library.read(f)) for f in sorted((course.folder / "src/chapters").glob("*.md"))}
+def texts(course, files=None): return {f: Text((files or Files(course)).read(f)) for f in sorted((course.folder / "src/chapters").glob("*.md"))}
 
 
 def references(chapters):
@@ -160,6 +168,7 @@ def pair(old, new, ops):
     out = []
     for op, a, b, c, d in ops:
         if op != "replace": out += [(op, a, b, c, d)] if op == "equal" else [(op, i, i + 1, c, c) for i in range(a, b)] or [(op, a, a, j, j + 1) for j in range(c, d)]; continue
+        if (b - a) * (d - c) > 2500: out += [("delete", i, i + 1, c, c) for i in range(a, b)] + [("insert", b, b, j, j + 1) for j in range(c, d)]; continue
         alike = {(i, j): r if (r := difflib.SequenceMatcher(None, old[i].split(), new[j].split(), autojunk=False).ratio()) > .3 and kind(old[i]) == kind(new[j]) else 0 for i in range(a, b) for j in range(c, d)}
         best = {}
         for i in range(b, a - 1, -1):
@@ -172,14 +181,20 @@ def pair(old, new, ops):
     return out
 
 
-def state(course, chapter):
-    """Everything the editor needs to know about one chapter."""
-    file = chapter_file(course, chapter); raw = library.read(file); now = Text(raw); past = built_from(course, file); base = Text(past) if past else None
+def state(course, chapter, files=None):
+    """Everything the editor needs to know about one chapter.
+
+    Changes are counted from the text that the pages were built from. With `files`, which holds a reader's own changes,
+    they are counted from the text on disk, so that a reader is not shown other people's changes as their own.
+    """
+    own = files is not None; files = files or Files(course)
+    file = chapter_file(course, chapter); raw = files.read(file); now = Text(raw); past = library.read(file) if own else built_from(course, file); base = Text(past) if past else None
     def programs(t, read):
         names = [m[1] for m in map(CODE.match, t.blocks) if m]
         return {n: read(course.folder / "src/code" / n) for n in names}
-    current = programs(now, lambda f: library.read(f) if f.is_file() else None); before = programs(base, lambda f: built_from(course, f)) if base else {}
-    key = lambda files: lambda b: b + "\0" + (files.get(CODE.match(b)[1]) or "") if CODE.match(b) else b
+    on_disk = lambda f: library.read(f) if f.is_file() else None
+    current = programs(now, on_disk); before = programs(base, on_disk if own else lambda f: built_from(course, f)) if base else {}
+    key = lambda code: lambda b: b + "\0" + (code.get(CODE.match(b)[1]) or "") if CODE.match(b) else b
     ops = difflib.SequenceMatcher(None, list(map(key(before), base.blocks)), list(map(key(current), now.blocks)), autojunk=False).get_opcodes() if base else []
     ops = pair(base.blocks, now.blocks, ops) if base else []
     show = lambda t: [{"kind": kind(b), "text": b} for b in t.blocks]
@@ -190,7 +205,7 @@ def state(course, chapter):
             if file: pictures[m[1]] = f"/_viewer/picture{course.url}{file.name}"
     return {"version": digest(raw.encode()), "head": now.meta, "blocks": show(now), "programs": current,
             "base": show(base) if base else None, "base_head": base.meta if base else None, "base_programs": before,
-            "ops": ops, "pictures": pictures, "refs": references(texts(course))}
+            "ops": ops, "pictures": pictures, "refs": references(texts(course, files)), "behind": own and is_changed(course, chapter)}
 
 
 # ---------------------------------------------------------------- what would stop the build
@@ -253,7 +268,7 @@ SIGNS = {"png": b"\x89PNG", "jpeg": b"\xff\xd8\xff"}
 LICENCES = ["CC-BY-4.0", "CC0-1.0", "CC-BY-3.0", "PDDL-1.0", "public-domain", "public-archive", "MIT", "BSD-3-Clause", "Apache-2.0"]    # policies/rules.toml, DATA-1
 
 
-def picture_files(course, p, data):
+def picture_files(course, p, data, files):
     """{path in src/: content} for a new picture: the picture, the script that puts it in the build, and its origin."""
     name, form = str(p.get("id", "")), p.get("type")
     if not NAME.fullmatch(name): raise Refused("The picture needs a short name of small letters, digits and hyphens.")
@@ -262,22 +277,22 @@ def picture_files(course, p, data):
     except (KeyError, TypeError, ValueError): raise Refused("The size of the picture is missing.")
     if not (0 < w <= 4000 and 0 < h <= 4000): raise Refused("The picture is too large.")
     file = f"{name}.{'jpg' if form == 'jpeg' else form}"; src = course.folder / "src"
-    if (src / f"data/{file}").exists() or (src / f"figures/{name}.py").exists() or (course.web / f"fig/{name}.svg").exists(): raise Refused(f"There is already a picture or figure called {name}. Choose another name.")
+    if files.has(src / f"data/{file}") or files.has(src / f"figures/{name}.py") or (course.web / f"fig/{name}.svg").exists(): raise Refused(f"There is already a picture or figure called {name}. Choose another name.")
     origin = {k: " ".join(str(p.get(k, "")).split()) for k in ("origin", "url", "licence", "credit", "changes")}
     for k, label in (("origin", "where the picture is from"), ("url", "its web address"), ("credit", "who made it")):
         if not origin[k]: raise Refused(f"Please say {label}.")
     if origin["licence"] not in LICENCES: raise Refused("Choose a licence that lets others reuse the picture.")
     origin["changes"] = origin["changes"] or "None."
-    sources = src / "data/sources.toml"; old = library.read(sources).rstrip("\n") + "\n\n" if sources.is_file() else "# Where every file in this folder comes from. Rule DATA-1 checks that it is complete.\n\n"
+    sources = src / "data/sources.toml"; old = files.read(sources).rstrip("\n") + "\n\n" if files.has(sources) else "# Where every file in this folder comes from. Rule DATA-1 checks that it is complete.\n\n"
     entry = "\n".join(["[[file]]", *(f"{k} = {json.dumps(v, ensure_ascii=False)}" for k, v in {"name": file, **origin}.items())]) + "\n"
     return {f"data/{file}": data, f"figures/{name}.py": PICTURE.format(id=name, file=file, type=form, w=w, h=h), "data/sources.toml": old + entry}
 
 
-def edit(course, chapter, version, splices, head=None, programs=None, picture=None, picture_data=b""):
-    """Change a chapter and the files that belong to it. Nothing is written if anything is wrong."""
-    file = chapter_file(course, chapter); raw = library.read(file)
+def plan(course, chapter, version, splices, head=None, programs=None, picture=None, picture_data=b"", files=None):
+    """{path in src/: new content} for a change to a chapter and the files that belong to it. Refuses if anything is wrong."""
+    over = files or Files(course); file = chapter_file(course, chapter); raw = over.read(file)
     if digest(raw.encode()) != version: raise Refused("This chapter was changed by something else since you opened it, such as an editor or an agent. Your text is kept here. Reload the page, then save it again.")
-    chapters = texts(course); before = problems(course, chapters); t = chapters[file]
+    chapters = texts(course, over); before = problems(course, chapters, over.over); t = chapters[file]
     for s in splices: t.splice(int(s["at"]), int(s.get("remove", 0)), list(s.get("add", [])))
     for k in ("title", "lede"):
         if head and k in head:
@@ -288,9 +303,14 @@ def edit(course, chapter, version, splices, head=None, programs=None, picture=No
     for name, code in (programs or {}).items():
         if not re.fullmatch(r"[a-z][a-z0-9_]{0,39}\.py", name): raise Refused("A program needs a name of small letters, digits and _, ending in .py.")
         files[f"code/{name}"] = str(code).replace("\r\n", "\n").rstrip() + "\n"
-    if picture: files.update(picture_files(course, picture, picture_data))
-    chapters[file] = Text(str(t)); wrong = [p for p in problems(course, chapters, files) if p not in before]
+    if picture: files.update(picture_files(course, picture, picture_data, over))
+    chapters[file] = Text(str(t)); wrong = [p for p in problems(course, chapters, {*over.over, *files}) if p not in before]
     if wrong: raise Refused("Not saved. " + " ".join(dict.fromkeys(wrong)))
-    for name, data in files.items(): write(course.folder / "src" / name, data)
-    write(file, str(t)); library._memo.pop(file, None)
+    return {**files, over.name(file): str(t)}
+
+
+def edit(course, chapter, *a, **more):
+    """Make such a change on disk. Nothing is written if anything is wrong."""
+    for name, data in plan(course, chapter, *a, **more).items():
+        file = course.folder / "src" / name; write(file, data); library._memo.pop(file, None)
     return state(course, chapter)

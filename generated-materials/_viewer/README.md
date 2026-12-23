@@ -48,9 +48,9 @@ An agent is started so that it can read the folder but is not allowed to change 
 python3 generated-materials/_viewer --public
 ```
 
-This serves the built courses to anyone who can reach the computer, for reading only. It listens on all network addresses, on the port in the variable `PORT` (which web hosts set), or in `--port`, or else 8765. It opens no browser and never tries another port.
+This serves the built courses to anyone who can reach the computer. Readers can also edit and contribute there once the site is [registered with GitHub](#let-readers-contribute). Until then it is for reading only. It listens on all network addresses, on the port in the variable `PORT` (which web hosts set), or in `--port`, or else 8765. It opens no browser and never tries another port.
 
-A public server has no editor, profile, changes page or agents. It answers only requests to read a page (GET and HEAD) and has no route to `api.py`, so a visitor cannot write a file, run a program or see the sources, the profile or git. Progress and recall cards stay in each visitor's browser. Never put the viewer online without `--public`.
+A public server has no profile and no agents, and no route to `api.py`, so a visitor cannot write a file, run a program or see the profile or git. If it is not registered with GitHub, it also has no editor and answers only requests to read a page (GET and HEAD). Progress and recall cards stay in each visitor's browser. Never put the viewer online without `--public`.
 
 On [Render](https://render.com/docs/web-services), make a web service from this repository with the language Python 3 and:
 
@@ -61,6 +61,31 @@ On [Render](https://render.com/docs/web-services), make a web service from this 
 | Start Command | `python3 generated-materials/_viewer --public` |
 
 Render then publishes each change to `main` by itself.
+
+### Let readers contribute
+
+With two more settings, readers can press **Edit** on the site itself, also on a phone, and send their changes as a pull request from their own GitHub account.
+
+1. Open <https://github.com/settings/applications/new> and register an OAuth app. If the repository belongs to an organization, do it in that organization's settings. Homepage URL: the site's address. Authorization callback URL: the same address followed by `/_viewer/signed-in`. Leave Device Flow off.
+2. Copy the **Client ID**. Press **Generate a new client secret** and copy that too. GitHub shows it only once.
+3. On the web host, set the variables `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` to those values, and deploy again. On Render they are under Environment. Never put the secret in a file of this repository.
+
+To turn it off, remove the variables. If the address of the site changes, change both URLs in the OAuth app.
+
+| What | Where it is |
+|---|---|
+| A reader's changes, until they are sent | in their browser (IndexedDB). Each request carries them to the server, which answers and forgets them |
+| A reader's key for GitHub | in a cookie in their browser, for 30 days, which no script can read. Signing out also makes it useless at GitHub |
+| Accounts | nowhere. The server stores nothing |
+
+- **Changes can be made to** text, headings, lists, tables, formulas, boxes, captions, pictures, recall questions and problems. Programs are changed in the viewer on your own computer, where they can be run.
+- **When the course is published anew** while someone has unsent changes, theirs are put on top of the new text. Where both changed the same passage, the reader's version is kept and they are told.
+- **Contribute** makes a copy of the repository on the reader's account if they may not write to the original, puts the change on a branch there, starting from the commit that the site shows, and opens the pull request. Screenshots go on that account's `<subject>/screenshots` branch.
+- **The course is not rebuilt.** The pull request says so. The check on GitHub fails until someone rebuilds the course on that branch.
+- **The permission is wide.** GitHub's sign-in for such apps can only ask for all of a person's public repositories (`public_repo`). The site uses it only when they press Contribute.
+- **A browser can clear what it keeps.** Safari does so after seven days of use without a visit to the site. Send changes soon.
+
+The server takes the repository to contribute to from `OPEN_SCHOOL_REPO` (such as `owner/name`), or else from Render's `RENDER_GIT_REPO_SLUG`, or else from `UPSTREAM` in `work.py`. The commit comes from `RENDER_GIT_COMMIT`, or else from git.
 
 ## Who changes what
 
@@ -106,6 +131,9 @@ This is the whole contract. Change either side of it only together with the othe
 | `work.py` | profile, folder, git, GitHub, and programs that run for a while |
 | `agents.py` | the agents that can be connected, and what they are asked |
 | `api.py` | what a page may ask the server to do, and who may ask |
+| `drafts.py` | on a public site: a reader's changes, laid over the published course without writing anything |
+| `send.py` | on a public site: GitHub sign-in, and the pull request |
+| `site.js`, `contribute.js` | on a public site: keep changes in the browser, and the page Your changes |
 | `edit.js`, `kitmark.js` | the editor, and previews of the course's Markdown |
 | `setup.js`, `edit.css` | the pages Profile and Your changes, and the looks of editing |
 | `viewer.css`, `viewer.js` | layout and behaviour |

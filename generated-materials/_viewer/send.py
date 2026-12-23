@@ -103,7 +103,7 @@ def workplace(home, info, user):
 
 def show(repo, subject, name, shots, who):
     """Put screenshots on a branch of their own, which is never merged (GIT-5), and give the Markdown that shows them."""
-    if not shots: return "None yet. The check on GitHub asks for one (GIT-4)."
+    if not shots: return "None. They are optional for edits to existing text made without AI (GIT-4)."
     branch = f"{subject}/screenshots"; ref = repo.find(f"/git/ref/heads/{branch}"); old = ref and ref["object"]["sha"]
     files = {f"{name}/{i}.{kind}": data for i, (kind, data) in enumerate(shots, 1)}
     sha = repo.commit(f"Screenshots for {name}", repo.tree(files, old and repo("GET", f"/git/commits/{old}")["tree"]["sha"]), [old] if old else [], who)

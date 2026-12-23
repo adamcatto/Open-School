@@ -1,0 +1,97 @@
+name: Rebuild courses
+# After a merge, makes the pages, PDF and flashcards of each course whose text is newer than they are.
+# By hand it does the same for any branch: Actions, Rebuild courses, Run workflow, choose the branch.
+#
+# Building runs programs that contributors wrote. So the job that builds may only read, and gets no secret.
+# The job that may write runs nothing from the repository. It takes built files from the other job, and no others.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: rebuild-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      topics: ${{ steps.old.outputs.topics }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Find courses that are out of date
+        id: old
+        run: |
+          code=0; python policies/check.py --only BUILD-1 --json > "$RUNNER_TEMP/found.json" || code=$?
+          if [ "$code" -gt 1 ]; then echo "The checker could not run."; exit 1; fi
+          topics=$(jq -r '.findings[].path' "$RUNNER_TEMP/found.json" | grep -oE '^generated-materials/[a-z0-9-]+/[a-z0-9-]+' | cut -d/ -f2- | sort -u | tr '\n' ' ' || true)
+          echo "topics=$topics" >> "$GITHUB_OUTPUT"
+          echo "Out of date: ${topics:-none}"
+      # These versions made the files that are in the repository now. Others can change every figure a little.
+      - name: Install what the build needs
+        if: steps.old.outputs.topics != ''
+        run: |
+          sudo apt-get update -q && sudo apt-get install -qy pandoc
+          pip install -q numpy==2.5.3 scipy==1.18.1 matplotlib==3.11.2 pygments==2.21.0 pypdf==6.17.0
+          npm install --silent --prefix "$RUNNER_TEMP/node" playwright@1.63.0
+          "$RUNNER_TEMP/node/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/node/node_modules" >> "$GITHUB_ENV"
+          # Without this switch the browser moves letters to whole pixels, which spaces them unevenly in the PDF and adds pages.
+          shell=$(find ~/.cache/ms-playwright -type f -name chrome-headless-shell)
+          mv "$shell" "$shell.real"
+          printf '#!/bin/sh\nexec "%s.real" --font-render-hinting=none "$@"\n' "$shell" > "$shell"
+          chmod +x "$shell"
+      - name: Build
+        if: steps.old.outputs.topics != ''
+        env:
+          TOPICS: ${{ steps.old.outputs.topics }}
+        run: |
+          for t in $TOPICS; do python .github/keep_results.py "$t"; python generated-materials/_kit/build.py "$t"; done
+          python policies/check.py --only BUILD-1 WEB-1 WEB-2 WEB-3
+          git add -A generated-materials
+          git diff --cached --stat
+          git diff --cached --binary > "$RUNNER_TEMP/built.patch"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.old.outputs.topics != ''
+        with:
+          name: built
+          path: ${{ runner.temp }}/built.patch
+          retention-days: 1
+  publish:
+    needs: build
+    if: needs.build.outputs.topics != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: built
+          path: ${{ runner.temp }}
+      - name: Commit the built files, and nothing else
+        env:
+          BRANCH: ${{ github.ref_name }}
+          # The person who merged or started this. A person is the author of every commit (GIT-1).
+          NAME: ${{ github.actor }}
+          EMAIL: ${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com
+        run: |
+          git apply --cached "$RUNNER_TEMP/built.patch"
+          # Plain files that the build makes. A line that does not match is something else.
+          built='^:[0-7]{6} (100644|000000) [0-9a-f]+ [0-9a-f]+ [AMD]'$'\t''generated-materials/[a-z0-9-]+/[a-z0-9-]+/(web/[A-Za-z0-9._/-]+|build\.lock\.json|cards-anki\.tsv|[a-z0-9-]+\.pdf)$'
+          git diff --cached --raw --no-renames > "$RUNNER_TEMP/changes"
+          if grep -vE "$built" "$RUNNER_TEMP/changes"; then echo "::error::The build changed the files above, which it should not. Nothing was committed."; exit 1; fi
+          git -c user.name="$NAME" -c user.email="$EMAIL" commit -q -m "Rebuild courses after a change to their text"
+          if git push origin "HEAD:refs/heads/$BRANCH"; then exit 0; fi
+          git fetch -q origin "refs/heads/$BRANCH"
+          if [ "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA" ]; then echo "::error::GitHub did not accept the commit."; exit 1; fi
+          echo "::notice::$BRANCH has a newer commit. The run for that commit rebuilds what is still out of date."

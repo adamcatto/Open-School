@@ -51,6 +51,10 @@ class Sandbox:
 CH, WEB, CODE = f"{T}/src/chapters/01-one.md", f"{T}/web/index.html", f"{T}/src/code/count.py"
 TOKEN = "gh" + "p_" + "a" * 36                       # split, so that this file passes REPO-5
 
+def reword(s, text="Reword\n\nWhy: it was unclear.", also=lambda s: None):
+    """A pull request that changes a sentence and rebuilds, and whatever `also` does."""
+    s.git("update-ref", "refs/remotes/origin/main", "main"); s.git("checkout", "-qb", "maths/reword"); s.edit(CH, "Text.", "Clearer text."); also(s); s.build(); s.commit("Reword"); s.pull_request = text
+
 def from_branch(s, name): s.git("checkout", "-qb", name); s.pull_request = "Add cells\n\n![A cell](x.png)"
 
 def merge_pictures(s):
@@ -87,7 +91,10 @@ BREAK = {
     "GIT-2": [lambda s: s.commit("x" * 73), lambda s: s.commit("Add this.")],
     "GIT-3": [lambda s: s.git("checkout", "-qb", b) for b in ("claude/add-cells", "Add-Cells", "cells", "stoic-hopper-9a8j2t", "fix-1766426593", "codex/add-cells")],
     "GIT-4": [lambda s, t=t: setattr(s, "pull_request", t) for t in ("Add cells\n\nWhy: they were missing.", "Add cells\n\n<!-- ![A cell](x.png) -->",
-              "Add cells\n\n```\n![A cell](x.png)\n```", "Add cells\n\n![](x.png)", "Add cells\n\n![image](x.png)", 'Add cells\n\n<img src="x.png">')],
+              "Add cells\n\n```\n![A cell](x.png)\n```", "Add cells\n\n![](x.png)", "Add cells\n\n![image](x.png)", 'Add cells\n\n<img src="x.png">')]
+             + [lambda s: reword(s, "Reword\n\nAn AI agent wrote part of this text."), lambda s: reword(s, "Reword\n\n- [x] An AI tool wrote part of this change"), lambda s: reword(s, "Reword\n\n![](x.png)"),
+                lambda s: reword(s, also=lambda s: s.edit(CODE, "three", "3")), lambda s: reword(s, also=lambda s: s.write(f"{T}/notes.md", "New.")),
+                lambda s: reword(s, also=lambda s: s.edit(CH, "\nMore.\n", f"\nMore.\n\n{{{{fig cells | {CAPTION}}}}}\n"))],
     "GIT-5": [lambda s: from_branch(s, "maths/screenshots"), lambda s: from_branch(s, "maths/new-cells-shots"), lambda s: merge_pictures(s)],
     "POL-1": [lambda s: s.edit("policies/rules.toml", 'id = "REPO-1"', 'id = "REPO-99"'), lambda s: s.write("policies/RULES.md", ""), lambda s: s.write("AGENTS.md", "See REPO-" + "77.")],
     "POL-2": [lambda s: s.write("policies/waivers.toml", '[[waiver]]\nrule = "REPO-4"\npath = "x"\nreason = "r"\napproved_by = "ann"\n'),
@@ -134,6 +141,11 @@ class Checks(unittest.TestCase):
         s = self.copy("shots")
         for t in ("", "\n\n\n", "Add cells\n\n![A cell under the microscope](x.png)", 'Add cells\n\n<img width="300" alt="A cell" src="x.png">', "Add cells\n\n![A cell][1]\n\n[1]: x.png"):
             with self.subTest(text=t): self.assertEqual(check.run(check.Repo(s.root, pull_request=t))[0], [])
+
+    def test_edits_to_text_without_ai_need_no_screenshot(self):
+        s = self.copy("reword"); reword(s, "Reword\n\n- [ ] An AI tool wrote part of this change", lambda s: s.edit(CH, CAPTION, CAPTION + " Count them.")); self.assertEqual(s.failures(), [])
+        s.git("checkout", "-q", "main"); s.write("policies/note.txt", "x"); s.commit("Move main on")       # the change starts where it left main
+        s.git("update-ref", "refs/remotes/origin/main", "main"); s.git("checkout", "-q", "maths/reword"); self.assertEqual(s.failures(), [])
 
     def test_descriptive_branches_pass(self):
         s = self.copy("branches")

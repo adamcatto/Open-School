@@ -86,7 +86,7 @@ To turn it off, remove the variables. If the address of the site changes, change
 - **Changes can be made to** text, headings, lists, tables, formulas, boxes, captions, pictures, recall questions and problems. Programs are changed in the viewer on your own computer, where they can be run.
 - **When the course is published anew** while someone has unsent changes, theirs are put on top of the new text. Where both changed the same passage, the reader's version is kept and they are told.
 - **Contribute** makes a copy of the repository on the reader's account if they may not write to the original, puts the change on a branch there, starting from the commit that the site shows, and opens the pull request. Screenshots go on that account's `<subject>/screenshots` branch.
-- **The course is not rebuilt.** The pull request says so. The check on GitHub fails until someone rebuilds the course on that branch.
+- **The course is not rebuilt.** The pull request says so, and its check fails for that reason (BUILD-1). After the merge, the action [Rebuild courses](../../.github/workflows/rebuild.yml) builds the course and commits the result, and the site shows the new text once the web host has deployed that commit.
 - **The permission is wide.** GitHub's sign-in for such apps can only ask for all of a person's public repositories (`public_repo`). The site uses it only when they press Contribute.
 - **A browser can clear what it keeps.** Safari does so after seven days of use without a visit to the site. Send changes soon.
 

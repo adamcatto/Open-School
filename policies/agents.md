@@ -86,6 +86,6 @@ Commits carry the names of people (GIT-1), because a name on a commit means some
 
 The same goes for branch names. Many tools name branches after themselves, and that name stays in the merge commit for good. Name the branch after the change (GIT-3).
 
-**An agent may always open a pull request** for its own branch when the work needs one. It fills in the form, adds screenshots (GIT-4) and says what it did not check. It leaves the box "I have read the whole change" empty, because only the person can tick it (AGENT-1). Opening is all this allows: a person approves and merges (REVIEW-1).
+**An agent may always open a pull request** for its own branch when the work needs one. It fills in the form, ticks the box that says an AI tool wrote part of the change, adds screenshots (GIT-4) and says what it did not check. It leaves the box "I have read the whole change" empty, because only the person can tick it (AGENT-1). Opening is all this allows: a person approves and merges (REVIEW-1).
 
 Switch off any setting in your tool that adds itself as co-author or prefixes branches. The git hooks and the check on GitHub reject both. A footer that the tool adds to the description of a pull request is allowed, because an agent often cannot remove it and it does not enter the history.

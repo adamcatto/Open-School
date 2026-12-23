@@ -48,7 +48,7 @@ function form(draft, a) {
     await show(); const s = document.getElementById('sent'); if (s) s.scrollIntoView();
   }), { className: 'v-main' });
   const f = make('div', { className: 'v-send' }, make('h3', { textContent: 'Contribute' }), field('What you changed', title, 'In a few words. It becomes the title.'), field('What changes, and why', what), field('How you know it is right', known, 'Sources you opened, for example.'), field('Not checked, or unsure', unsure),
-    field('Screenshots', shots, 'Reviewers need to see the change. Open the changed page, take a screenshot, and choose it here.'), make('div', { className: 'v-acts' }, ...pages.map(p => link(p.page, `Open ${p.title}`))), make('label', { className: 'v-check' }, helped, 'An AI tool wrote part of it'),
+    field('Screenshots', shots, 'Optional if you only edited text, without AI. Otherwise open the changed page, take a screenshot, and choose it here.'), make('div', { className: 'v-acts' }, ...pages.map(p => link(p.page, `Open ${p.title}`))), make('label', { className: 'v-check' }, helped, 'An AI tool wrote part of it'),
     make('p', { className: 'v-small', textContent: `${draft.number ? `This adds to pull request ${draft.number}, if it is still open.` : 'This opens a pull request from your GitHub account.'} Everyone can see it. Your text and pictures are shared under CC BY 4.0. Someone reviews them before they appear here.` }), make('div', { className: 'v-acts' }, send), n);
   f.addEventListener('input', () => kept.set(key, values())); return f;
 }

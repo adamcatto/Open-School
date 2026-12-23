@@ -60,7 +60,12 @@ On [Render](https://render.com/docs/web-services), make a web service from this 
 | Build Command | `echo "nothing to build"` |
 | Start Command | `python3 generated-materials/_viewer --public` |
 
-Render then publishes each change to `main` by itself.
+Render then publishes each change to `main` by itself. To deploy at any other time, use either of these:
+
+- **Shell**: `python3 generated-materials/_viewer/deploy.py`. It uses the deploy hook in the variable `RENDER_DEPLOY_HOOK_URL` if there is one, and otherwise starts the action below through GitHub's program `gh`.
+- **GitHub**: the action [Deploy to Render](https://github.com/adamcatto/open-school/actions/workflows/deploy.yml), with **Run workflow**. It starts only by hand, so that a merge is not deployed twice.
+
+Both deploy the newest `main`. The action needs the hook once: copy it from the service's **Settings**, **Deploy Hook** on Render, and save it in the repository's [Actions secrets](https://github.com/adamcatto/open-school/settings/secrets/actions/new) as `RENDER_DEPLOY_HOOK_URL`. Anyone who has the hook can start a deploy, so do not put it in a file or a message. **Regenerate hook** on Render makes the old one useless.
 
 ## Who changes what
 
@@ -108,5 +113,6 @@ This is the whole contract. Change either side of it only together with the othe
 | `api.py` | what a page may ask the server to do, and who may ask |
 | `edit.js`, `kitmark.js` | the editor, and previews of the course's Markdown |
 | `setup.js`, `edit.css` | the pages Profile and Your changes, and the looks of editing |
+| `deploy.py` | asks Render to deploy, from a shell or the GitHub action |
 | `viewer.css`, `viewer.js` | layout and behaviour |
 | `test_viewer.py` | tests: `python3 generated-materials/_viewer/test_viewer.py` |

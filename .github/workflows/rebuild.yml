@@ -6,7 +6,7 @@ name: Rebuild courses
 # The job that may write runs nothing from the repository. It takes built files from the other job, and no others.
 on:
   push:
-    branches: [main]
+    branches: [main, courses/try-rebuild-third]
   workflow_dispatch:
 permissions: {}
 concurrency:

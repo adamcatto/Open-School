@@ -16,7 +16,7 @@ So we begin with clocks. Do moving ones really run slow? The evidence is falling
 
 Fast particles from space, mostly protons, hit the Earth's air all the time. They are called **cosmic rays**. When one strikes an atom high in the air, new particles come out of the collision, and among what they leave behind are **muons**, the heavy copies of the electron from {@ch:scale}. This typically happens 15 km above the ground, higher than airliners fly. Many of the muons head down towards us.
 
-A muon does not last -- its lifetime is very short. It falls apart into lighter particles. A muon at rest does so after 2.2 millionths of a second on average. That makes muons a kind of clock. A clock, in this chapter, is anything that happens at a known pace: a swinging pendulum, a heartbeat, or a crowd of muons dying out. If half as many have decayed as you expected, less time has passed for them than you thought.
+A muon does not last -- its lifetime is quite short. It falls apart into lighter particles. A muon at rest does so after 2.2 millionths of a second on average. That makes muons a kind of clock. A clock, in this chapter, is anything that happens at a known pace: a swinging pendulum, a heartbeat, or a crowd of muons dying out. If half as many have decayed as you expected, less time has passed for them than you thought.
 
 Now compare the time with the distance. Nothing outruns light, and in 2.2 millionths of a second light itself covers only 660 m. The ground is 15 km down, more than 20 times as far. Almost every muon should be gone long before it arrives. Yet about one per minute crosses each square centimetre of the ground, and several pass through you every second.
 

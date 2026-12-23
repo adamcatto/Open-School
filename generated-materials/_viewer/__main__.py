@@ -5,17 +5,19 @@
 Needs Python 3.9 or later and nothing else. Stop it with Ctrl+C.
 If 8765 is taken, the next free port is used, unless --port asked for one.
 """
-import argparse, mimetypes, sys, threading, urllib.request, webbrowser
+import argparse, json, mimetypes, re, sys, threading, urllib.request, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
-import landing, library, pages
+from urllib.parse import parse_qsl, unquote, urlsplit
+import api, landing, library, pages, work
 
 HERE = Path(__file__).resolve().parent
 OWN = {"landing.css": HERE / "landing.css", "landing.js": HERE / "landing.js",
        "viewer.css": HERE / "viewer.css", "viewer.js": HERE / "viewer.js",
+       "edit.css": HERE / "edit.css", "edit.js": HERE / "edit.js", "kitmark.js": HERE / "kitmark.js", "setup.js": HERE / "setup.js",
        "favicon.svg": library.ROOT / "_kit/favicon.svg", "font.woff2": library.ROOT / "_kit/fonts/archivo-latin-wght-normal.woff2"}
 TYPES = {".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".html": "text/html"}
+REFUSAL = b"Only pages of this viewer may ask."
 HOST, FIRST, TRIES = "127.0.0.1", 8765, 20
 
 
@@ -29,6 +31,12 @@ def answer(path):
     if path.startswith("/_viewer/piece/"):
         excerpt = landing.excerpt_at(path, all_courses)
         if excerpt: return page(excerpt)
+    if path in ("/profile/", "/changes/"): return page(pages.profile(all_courses) if path == "/profile/" else pages.changes(all_courses))
+    if path == "/_viewer/formulas.js": return 200, "text/javascript; charset=utf-8", formulas(), None
+    if path == "/_viewer/changes.patch": return 200, "text/x-diff; charset=utf-8", work.patch(), None
+    if parts[:2] == ["_viewer", "picture"] and len(parts) == 5 and re.fullmatch(r"[a-z0-9-]+\.(png|jpg)", parts[4]):
+        course = next((c for c in all_courses if [c.subject, c.topic] == parts[2:4]), None)
+        if course and (course.folder / "src/data" / parts[4]).is_file(): return send(course.folder / "src/data" / parts[4])
     if parts[0] == "_viewer" and len(parts) == 2 and parts[1] in OWN: return send(OWN[parts[1]])
     course = next((c for c in all_courses if c.built and [c.subject, c.topic] == parts[:2]), None)
     if course:
@@ -47,15 +55,39 @@ def send(file):
     return 200, kind + ("; charset=utf-8" if kind.startswith("text/") else ""), file.read_bytes(), None
 
 
+def formulas():
+    """The formula writer that the build uses, with the same shorthands, for previews."""
+    kit = library.ROOT / "_kit"; short = re.search(r"const macros = (\{.*?\});", library.read(kit / "katex.js"), re.S)
+    return (library.read(kit / "vendor/katex/katex.min.js") + f"\nwindow.SHORTHANDS = {short[1] if short else '{}'};\n").encode()
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "OpenSchoolViewer"
 
     def do_GET(self):
-        status, kind, body, to = answer(unquote(urlsplit(self.path).path))
+        url = urlsplit(self.path); path = unquote(url.path)
+        ask = path.startswith("/_viewer/api/")
+        if not api.allowed(self.headers, "read" if ask else "page"): return self.reply(403, "text/plain", REFUSAL)
+        if ask: return self.json(*api.call(path[13:], dict(parse_qsl(url.query)), False))
+        try: self.reply(*answer(path))
+        except work.Refused as e: self.reply(400, "text/plain; charset=utf-8", str(e).encode())
+
+    def do_POST(self):
+        path = urlsplit(self.path).path; size = int(self.headers.get("Content-Length") or 0)
+        if not api.allowed(self.headers, "change") or not path.startswith("/_viewer/api/"): self.close_connection = True; return self.reply(403, "text/plain", REFUSAL)
+        if size > api.LIMIT: self.close_connection = True; return self.json(413, {"error": "That is too large."})
+        try: q = json.loads(self.rfile.read(size))
+        except ValueError: q = None
+        self.json(*(api.call(path[13:], q, True) if isinstance(q, dict) else (400, {"error": "The request could not be read."})))
+
+    def json(self, status, value): self.reply(status, "application/json; charset=utf-8", json.dumps(value, ensure_ascii=False).encode())
+
+    def reply(self, status, kind, body, to=None):
         self.send_response(status)
         if to: self.send_header("Location", to)
         self.send_header("Content-Type", kind); self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-cache"); self.end_headers()
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("X-Frame-Options", "SAMEORIGIN"); self.send_header("X-Content-Type-Options", "nosniff"); self.end_headers()
         if self.command != "HEAD":
             try: self.wfile.write(body)
             except (BrokenPipeError, ConnectionResetError): pass     # the reader moved on before the page arrived
@@ -100,6 +132,9 @@ def main():
         if a.port is not None: sys.exit(f"Port {start} is not available ({e.strerror}). Try --port {start + 1}")
         sys.exit(f"No free port from {start} to {min(start + TRIES, 65536) - 1} ({e.strerror})")
     url = f"http://localhost:{port}/"
+    if server is not None:
+        try: work.start()
+        except work.Refused as e: print(e)
     if server is None:
         print(f"The viewer is already running at {url}")
         if not a.no_open: webbrowser.open(url)

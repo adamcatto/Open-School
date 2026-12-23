@@ -1,8 +1,9 @@
-"""Tests for the viewer, on two small made-up courses: python3 generated-materials/_viewer/test_viewer.py"""
-import contextlib, importlib.util, io, json, socket, tempfile, threading, unittest
+"""Tests for the viewer, on small made-up courses and, for reading only, on the real ones: python3 generated-materials/_viewer/test_viewer.py"""
+import base64, contextlib, http.client, importlib.util, io, json, os, re, socket, subprocess, tempfile, threading, time, unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from html.parser import HTMLParser
 from pathlib import Path
-import landing, library
+import agents, api, landing, library, source, work
 
 spec = importlib.util.spec_from_file_location("viewer_main", Path(__file__).with_name("__main__.py"))
 app = importlib.util.module_from_spec(spec); spec.loader.exec_module(app)
@@ -76,6 +77,185 @@ class Viewer(unittest.TestCase):
     def test_only_built_files_are_served(self):
         self.assertEqual(self.get("/maths/knots/style.css")[0], 200)
         for p in ("/maths/knots/../src/book.json", "/maths/knots//etc/passwd", "/maths/knots/nope.html", "/_viewer/library.py", "/nope"): self.assertEqual(self.get(p)[0], 404, p)
+
+
+CHAPTER = """---
+id: one
+n: 1
+part: Part A
+title: First
+lede: What it is about.
+---
+
+First words, see {@eq:sum} and {@ch:two}.
+
+## A section
+
+{{code add.py | Adding}}
+
+$$a+b=c$$ {#eq:sum}
+
+- one
+
+- two
+
+::: cards
+Q: One?
+A: Yes.
+:::
+
+Last words.
+"""
+
+
+class Elements(HTMLParser):
+    """The elements directly inside <article>."""
+    def __init__(self, page): super().__init__(); self.depth = None; self.out = []; self.feed(page)
+    def handle_starttag(self, tag, attrs):
+        if self.depth is None: self.depth = 0 if tag == "article" else None; return
+        if self.depth == 0: self.out.append((tag, dict(attrs).get("class") or ""))
+        if tag not in ("img", "br", "input", "hr"): self.depth += 1
+    def handle_startendtag(self, tag, attrs): pass
+    def handle_endtag(self, tag):
+        if self.depth is not None: self.depth = self.depth - 1 if self.depth else None
+
+
+class RealCourses(unittest.TestCase):
+    SHOWN = {"cards": ("section", "cards"), "problems": ("section", "probs"), "box": ("section|div", "box"), "figure": ("figure", ""), "widget": ("figure", "widget"),
+             "code": ("div", "code"), "table": ("div", "scroll"), "text": ("p|pre", ""), "heading": ("h[1-4]", ""), "list": ("ul|ol", "")}
+
+    def test_each_block_of_the_source_is_one_element_of_the_page(self):
+        for c in library.courses():
+            if not c.built or source.changed_files(c): continue
+            chapters = source.texts(c); self.assertEqual(source.problems(c, chapters), [])
+            for f, t in chapters.items():
+                self.assertEqual(str(t), f.read_text(encoding="utf-8")); page = Elements(library.read(c.web / f"{t.meta['id']}.html")).out
+                self.assertEqual(len(page), len(t.blocks), f)
+                for (tag, cls), b in zip(page, t.blocks):
+                    want = self.SHOWN[source.kind(b)]; self.assertTrue(re.fullmatch(want[0], tag) and want[1] in cls, (f, tag, cls, b[:60]))
+
+
+class Editing(unittest.TestCase):
+    def setUp(self):
+        d = tempfile.TemporaryDirectory(); self.addCleanup(d.cleanup); self.repo = Path(d.name).resolve() / "school"; root = self.repo / "generated-materials"; self.src = root / "maths/sums/src"
+        for f, text in {"_kit/build.py": "", "README.md": "", "maths/sums/src/book.json": '{"title": "Sums"}', "maths/sums/src/chapters/01-one.md": CHAPTER, "maths/sums/src/code/add.py": '"""Add."""\nprint(1 + 1)\n',
+                        "maths/sums/src/chapters/02-two.md": CHAPTER.replace("id: one", "id: two").replace("n: 1", "n: 2").replace("eq:sum", "eq:other").replace("{{code add.py | Adding}}", "Words.")}.items(): source.write(root / f, text)
+        locked = {p.relative_to(root).as_posix(): source.digest(p.read_bytes()) for p in self.src.rglob("*.*") if p.is_file()}
+        source.write(root / "maths/sums/build.lock.json", json.dumps({"web": {"inputs": locked}}))
+        for f in ("index", "one", "two"): source.write(root / f"maths/sums/web/{f}.html", PAGE.format(t=f, b="").replace('data-ch="x"', f'data-ch="{f}"'))
+        self.git("init", "-q", "-b", "main"); self.git("config", "user.name", "Ann"); self.git("config", "user.email", "ann@example.org"); self.git("config", "commit.gpgsign", "false"); self.git("add", "-A"); self.git("commit", "-qm", "Start")
+        for where, name, value in ((library, "ROOT", root), (work, "DATA", self.repo / ".open-school")): old = getattr(where, name); setattr(where, name, value); self.addCleanup(setattr, where, name, old)
+        self.id = {"course": "maths/sums", "chapter": "one"}; self.file = self.src / "chapters/01-one.md"
+
+    def git(self, *a): return subprocess.run(["git", "-C", str(self.repo), *a], check=True, capture_output=True, text=True).stdout
+    def state(self): return self.ok("chapter", self.id, False)
+    def ok(self, name, q, change=True): status, a = api.call(name, q, change); self.assertEqual(status, 200, a); return a
+    def no(self, name, q, says): status, a = api.call(name, q, True); self.assertEqual(status, 400, a); self.assertIn(says, a["error"])
+    def edit(self, *splices, **more): return {**self.id, "version": self.state()["version"], "splices": [dict(zip(("at", "remove", "add"), s)) for s in splices], **more}
+
+    def test_blocks(self): self.assertEqual([b["kind"] for b in self.state()["blocks"]], ["text", "heading", "code", "text", "list", "cards", "text"])
+
+    def test_edit_touches_only_that_passage(self):
+        a = self.ok("edit", self.edit((0, 1, ["Other words, see {@eq:sum}."]))); self.assertEqual([o for o in a["ops"] if o[0] != "equal"], [("replace", 0, 1, 0, 1)])
+        self.assertEqual(self.file.read_text(), CHAPTER.replace("First words, see {@eq:sum} and {@ch:two}.", "Other words, see {@eq:sum}."))
+        self.assertEqual(self.git("diff", "--numstat").split()[:2], ["1", "1"]); self.assertIn(" data-changed", app.answer("/maths/sums/one.html")[2].decode()); self.assertNotIn(" data-changed", app.answer("/maths/sums/two.html")[2].decode())
+        self.ok("edit", self.edit((0, 1, [a["base"][0]["text"]]))); self.assertEqual(self.file.read_text(), CHAPTER)
+
+    def test_add_delete_and_move(self):
+        self.ok("edit", self.edit((7, 0, ["At the end.\n\nTwice."]))); self.assertEqual(len(self.state()["blocks"]), 9); self.assertTrue(self.file.read_text().endswith("Last words.\n\nAt the end.\n\nTwice.\n"))
+        self.ok("edit", self.edit((7, 2, []))); self.assertEqual(self.file.read_text(), CHAPTER)
+        self.ok("edit", self.edit((0, 0, ["Before all."]))); self.ok("edit", self.edit((0, 1, []))); self.assertEqual(self.file.read_text(), CHAPTER)
+        self.ok("edit", self.edit((6, 1, []), (0, 0, ["Last words."]))); self.assertEqual(self.state()["blocks"][0]["text"], "Last words.")
+
+    def test_each_change_is_told_apart(self):
+        a = self.ok("edit", self.edit((0, 1, ["New one.", "First words, see {@eq:sum} and also {@ch:two}."]))); self.assertEqual([o[0] for o in a["ops"]], ["insert", "replace", "equal"])
+
+    def test_what_would_stop_the_build_is_refused_and_nothing_is_written(self):
+        for text, says in (("See {@fig:none}.", "referred to"), ("::: key Box\nno end", "not closed"), ("::: cards\nQ: One?\n:::", "needs an answer"), ("{{code none.py | x}}", "no program"), ("{{fig none | x}}", "no figure"),
+                           ("a^[note", "side note"), ("$$x$$ {#eq:sum}", "used twice"), ("{{code add.py}}", "caption")): self.no("edit", self.edit((1, 0, [text])), says)
+        self.no("edit", self.edit((3, 1, [])), "eq:sum"); self.assertEqual(self.file.read_text(), CHAPTER)
+
+    def test_a_file_changed_by_something_else_is_not_overwritten(self):
+        q = self.edit((0, 1, ["Mine."])); self.file.write_text(CHAPTER + "\nTheirs.\n"); self.no("edit", q, "changed by something else"); self.assertIn("Theirs.", self.file.read_text())
+
+    def test_two_saves_at_once_do_not_lose_one(self):
+        q = [self.edit((0, 1, [f"Text {i}."])) for i in range(6)]; got = []; t = [threading.Thread(target=lambda x=x: got.append(api.call("edit", x, True)[0])) for x in q]
+        for x in t: x.start()
+        for x in t: x.join()
+        self.assertEqual(sorted(got), [200] + [400] * 5)
+
+    def test_program_title_and_summary(self):
+        a = self.ok("edit", self.edit((3, 0, ["{{code twice.py | Twice}}"]), programs={"twice.py": "print(2)"}, head={"title": "Newer\nname"})); self.assertEqual((self.src / "code/twice.py").read_text(), "print(2)\n"); self.assertEqual(a["head"]["title"], "Newer name")
+        for name in ("../x.py", "a/b.py", "x.sh", "X.py"): self.no("edit", self.edit(programs={name: "1"}), "A program needs a name")
+
+    def test_picture(self):
+        png = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="); tag = "{{fig dot | One dot.}}"
+        p = {"id": "dot", "type": "png", "w": 1, "h": 1, "data": base64.b64encode(png).decode(), "origin": 'A "dot" \\ é', "url": "https://example.org", "licence": "CC0-1.0", "credit": "Ann"}
+        self.no("edit", self.edit((1, 0, [tag]), picture={**p, "licence": "CC-BY-NC-4.0"}), "licence"); self.no("edit", self.edit((1, 0, [tag]), picture={**p, "id": "../dot"}), "short name"); self.no("edit", self.edit((1, 0, [tag]), picture={**p, "data": base64.b64encode(b"<svg>").decode()}), "PNG or JPEG")
+        self.assertFalse((self.src / "data").exists()); a = self.ok("edit", self.edit((1, 0, [tag]), picture=dict(p))); self.assertEqual(app.answer(a["pictures"]["dot"])[2], png)
+        fig = self.repo / "fig"; fig.mkdir(); subprocess.run([app.sys.executable, str(self.src / "figures/dot.py")], cwd=self.src, env={**os.environ, "FIGDIR": str(fig)}, check=True); self.assertIn("data:image/png;base64,iVBOR", (fig / "dot-dark.svg").read_text())
+        if app.sys.version_info >= (3, 11): import tomllib; self.assertEqual(tomllib.loads((self.src / "data/sources.toml").read_text(encoding="utf-8"))["file"][0]["origin"], 'A "dot" \\ é')
+
+    def wait(self, job):
+        for _ in range(100):
+            a = self.ok("job", {"id": job}, False)
+            if a["state"] != "running": return a
+            time.sleep(.05)
+        self.fail("still running")
+
+    def test_run_and_stop_a_program(self):
+        self.assertEqual(self.wait(self.ok("run", {**self.id, "code": "import add\nprint('é')"})["job"])["out"], "2\né\n"); self.assertIn("ZeroDivisionError", self.wait(self.ok("run", {**self.id, "code": "1/0"})["job"])["err"])
+        j = self.ok("run", {**self.id, "code": "import time; time.sleep(60)"})["job"]; time.sleep(.3); self.ok("stop", {"id": j}); self.assertEqual(self.wait(j)["state"], "stopped")
+
+    def test_undo_commit_and_new_change(self):
+        self.ok("edit", self.edit((0, 1, ["Mine, {@eq:sum}."]), programs={"extra.py": "1"})); (self.repo / "other.txt").write_text("not a course")
+        a = self.ok("changes", {}, False); self.assertEqual([(f["state"], f["unused"]) for f in a["files"]], [("changed", False), ("new", True)]); self.assertIn("+Mine", a["files"][0]["diff"]); self.assertEqual(a["files"][0]["page"], "/maths/sums/one.html")
+        self.assertIn(b"+Mine", work.patch()); self.no("undo", {"path": "other.txt"}, "no changes"); self.ok("undo", {"path": a["files"][1]["path"]}); self.assertFalse((self.src / "code/extra.py").exists()); self.assertEqual(len(list((work.DATA / "undone").iterdir())), 1)
+        self.no("commit", {"title": "x" * 73}, "72"); self.no("commit", {"title": "Say it", "branch": "-bad"}, "branch name"); a = self.ok("commit", {"title": "Say it better."}); self.assertEqual(a["branch"], "maths/say-it-better")
+        self.assertEqual(self.git("log", "-1", "--format=%an|%s", "--name-only").split("\n")[0], "Ann|Say it better"); self.assertIn("?? other.txt", self.git("status", "--short")); self.assertEqual(self.git("diff", "main", "--name-only").split(), ["generated-materials/maths/sums/src/chapters/01-one.md"])
+
+    def test_profile_and_folder(self):
+        self.ok("name", {"name": "Zoë <b>"}); self.assertEqual(work.profile()["name"], "Zoë <b>"); self.assertIn("Zoë &lt;b&gt;", app.answer("/courses/")[2].decode()); self.assertEqual(self.git("status", "--short"), "")
+        copy = self.repo.parent / "copy"; self.assertEqual(self.ok("folder", {"path": str(copy)}), {"offer": str(copy)}); self.ok("folder", {"path": str(copy), "copy": True}); self.assertEqual(library.ROOT, copy / "generated-materials")
+        self.ok("edit", self.edit((0, 1, ["There, {@eq:sum}."]))); self.assertEqual(self.file.read_text(), CHAPTER); library.ROOT = self.repo / "generated-materials"; work.start(); self.assertEqual(library.ROOT, copy / "generated-materials")
+        self.no("folder", {"path": "relative"}, "full path"); full = self.repo.parent / "full"; full.mkdir(); (full / "x").write_text("x"); self.no("folder", {"path": str(full)}, "other things in it")
+        (work.DATA / "profile.json").write_text("{ half"); self.assertEqual(app.answer("/")[0], 200); self.no("name", {"name": "x"}, "cannot be read"); self.assertEqual((work.DATA / "profile.json").read_text(), "{ half")
+
+    def tool(self, name, script):
+        bin = self.repo.parent / "bin"; bin.mkdir(exist_ok=True); (bin / name).write_text("#!/bin/sh\n" + script); (bin / name).chmod(0o755)
+        old = os.environ["PATH"]; os.environ["PATH"] = work.GH["PATH"] = f"{bin}{os.pathsep}{old}"; self.addCleanup(os.environ.__setitem__, "PATH", old); self.addCleanup(work.GH.__setitem__, "PATH", old)
+
+    @unittest.skipIf(os.name == "nt", "the stand-in for the program is a shell script")
+    def test_agent_answers_with_text_and_changes_nothing(self):
+        self.no("ask", {**self.id, "wish": "x"}, "Connect an agent"); self.no("agent", {"agent": "sh"}, "not known")
+        self.tool("claude", "cat > \"$0.in\"; printf '<<<PASSAGE\nNew words.\nPASSAGE>>>\nNOTES\nShorter.\n'"); self.ok("agent", {"agent": "claude"})
+        a = self.wait(self.ok("ask", {**self.id, "kind": "text", "passage": "Old words.", "wish": "Shorter; $(touch x)"})["job"]); self.assertEqual(a["result"], {"text": "New words.", "notes": "Shorter."}); self.assertEqual(self.git("status", "--short"), "")
+        self.assertIn("Old words.", (self.repo.parent / "bin/claude.in").read_text()); self.tool("claude", "echo no idea"); self.assertIn("no idea", self.wait(self.ok("ask", {**self.id, "kind": "text", "wish": "x"})["job"])["err"])
+
+    @unittest.skipIf(os.name == "nt", "the stand-in for the program is a shell script")
+    def test_contribute_sends_the_branch_to_a_fork_and_gives_the_form(self):
+        up = self.repo.parent / "fork.git"; subprocess.run(["git", "init", "-q", "--bare", str(up)], check=True); self.git("config", f"url.{up}.insteadOf", "https://github.com/ann/open-school.git"); self.git("remote", "add", "origin", "git@github.com:adamcatto/open-school.git")
+        self.tool("gh", """case "$*" in "api user"*) echo '{"login":"ann","name":"Ann","id":7}';; *POST*forks*) echo '{"full_name":"ann/open-school"}';; *branches*) echo 1;; *) echo '{"up":"adamcatto/open-school","push":false}';; esac\n""")
+        self.assertEqual(self.ok("github", {})["user"]["login"], "ann"); self.no("contribute", {"title": "x"}, "Commit"); self.ok("edit", self.edit((0, 1, ["Mine, {@eq:sum}."]))); self.ok("commit", {"title": "Say it & more"})
+        a = self.ok("contribute", {"title": "Say it & more", "what": "Why."}); self.assertTrue(a["url"].startswith("https://github.com/adamcatto/open-school/compare/main...ann:maths/say-it-more?expand=1&title=Say+it+%26+more&body="))
+        self.assertIn("maths/say-it-more", subprocess.run(["git", "-C", str(up), "branch"], capture_output=True, text=True).stdout); self.assertNotIn("token", (work.DATA / "profile.json").read_text())
+
+
+class Safety(unittest.TestCase):
+    def setUp(self):
+        self.server = app.Server(("127.0.0.1", 0), app.Handler); self.port = self.server.server_address[1]; threading.Thread(target=self.server.serve_forever, daemon=True).start(); self.addCleanup(self.server.server_close); self.addCleanup(self.server.shutdown)
+
+    def ask(self, method, path, body=None, **headers):
+        c = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5); self.addCleanup(c.close); h = {"Host": f"localhost:{self.port}", **{k.replace("_", "-"): v for k, v in headers.items()}}
+        c.request(method, path, body, h); r = c.getresponse(); return r.status, r.read(), r.headers
+
+    def test_other_websites_are_refused(self):
+        own = {"Origin": f"http://localhost:{self.port}", "Content_Type": "application/json"}; post = lambda **h: self.ask("POST", "/_viewer/api/job", "{}", **{**own, **h})[0]
+        self.assertEqual(post(), 404); self.assertEqual(post(Origin="https://evil.example"), 403); self.assertEqual(post(Origin="null"), 403); self.assertEqual(post(Content_Type="text/plain"), 403); self.assertEqual(post(Host="evil.example"), 403); self.assertEqual(post(Sec_Fetch_Site="cross-site"), 403)
+        self.assertEqual(self.ask("POST", "/_viewer/api/job", "{}", Content_Type="application/json")[0], 403); self.assertEqual(self.ask("GET", "/", Host=f"evil.example:{self.port}")[0], 403); self.assertEqual(self.ask("GET", "/_viewer/api/me", Sec_Fetch_Site="cross-site")[0], 403)
+        s, _, h = self.ask("GET", "/", Sec_Fetch_Site="cross-site"); self.assertEqual(s, 200); self.assertEqual(h["X-Frame-Options"], "SAMEORIGIN"); self.assertIsNone(h["Access-Control-Allow-Origin"])
+
+    def test_changes_cannot_be_asked_for_with_a_link(self): self.assertEqual(self.ask("GET", "/_viewer/api/name?name=x")[0], 404)
 
 
 class Ports(unittest.TestCase):

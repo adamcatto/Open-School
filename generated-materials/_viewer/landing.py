@@ -2,7 +2,7 @@
 import re
 from html.parser import HTMLParser
 from library import read
-from pages import CSS, OWN_LAYOUT, shell
+from pages import CSS, OWN_LAYOUT, shell, you
 
 REPO = "https://github.com/adamcatto/open-school"
 STYLE = '<link rel="stylesheet" href="/_viewer/landing.css">'
@@ -11,6 +11,7 @@ SCRIPT = '<script src="/_viewer/landing.js"></script>'
 FIGURE = ("astronomy/telescopes", "diffraction.html", 'id="fig-aperture"')
 PROGRAM = ("physics/particles-and-fields", "gravity.html", 'id="code-mercury"')
 CARD = ("astronomy/telescopes", "why.html", 'data-id="why-5"')
+ABOUT = {"GitHub": "To send your changes", "Agent": "To help you write"}
 COVERS = 3      # how many covers fit beside the headline
 
 
@@ -85,6 +86,12 @@ def route(course):
     return f'<h3><a href="{course.url}">{course.title}</a></h3><ol>{rows}</ol>' if rows else ""
 
 
+def connect():
+    """Buttons that lead to each part of the profile, with what is connected already."""
+    label = {"GitHub": "Connect GitHub", "Agent": "Connect an agent", "Folder": "Choose a folder"}
+    return "".join(f'<a href="{to}"><b>{name if done else label[name]}</b><span>{state if done else ABOUT[name]}</span></a>' for to, name, state, done in you()[1])
+
+
 def landing(courses):
     built = [c for c in courses if c.built]
     covers = "".join(f'<li><a href="{c.url}">' + (f'<img src="{c.url}cover.jpg" alt="">' if (c.web / "cover.jpg").is_file() else "")
@@ -96,8 +103,10 @@ def landing(courses):
     return shell("Open School", f'''{STYLE}
 <section class="l-hero"><div><h1>Open courses that anyone can contribute to</h1>
 <p>Open School is a free, crowdsourced curriculum. Each course covers one topic from the basics up, with interactive figures, short programs and practice questions.</p>
-<p class="l-go"><a href="/courses/">See all courses</a><a href="{REPO}/blob/main/CONTRIBUTING.md">Contribute</a></p></div><ul>{covers}</ul></section>
+<p class="l-go"><a href="/courses/">See all courses</a><a href="/profile/">Set up editing</a></p></div><ul>{covers}</ul></section>
 {figure}<div class="l-pair">{program}{card}</div>
 {f'<section class="l-routes"><h2>What each course covers</h2>{routes}</section>' if routes else ""}
 <section class="l-open"><h2>Contribute</h2><p>Report or fix a mistake, add a figure or a problem, review a topic you know, or write a new course. Text and figures are licensed under CC BY 4.0: you can use, change and share them if you give credit.</p>
+<p>You can edit a course where you read it. Open a chapter and press Edit. Your changes are saved as files in your own folder, where git tracks them, until you send them.</p>
+<div class="l-connect">{connect()}</div>
 <p><a href="{REPO}/blob/main/CONTRIBUTING.md">How to contribute</a><a href="{REPO}/issues">Report a mistake</a><a href="{REPO}">Source on GitHub</a></p></section>''', courses).replace('class="v-library"', 'class="l-page"').replace("</body>", SCRIPT + "</body>")

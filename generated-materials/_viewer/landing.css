@@ -36,3 +36,4 @@
 @media(prefers-reduced-motion:reduce){.l-hero img{transition:none}}
 /* inside a frame */
 .v-excerpt{overflow:hidden}.v-excerpt main{display:flow-root}.v-excerpt main>*{margin:0}.v-excerpt .w{margin-inline:0}
+.l-connect{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:760px;margin:24px 0}.l-connect a{padding:14px 18px;border-radius:8px;background:var(--v-fill);text-decoration:none}.l-connect a:hover{background:var(--v-line)}.l-connect b,.l-connect span{display:block;overflow-wrap:anywhere}.l-connect span{color:var(--v-mute);font-size:16px}

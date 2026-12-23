@@ -14,7 +14,11 @@ git config core.hooksPath policies/hooks
 
 The last line makes git run the fast checks before each commit. They need Python 3.11 or later and nothing else. To rebuild a topic you also need the tools listed in [the kit](generated-materials/_kit/README.md#requirements).
 
-## Make a change
+## Make a change in the web app
+
+Run `python3 generated-materials/_viewer`, open a chapter and press **Edit**. The app saves to `src/`, and helps you check, commit and send the change. [How it works](generated-materials/_viewer/README.md#edit-a-course).
+
+## Make a change by hand
 
 1. Create a branch named after the change, such as `astronomy/add-pulsar-chapter` (GIT-3).
 2. Edit the source, in `src/`. Never edit `web/`, the PDF or the flashcards: they are built.

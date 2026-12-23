@@ -44,6 +44,10 @@ jobs:
           npm install --silent --prefix "$RUNNER_TEMP/node" playwright@1.63.0
           "$RUNNER_TEMP/node/node_modules/.bin/playwright" install --with-deps chromium
           echo "NODE_PATH=$RUNNER_TEMP/node/node_modules" >> "$GITHUB_ENV"
+          # Letters as they are drawn, not moved to whole pixels, which would space them unevenly in the PDF
+          mkdir -p ~/.config/fontconfig
+          echo '<fontconfig><match target="pattern"><edit name="hinting" mode="assign"><bool>false</bool></edit><edit name="hintstyle" mode="assign"><const>hintnone</const></edit></match><match target="font"><edit name="hinting" mode="assign"><bool>false</bool></edit><edit name="hintstyle" mode="assign"><const>hintnone</const></edit></match></fontconfig>' > ~/.config/fontconfig/fonts.conf
+          fc-match -v sans | grep hint
       - name: Build
         if: steps.old.outputs.topics != ''
         env:

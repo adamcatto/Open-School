@@ -80,6 +80,7 @@ To turn it off, remove the variables. If the address of the site changes, change
 | What | Where it is |
 |---|---|
 | A reader's changes, until they are sent | in their browser (IndexedDB). Each request carries them to the server, which answers and forgets them |
+| The same changes, for the reader's other devices | once they sign in: in a secret gist on their GitHub account. The site passes them on and keeps nothing |
 | A reader's key for GitHub | in a cookie in their browser, for 30 days, which no script can read. Signing out also makes it useless at GitHub |
 | Accounts | nowhere. The server stores nothing |
 
@@ -87,8 +88,11 @@ To turn it off, remove the variables. If the address of the site changes, change
 - **When the course is published anew** while someone has unsent changes, theirs are put on top of the new text. Where both changed the same passage, the reader's version is kept and they are told.
 - **Contribute** makes a copy of the repository on the reader's account if they may not write to the original, puts the change on a branch there, starting from the commit that the site shows, and opens the pull request. Screenshots go on that account's `<subject>/screenshots` branch.
 - **The course is not rebuilt.** The pull request says so, and its check fails for that reason (BUILD-1). After the merge, the action [Rebuild courses](../../.github/workflows/rebuild.yml) builds the course and commits the result, and the site shows the new text once the web host has deployed that commit.
-- **The permission is wide.** GitHub's sign-in for such apps can only ask for all of a person's public repositories (`public_repo`). The site uses it only when they press Contribute.
-- **A browser can clear what it keeps.** Safari does so after seven days of use without a visit to the site. Send changes soon.
+- **Every device of the same GitHub account shows the same changes.** The page brings them together when it opens, after each Save, and when the reader comes back to it. If two devices changed different passages, both changes are kept. If they changed the same passage, the version of the device that comes second is kept, the page says so, and the other one is in the gist's history. The viewer on your own computer does not take part: it saves to your folder, and git carries that.
+- **Sent** lists what was sent from the site on any device, and the account's other open pull requests that change a course's text.
+- **The permissions are wide.** GitHub's sign-in for such apps can only ask for all of a person's public repositories (`public_repo`) and all their gists (`gist`). The site uses the first only when they press Contribute, and the second only for its own gist. A secret gist is not listed, but anyone who has its link can read it. Someone who signed in before the site asked for gists has to sign in once more.
+- **After a refresh** saved changes are still there, and so is text that was typed but not saved, except a new picture. In a private window both are gone when it closes.
+- **A browser can clear what it keeps.** Safari does so after seven days of use without a visit to the site. Sign in, or send changes soon.
 
 The server takes the repository to contribute to from `OPEN_SCHOOL_REPO` (such as `owner/name`), or else from Render's `RENDER_GIT_REPO_SLUG`, or else from `UPSTREAM` in `work.py`. The commit comes from `RENDER_GIT_COMMIT`, or else from git.
 
@@ -138,7 +142,8 @@ This is the whole contract. Change either side of it only together with the othe
 | `api.py` | what a page may ask the server to do, and who may ask |
 | `drafts.py` | on a public site: a reader's changes, laid over the published course without writing anything |
 | `send.py` | on a public site: GitHub sign-in, and the pull request |
-| `site.js`, `contribute.js` | on a public site: keep changes in the browser, and the page Your changes |
+| `follow.py` | on a public site: the same changes on all devices of one GitHub account |
+| `site.js`, `contribute.js` | on a public site: keep changes in the browser and in step with the account, and the page Your changes |
 | `edit.js`, `kitmark.js` | the editor, and previews of the course's Markdown |
 | `setup.js`, `edit.css` | the pages Profile and Your changes, and the looks of editing |
 | `deploy.py` | asks Render to deploy, from a shell or the GitHub action |

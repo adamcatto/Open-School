@@ -11,7 +11,7 @@ from source import Refused
 WEB, API = "https://github.com", "https://api.github.com"
 ID, SECRET = (os.environ.get(f"GITHUB_CLIENT_{x}", "").strip() for x in ("ID", "SECRET"))      # from registering the site with GitHub
 HOME = os.environ.get("OPEN_SCHOOL_REPO") or os.environ.get("RENDER_GIT_REPO_SLUG") or work.UPSTREAM   # the repository to contribute to
-SCOPE = "public_repo"
+SCOPE, GISTS = "public_repo", "gist"     # to open pull requests, and to keep unsent changes on the person's account (follow.py)
 SHOTS = 6                       # screenshots in one pull request
 
 
@@ -49,18 +49,19 @@ def begin(back):
     """(GitHub's address to send the reader to, state, verifier). The last two wait in the reader's browser."""
     state, verifier = secrets.token_urlsafe(24), secrets.token_urlsafe(48)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
-    return f"{WEB}/login/oauth/authorize?" + urlencode({"client_id": ID, "redirect_uri": back, "scope": SCOPE, "state": state, "code_challenge": challenge, "code_challenge_method": "S256"}), state, verifier
+    return f"{WEB}/login/oauth/authorize?" + urlencode({"client_id": ID, "redirect_uri": back, "scope": f"{SCOPE} {GISTS}", "state": state, "code_challenge": challenge, "code_challenge_method": "S256"}), state, verifier
 
 
 def finish(code, verifier, back):
-    """The signed-in person: {token, login, name}."""
+    """The signed-in person: {token, login, name, gists: whether changes can be kept on their account}."""
     try:
         a = ask("POST", f"{WEB}/login/oauth/access_token", {"client_id": ID, "client_secret": SECRET, "code": code, "redirect_uri": back, "code_verifier": verifier})
         if not a.get("access_token"): raise Refused("GitHub did not confirm the sign-in.")
-        if SCOPE not in re.split(r"[ ,]+", a.get("scope", "")): raise Refused("GitHub did not give the permission to send changes.")
+        given = re.split(r"[ ,]+", a.get("scope", ""))
+        if SCOPE not in given: raise Refused("GitHub did not give the permission to send changes.")
         u = ask("GET", f"{API}/user", token=a["access_token"])
     except (OSError, ValueError) as e: raise explain(e)
-    return {"token": a["access_token"], "login": u["login"], "name": u.get("name") or u["login"]}
+    return {"token": a["access_token"], "login": u["login"], "name": u.get("name") or u["login"], "gists": GISTS in given}
 
 
 def forget(token):

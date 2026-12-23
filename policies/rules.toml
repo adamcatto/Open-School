@@ -252,9 +252,10 @@ id = "GIT-4"
 title = "Pull requests show what they change"
 kind = "check"
 level = "must"
-text = "The description of every pull request has at least one screenshot of what it adds or changes, and every image in it has a text alternative. If no page changed, show the result another way, such as the output of a command or a rendered document."
-why = "A picture shows a reviewer in seconds what a diff of built files hides, and it proves that the writer looked."
+text = "The description of a pull request has at least one screenshot of what it adds or changes, and every image in it has a text alternative. If no page changed, show the result another way, such as the output of a command or a rendered document. A screenshot is optional if the change only edits existing text and no AI tool wrote any of it."
+why = "A picture shows a reviewer in seconds what a diff of built files hides, and it proves that the writer looked. For a few reworded sentences the diff already shows everything."
 fix = "Edit the description on GitHub and drag a screenshot into it. Between the square brackets, say what it shows. See policies/review.md."
+ai = ['^An AI (agent|tool) wrote part of this', '^\s*[-*] \[x\] An AI (agent|tool) wrote part of this']
 
 [[rule]]
 id = "GIT-5"

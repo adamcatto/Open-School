@@ -37,7 +37,7 @@ def check(rule_id):
 class Repo:
     """The files git would commit, read once."""
     def __init__(self, root, commits=None, branch=None, pull_request=""):
-        self.root, self.commits, self._text, self.pull_request = Path(root), commits, {}, pull_request
+        self.root, self.commits, self.span, self._text, self.pull_request = Path(root), commits, commits, {}, pull_request
         self.register = tomllib.loads(self.text("policies/rules.toml"))["rule"]
         self.rules = {r["id"]: r for r in self.register}
         self.branch = branch or self.git("symbolic-ref", "-q", "--short", "HEAD", ok=True).strip()   # empty if detached
@@ -411,6 +411,19 @@ def branch_name(r, p):
     if m := next((m for x in p["tools"] if (m := re.search(x, b, re.I))), None): yield f"branch {b}", 0, f"names a tool: {m[0].strip('/._-')}"
     if m := next((m for x in p["random"] if (m := re.search(x, b))), None): yield f"branch {b}", 0, f"has a random code near `{m[0]}`"
 
+def only_text(r):
+    """Whether the change edits Markdown files that are already there, and nothing else but what is built from them."""
+    base, dots, head = (r.span or "origin/main..HEAD").partition("..")
+    if not dots: return False                       # no starting point to compare with
+    fork = r.git("merge-base", base, head, ok=True).strip()
+    if not fork: return False
+    x = r.git("diff", "--name-status", "--no-renames", "-z", fork, head).split("\0")
+    built = rf"{GEN}/[^/_][^/]*/[^/]+/(web/.*|[^/]+\.pdf|cards-anki\.tsv|build\.lock\.json)"
+    edits = [(s, f) for s, f in zip(x[::2], x[1::2]) if not re.fullmatch(built, f)]
+    if not edits or any(s != "M" or not f.endswith(".md") for s, f in edits): return False
+    shown = lambda c, f: Counter(re.findall(r"\{\{(?:fig|widget|code) [\w.-]+|!\[[^\]]*\]\([^)]*\)", r.git("show", f"{c}:{f}")))
+    return all(shown(fork, f) == shown(head, f) for _, f in edits)      # a new figure or program is more than text
+
 @check("GIT-4")
 def screenshots(r, p):
     text = re.sub(r"<!--.*?-->|^(```|~~~).*?^\1|`[^`\n]*`", "", r.pull_request, flags=re.S | re.M)
@@ -418,7 +431,9 @@ def screenshots(r, p):
     images = [m[1] for m in re.finditer(r"!\[([^\]]*)\](?:\([^)\s]+[^)]*\)|\[[^\]]+\])", text)]
     for m in re.finditer(r"<img\b[^>]*>", text, re.I):
         a = re.search(r"""\balt\s*=\s*(?:"([^"]*)"|'([^']*)')""", m[0], re.I); images.append((a[1] or a[2] or "") if a else "")
-    if not images: yield "pull request text", 0, "has no screenshot of what it changes"
+    ai = any(re.search(x, text, re.I | re.M) for x in p["ai"])
+    if not images and (ai or not only_text(r)):
+        yield "pull request text", 0, "has no screenshot of what it changes" + (", needed because an AI tool wrote part of it" if ai else "")
     for a in images:
         if a.strip().lower() in ("", "image", "screenshot"): yield "pull request text", 0, "an image has no text that says what it shows"
 

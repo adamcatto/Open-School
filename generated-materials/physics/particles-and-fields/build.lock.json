@@ -51,7 +51,7 @@
    "physics/particles-and-fields/src/book.json": "f98be9fa633b26a6",
    "physics/particles-and-fields/src/chapters/00-start.md": "30ebfe60975fd8c8",
    "physics/particles-and-fields/src/chapters/01-scale.md": "c63503ce0bdc4d5e",
-   "physics/particles-and-fields/src/chapters/02-spacetime.md": "c6ea137c58b9e2a9",
+   "physics/particles-and-fields/src/chapters/02-spacetime.md": "ef6dd19bf01ee6ad",
    "physics/particles-and-fields/src/chapters/03-action.md": "b2351a69a60b8451",
    "physics/particles-and-fields/src/chapters/04-quantum.md": "0c39d5b4b8a7a150",
    "physics/particles-and-fields/src/chapters/05-fields.md": "4fad68f6b4467e7c",
@@ -112,7 +112,7 @@
    "physics/particles-and-fields/src/widgets/d_world.js": "5556f7d2696e5185"
   },
   "outputs": {
-   "physics/particles-and-fields/particles-and-fields.pdf": "753eb610aec3a1b2"
+   "physics/particles-and-fields/particles-and-fields.pdf": "88cd714df22ae79d"
   }
  },
  "web": {
@@ -167,7 +167,7 @@
    "physics/particles-and-fields/src/book.json": "f98be9fa633b26a6",
    "physics/particles-and-fields/src/chapters/00-start.md": "30ebfe60975fd8c8",
    "physics/particles-and-fields/src/chapters/01-scale.md": "c63503ce0bdc4d5e",
-   "physics/particles-and-fields/src/chapters/02-spacetime.md": "c6ea137c58b9e2a9",
+   "physics/particles-and-fields/src/chapters/02-spacetime.md": "ef6dd19bf01ee6ad",
    "physics/particles-and-fields/src/chapters/03-action.md": "b2351a69a60b8451",
    "physics/particles-and-fields/src/chapters/04-quantum.md": "0c39d5b4b8a7a150",
    "physics/particles-and-fields/src/chapters/05-fields.md": "4fad68f6b4467e7c",
@@ -232,7 +232,7 @@
    "physics/particles-and-fields/web/action.html": "461d538010b46e32",
    "physics/particles-and-fields/web/book.js": "dd6d00b591e0e467",
    "physics/particles-and-fields/web/cards.js": "af406c65ac78db72",
-   "physics/particles-and-fields/web/colour.html": "c31bf468f82ba4cc",
+   "physics/particles-and-fields/web/colour.html": "0b5f96b6b3fbb9e8",
    "physics/particles-and-fields/web/cover.jpg": "b0867aa1c32b2d81",
    "physics/particles-and-fields/web/credits.html": "3b1e83b6d0321c9f",
    "physics/particles-and-fields/web/dirac.html": "dad2150d49d676bd",
@@ -348,8 +348,8 @@
    "physics/particles-and-fields/web/fig/peaks.svg": "ed74e5870070afb3",
    "physics/particles-and-fields/web/fig/pimc-dark.svg": "8888affdfd608b18",
    "physics/particles-and-fields/web/fig/pimc.svg": "299f45aae3fed7a2",
-   "physics/particles-and-fields/web/fig/potential-dark.svg": "9a8622067bc33fad",
-   "physics/particles-and-fields/web/fig/potential.svg": "3c0e71d2475077a4",
+   "physics/particles-and-fields/web/fig/potential-dark.svg": "98be8be33844bedf",
+   "physics/particles-and-fields/web/fig/potential.svg": "ca74c65667087cac",
    "physics/particles-and-fields/web/fig/probe-dark.svg": "265fe91070090af4",
    "physics/particles-and-fields/web/fig/probe.svg": "9464e9bfe0719ba2",
    "physics/particles-and-fields/web/fig/quanta-dark.svg": "5595a96a7bb7bbad",
@@ -450,7 +450,7 @@
    "physics/particles-and-fields/web/review.html": "f4c8fce4b6c9e9e9",
    "physics/particles-and-fields/web/scale.html": "f7b5d75893ac4e56",
    "physics/particles-and-fields/web/sm.html": "453ada9b79b699c3",
-   "physics/particles-and-fields/web/spacetime.html": "65dbe05080736998",
+   "physics/particles-and-fields/web/spacetime.html": "dd4cf23b6efe895c",
    "physics/particles-and-fields/web/start.html": "cc5ae71b1cc8f98d",
    "physics/particles-and-fields/web/style.css": "16d646a584c88841",
    "physics/particles-and-fields/web/widgets.js": "9bf77eecdf68c059"

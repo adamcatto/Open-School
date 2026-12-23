@@ -1,8 +1,10 @@
 { // side menu, course switcher and progress line; the course's own script (book.js) marks chapters as read
-const $$ = (s, r = document) => [...r.querySelectorAll(s)], side = document.querySelector('.v-side'), courses = document.querySelector('.v-courses');
+const $$ = (s, r = document) => [...r.querySelectorAll(s)], side = document.querySelector('.v-side'), courses = document.querySelector('.v-courses'), you = document.querySelector('.v-you');
 const button = document.querySelector('.v-menu'), line = document.querySelector('.v-progress');
-document.addEventListener('click', e => { if (!courses.contains(e.target)) courses.open = false; });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && courses.open) { courses.open = false; courses.firstElementChild.focus({ preventScroll: true }); } });
+for (const m of [courses, you]) {
+  document.addEventListener('click', e => { if (!m.contains(e.target) || e.target.closest('nav a')) m.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.open) { m.open = false; m.firstElementChild.focus({ preventScroll: true }); } });
+}
 if (side) {
   $$('.v-toggle', side).forEach(b => b.onclick = () => {
     const open = b.getAttribute('aria-expanded') !== 'true';

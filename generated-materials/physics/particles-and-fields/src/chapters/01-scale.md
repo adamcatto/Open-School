@@ -18,7 +18,7 @@ Atoms were then thought to be soft balls of positive charge with electrons stuck
 
 The pudding atom never turns an alpha by more than about a hundredth of a degree. The nucleus throws back every alpha aimed within 15 fm. Those are rare, one in 62,000 for this foil, because the nucleus is so small. If the atom were a stadium 100 m in radius, its nucleus would be a pea of radius 5 mm in the middle, and everything in between would be nearly empty.
 
-This one experiment is the pattern for all of particle physics. **Throw something at the unknown, watch the angles, and work out what must be inside.**
+This one experiment is the pattern for all of particle physics. **Throw something at the unknown, watch the angles / what changes, and work out / reverse engineer what must be inside.**
 
 {{widget scatter | Shoot at a hidden charge. Change its size and the energy of the beam, and watch the angles. When does a hard centre start to look like a soft one? | scatter-p | The same beam and charge, for three sizes of the ball of charge. A small target throws some particles back. A large one only nudges them. The angles tell you the size without ever seeing the target.}}
 

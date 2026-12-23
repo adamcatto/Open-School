@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
-import agents, api, drafts, landing, library, send, source, work
+import agents, api, deploy, drafts, landing, library, send, source, work
 
 spec = importlib.util.spec_from_file_location("viewer_main", Path(__file__).with_name("__main__.py"))
 app = importlib.util.module_from_spec(spec); spec.loader.exec_module(app)
@@ -454,6 +454,32 @@ class Public(unittest.TestCase):
 
     def test_a_wrong_port_is_explained(self):
         r = subprocess.run([app.sys.executable, str(app.HERE), "--public"], env={**os.environ, "PORT": "x"}, capture_output=True, text=True); self.assertEqual(r.returncode, 1); self.assertIn("not a number", r.stderr)
+
+
+class Deploy(unittest.TestCase):
+    """deploy.py, with a stand-in for Render."""
+    def render(self, status):
+        asked = []
+        class Render(BaseHTTPRequestHandler):
+            def do_POST(self): asked.append(self.path); self.send_response(status); self.send_header("Content-Length", "0"); self.end_headers()
+            def log_message(self, *a): pass
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Render); threading.Thread(target=server.serve_forever, daemon=True).start(); self.addCleanup(server.server_close); self.addCleanup(server.shutdown)
+        old = deploy.HOOKS; deploy.HOOKS = f"http://127.0.0.1:{server.server_address[1]}/deploy/"; self.addCleanup(setattr, deploy, "HOOKS", old); return deploy.HOOKS + "srv-1?key=hidden", asked
+
+    def test_a_deploy_is_asked_for_once(self):
+        for status, says in ((200, "has started"), (202, "after it")): hook, asked = self.render(status); self.assertIn(says, deploy.by_hook(hook)); self.assertEqual(asked, ["/deploy/srv-1?key=hidden"])
+
+    def test_a_refusal_is_explained_without_showing_the_hook(self):
+        for status, says in ((401, "no key"), (404, "does not know"), (409, "suspended"), (500, "refused")):
+            hook, _ = self.render(status)
+            with self.assertRaises(SystemExit) as e: deploy.by_hook(hook)
+            self.assertIn(says, str(e.exception)); self.assertNotIn("hidden", str(e.exception))
+        with self.assertRaises(SystemExit) as e: deploy.by_hook("https://evil.example/?key=hidden")
+        self.assertIn("not a Render deploy hook", str(e.exception)); self.assertNotIn("hidden", str(e.exception))
+
+    def test_an_action_without_the_secret_says_so(self):
+        r = subprocess.run([app.sys.executable, str(app.HERE / "deploy.py")], env={**os.environ, "GITHUB_ACTIONS": "true", deploy.VARIABLE: ""}, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1); self.assertIn("no secret named RENDER_DEPLOY_HOOK_URL", r.stderr)
 
 
 class Ports(unittest.TestCase):

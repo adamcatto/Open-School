@@ -1,7 +1,7 @@
 {
  "pdf": {
   "inputs": {
-   "_kit/book.js": "dd6d00b591e0e467",
+   "_kit/book.js": "42c80a5fc703721c",
    "_kit/build.py": "58a72b019351ce70",
    "_kit/favicon.svg": "f98cabd10390f362",
    "_kit/fonts/Archivo-Regular.ttf": "cb978000b52ec2ba",
@@ -23,7 +23,7 @@
    "_kit/pdf.js": "4a26edf0895943af",
    "_kit/plots.py": "36769cdf9cd112ad",
    "_kit/print.css": "62b41ed4218cf247",
-   "_kit/style.css": "a7a4a0aa93001cc0",
+   "_kit/style.css": "a2f027994e8f2d85",
    "_kit/vendor/katex/LICENSE": "766ccc1f306c885a",
    "_kit/vendor/katex/fonts/KaTeX_AMS-Regular.woff2": "0cdd387c9590a1a9",
    "_kit/vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2": "de7701e42cf1f4cf",
@@ -121,12 +121,12 @@
    "astronomy/telescopes/src/widgets/n_limits.js": "0668772ddb694840"
   },
   "outputs": {
-   "astronomy/telescopes/telescopes.pdf": "138b405d1d660cf8"
+   "astronomy/telescopes/telescopes.pdf": "54a06409d8c81d4f"
   }
  },
  "web": {
   "inputs": {
-   "_kit/book.js": "dd6d00b591e0e467",
+   "_kit/book.js": "42c80a5fc703721c",
    "_kit/build.py": "58a72b019351ce70",
    "_kit/favicon.svg": "f98cabd10390f362",
    "_kit/fonts/Archivo-Regular.ttf": "cb978000b52ec2ba",
@@ -148,7 +148,7 @@
    "_kit/pdf.js": "4a26edf0895943af",
    "_kit/plots.py": "36769cdf9cd112ad",
    "_kit/print.css": "62b41ed4218cf247",
-   "_kit/style.css": "a7a4a0aa93001cc0",
+   "_kit/style.css": "a2f027994e8f2d85",
    "_kit/vendor/katex/LICENSE": "766ccc1f306c885a",
    "_kit/vendor/katex/fonts/KaTeX_AMS-Regular.woff2": "0cdd387c9590a1a9",
    "_kit/vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2": "de7701e42cf1f4cf",
@@ -250,7 +250,7 @@
    "astronomy/telescopes/web/air.html": "70d203ab29d443e2",
    "astronomy/telescopes/web/ao.html": "b7b5c9513e48b0e8",
    "astronomy/telescopes/web/arrays.html": "e2e26966d8518cee",
-   "astronomy/telescopes/web/book.js": "dd6d00b591e0e467",
+   "astronomy/telescopes/web/book.js": "42c80a5fc703721c",
    "astronomy/telescopes/web/cards.js": "567b32296d6d3b3a",
    "astronomy/telescopes/web/cover.jpg": "a7fb6c81dec149fd",
    "astronomy/telescopes/web/credits.html": "259c14a26211814c",
@@ -335,8 +335,8 @@
    "astronomy/telescopes/web/fig/ehtclosure.svg": "19f6f287220c8f6a",
    "astronomy/telescopes/web/fig/ehtdata-dark.svg": "663406184e1986f6",
    "astronomy/telescopes/web/fig/ehtdata.svg": "073cd894902e6000",
-   "astronomy/telescopes/web/fig/ehtfake-dark.svg": "68956d1b75f84e5c",
-   "astronomy/telescopes/web/fig/ehtfake.svg": "c1b5a4415acdf106",
+   "astronomy/telescopes/web/fig/ehtfake-dark.svg": "804af15cd7d7f3bd",
+   "astronomy/telescopes/web/fig/ehtfake.svg": "727cb632aad0f503",
    "astronomy/telescopes/web/fig/ehtfit-dark.svg": "69797c5243d99efe",
    "astronomy/telescopes/web/fig/ehtfit.svg": "cda89d7a710562ad",
    "astronomy/telescopes/web/fig/ehtghost-dark.svg": "44e463c5ea889663",
@@ -363,8 +363,8 @@
    "astronomy/telescopes/web/fig/fermat.svg": "8b6199325b92ecc9",
    "astronomy/telescopes/web/fig/fieldrot-dark.svg": "713b251578da2a8f",
    "astronomy/telescopes/web/fig/fieldrot.svg": "8b486f4f7128394e",
-   "astronomy/telescopes/web/fig/fisher-dark.svg": "71dc76c9c05dd695",
-   "astronomy/telescopes/web/fig/fisher.svg": "368d4da3133da0e1",
+   "astronomy/telescopes/web/fig/fisher-dark.svg": "8287b5358188a504",
+   "astronomy/telescopes/web/fig/fisher.svg": "62b0b7b579ec66f8",
    "astronomy/telescopes/web/fig/flat-dark.svg": "7c3a68f4b2bb8f94",
    "astronomy/telescopes/web/fig/flat.svg": "4a2512be0c440bf4",
    "astronomy/telescopes/web/fig/freeing-dark.svg": "c3b0d00396422408",
@@ -487,8 +487,8 @@
    "astronomy/telescopes/web/fig/sort.svg": "4063931859df8e98",
    "astronomy/telescopes/web/fig/spectrograph-dark.svg": "0d381673dc72e63e",
    "astronomy/telescopes/web/fig/spectrograph.svg": "1a23b9f5ef05f8eb",
-   "astronomy/telescopes/web/fig/split-p-dark.svg": "047baae946ea6f68",
-   "astronomy/telescopes/web/fig/split-p.svg": "f797d00b376f06d5",
+   "astronomy/telescopes/web/fig/split-p-dark.svg": "7c16df5805156e0d",
+   "astronomy/telescopes/web/fig/split-p.svg": "15a22bcacb8fca51",
    "astronomy/telescopes/web/fig/spread-dark.svg": "1afd6055303cf324",
    "astronomy/telescopes/web/fig/spread.svg": "e45fb8fbaf390158",
    "astronomy/telescopes/web/fig/stack-dark.svg": "6486a6904df4f10a",
@@ -527,8 +527,8 @@
    "astronomy/telescopes/web/fig/wobble-p.svg": "13ed7bc286dc6bab",
    "astronomy/telescopes/web/fig/wolter-dark.svg": "6a8b521841e221e9",
    "astronomy/telescopes/web/fig/wolter.svg": "f50dad20d657318f",
-   "astronomy/telescopes/web/fig/zernike-p-dark.svg": "3a02dbd3b321e3f8",
-   "astronomy/telescopes/web/fig/zernike-p.svg": "cb83ff7f56c7e071",
+   "astronomy/telescopes/web/fig/zernike-p-dark.svg": "4b9793c11576279b",
+   "astronomy/telescopes/web/fig/zernike-p.svg": "f01dd06a867c2f37",
    "astronomy/telescopes/web/fig/zoom-dark.svg": "d340da2ecec84e75",
    "astronomy/telescopes/web/fig/zoom.svg": "b216c73e41c99a56",
    "astronomy/telescopes/web/flaws.html": "3b0c4d8993d027d8",
@@ -578,7 +578,7 @@
    "astronomy/telescopes/web/spectra.html": "417be7024d048244",
    "astronomy/telescopes/web/spectrum.html": "23b445ac0f1e252f",
    "astronomy/telescopes/web/start.html": "b9232646a51f161c",
-   "astronomy/telescopes/web/style.css": "a7a4a0aa93001cc0",
+   "astronomy/telescopes/web/style.css": "a2f027994e8f2d85",
    "astronomy/telescopes/web/why.html": "dad17f5489ae38c5",
    "astronomy/telescopes/web/widgets.js": "9c41df8600bfca22"
   }

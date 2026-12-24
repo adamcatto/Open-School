@@ -82,6 +82,20 @@ Every other picture, including the star fields, spectra, turbulence and planets,
 - *Interferometry and Synthesis in Radio Astronomy*, A. R. Thompson, J. M. Moran and G. W. Swenson. Free to read online.
 - *Essential Radio Astronomy*, J. J. Condon and S. M. Ransom. Also free online.
 
+## Sources for facts in the tenth chapter
+
+- American Institute of Physics, [Auguste Comte](https://history.aip.org/exhibits/cosmology/tools/tools-comte.htm). His words on the stars.
+- *Chemistry World*, [Kirchhoff's spectroscope](https://www.chemistryworld.com/opinion/kirchhoffs-spectroscope/6547.article). Fraunhofer's lines and the salted flame.
+- American Physical Society, [Discovery of helium](https://www.aps.org/publications/apsnews/201409/physicshistory.cfm), and *Physics Today*, [Helium discovered](https://physicstoday.aip.org/news/helium-discovered).
+- American Museum of Natural History, [Cecilia Payne and the composition of the stars](https://www.amnh.org/learn-teach/curriculum-collections/cosmic-horizons-book/cecilia-payne-profile).
+- M. Asplund and others, [The chemical make-up of the Sun](https://arxiv.org/abs/2105.01661). Hydrogen and calcium.
+- L. Ivanjek and others, [Probing student understanding of spectra](https://par.nsf.gov/servlets/purl/10325850). Many students think that the slit or the grating makes the lines.
+- F. Pepe and others, [ESPRESSO at VLT](https://arxiv.org/abs/2010.00316). Its grating, its slicer and its precision.
+- European Southern Observatory, [HARPS](https://www.hq.eso.org/sci/facilities/lasilla/instruments/harps/science/papers/6269-25.pdf) and [MUSE](https://eso.org/sci/facilities/paranal/instruments/muse/inst.html).
+- DESI Collaboration, [Overview of the instrumentation](https://arxiv.org/abs/2205.10939), and *Wikipedia*, [DESI](https://en.wikipedia.org/wiki/Dark_Energy_Spectroscopic_Instrument). The number of galaxies.
+- NASA Exoplanet Archive, [51 Peg](https://exoplanetarchive.ipac.caltech.edu/overview/51%20Peg). Its wobble and mass.
+- [The magnetically quiet solar surface dominates HARPS-N solar RVs](https://arxiv.org/abs/2311.16076). How much the Sun's own surface shifts its lines.
+
 ## Sources for facts in the third chapter
 
 - *Wikipedia*: [Achromatic lens](https://en.wikipedia.org/wiki/Achromatic_lens), [Speculum metal](https://en.wikipedia.org/wiki/Speculum_metal), [Silvering](https://en.wikipedia.org/wiki/Silvering), [Yerkes Observatory](https://en.wikipedia.org/wiki/Yerkes_Observatory), [BTA-6](https://en.wikipedia.org/wiki/BTA-6). History of lenses, mirrors and mounts.

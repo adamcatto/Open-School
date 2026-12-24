@@ -24,6 +24,8 @@ Look hardest where the prose is smoothest. Generated text is seldom clumsy and s
 
 A pull request shows what it adds or changes (GIT-4), so that a reviewer knows what to expect before opening a file.
 
+**Not needed for automation.** A change only to `.github/`, such as a workflow or a ruleset, has no page to show. It needs no screenshot, also when an AI tool wrote it.
+
 **Optional for small edits by hand.** You need no screenshot if you only edit existing text and no AI tool wrote any of it. Text means Markdown files, with the pages built from them. A new file, figure, picture or program is more than text. If an AI tool wrote any part, tick that box in the form, and add a screenshot. The check believes the form.
 
 - **New or changed page, figure or layout**: the page on a wide screen, on a narrow one and in dark mode. For a change, show before and after.

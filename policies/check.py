@@ -422,15 +422,24 @@ def branch_name(r, p):
     if m := next((m for x in p["tools"] if (m := re.search(x, b, re.I))), None): yield f"branch {b}", 0, f"names a tool: {m[0].strip('/._-')}"
     if m := next((m for x in p["random"] if (m := re.search(x, b))), None): yield f"branch {b}", 0, f"has a random code near `{m[0]}`"
 
+def changed_files(r):
+    """Where the change starts and ends, and the status and path of each file in it. Empty if there is nothing to compare with."""
+    base, dots, head = (r.span or "origin/main..HEAD").partition("..")
+    fork = r.git("merge-base", base, head, ok=True).strip() if dots else ""
+    if not fork: return fork, head, []
+    x = r.git("diff", "--name-status", "--no-renames", "-z", fork, head).split("\0")
+    return fork, head, list(zip(x[::2], x[1::2]))
+
+def only_automation(r, folders):
+    """Whether the change is only to what GitHub runs, which no reader sees."""
+    files = changed_files(r)[2]
+    return bool(files) and all(f.startswith(tuple(folders)) for _, f in files)
+
 def only_text(r):
     """Whether the change edits Markdown files that are already there, and nothing else but what is built from them."""
-    base, dots, head = (r.span or "origin/main..HEAD").partition("..")
-    if not dots: return False                       # no starting point to compare with
-    fork = r.git("merge-base", base, head, ok=True).strip()
-    if not fork: return False
-    x = r.git("diff", "--name-status", "--no-renames", "-z", fork, head).split("\0")
+    fork, head, files = changed_files(r)
     built = rf"{GEN}/[^/_][^/]*/[^/]+/(web/.*|[^/]+\.pdf|cards-anki\.tsv|build\.lock\.json)"
-    edits = [(s, f) for s, f in zip(x[::2], x[1::2]) if not re.fullmatch(built, f)]
+    edits = [(s, f) for s, f in files if not re.fullmatch(built, f)]
     if not edits or any(s != "M" or not f.endswith(".md") for s, f in edits): return False
     shown = lambda c, f: Counter(re.findall(r"\{\{(?:fig|widget|code) [\w.-]+|!\[[^\]]*\]\([^)]*\)", r.git("show", f"{c}:{f}")))
     return all(shown(fork, f) == shown(head, f) for _, f in edits)      # a new figure or program is more than text
@@ -443,7 +452,7 @@ def screenshots(r, p):
     for m in re.finditer(r"<img\b[^>]*>", text, re.I):
         a = re.search(r"""\balt\s*=\s*(?:"([^"]*)"|'([^']*)')""", m[0], re.I); images.append((a[1] or a[2] or "") if a else "")
     ai = any(re.search(x, text, re.I | re.M) for x in p["ai"])
-    if not images and (ai or not only_text(r)):
+    if not images and not only_automation(r, p["unseen"]) and (ai or not only_text(r)):
         yield "pull request text", 0, "has no screenshot of what it changes" + (", needed because an AI tool wrote part of it" if ai else "")
     for a in images:
         if a.strip().lower() in ("", "image", "screenshot"): yield "pull request text", 0, "an image has no text that says what it shows"

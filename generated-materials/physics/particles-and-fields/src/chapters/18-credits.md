@@ -11,6 +11,9 @@ lede: Where the numbers came from, whose ideas these are, and where to go next.
 - **Muon pairs** ({@ch:evidence}). CMS Collaboration, muon pairs from the 2010 run of the Large Hadron Collider at 7 TeV, selected for education and published on the CERN Open Data Portal under CC0 (record 700, DOI 10.7483/OPENDATA.CMS.CB8H.MFFA). The analysis, and any errors in it, are this booklet's and not the Collaboration's.
 - **Masses, lifetimes, couplings and mixing of quarks.** Particle Data Group, *Review of Particle Physics*, 2026 edition.
 - **Muons from the sky** ({@ch:spacetime}). Where they are made, and how many arrive: Particle Data Group, *Review of Particle Physics*, review of cosmic rays, 2022 edition.
+- **Muons in a ring** ({@ch:spacetime}). The stretch factor of 29.3 and the lifetime of 64.4 µs: B. L. Roberts for the Muon g−2 Collaboration, "Status of the Fermilab Muon (g−2) Experiment", 2010, and earlier reports of the experiment at Brookhaven.
+- **Light from moving pions** ({@ch:spacetime}). T. Alväger, F. J. M. Farley, J. Kjellman and I. Wallin, "Test of the second postulate of special relativity in the GeV region", 1964.
+- **Pairs of photons in a PET scan** ({@ch:spacetime}). J. J. Vaquero and P. Kinahan, "Positron Emission Tomography: Current Challenges and Opportunities for Technological Advances in Clinical and Preclinical Imaging Systems", 2015.
 - **Mixing of neutrinos.** NuFIT 6.0, I. Esteban and others, 2024.
 - **The muon's magnetism.** Muon g−2 Collaboration at Fermilab, final result, 2025. The prediction is that of the Muon g−2 Theory Initiative, 2025.
 - **Numbers for the running of the Higgs coupling.** G. Degrassi and others, "Higgs mass and vacuum stability in the Standard Model at NNLO", 2012.

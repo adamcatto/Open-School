@@ -23,7 +23,7 @@
    "_kit/pdf.js": "4a26edf0895943af",
    "_kit/plots.py": "36769cdf9cd112ad",
    "_kit/print.css": "62b41ed4218cf247",
-   "_kit/style.css": "16d646a584c88841",
+   "_kit/style.css": "a7a4a0aa93001cc0",
    "_kit/vendor/katex/LICENSE": "766ccc1f306c885a",
    "_kit/vendor/katex/fonts/KaTeX_AMS-Regular.woff2": "0cdd387c9590a1a9",
    "_kit/vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2": "de7701e42cf1f4cf",
@@ -47,7 +47,7 @@
    "_kit/vendor/katex/fonts/KaTeX_Typewriter-Regular.woff2": "71d517d67827787c",
    "_kit/vendor/katex/katex.min.css": "1a18155222e88777",
    "_kit/vendor/katex/katex.min.js": "fa140498b8cfc830",
-   "_kit/widgetlib.js": "07fd7277227391aa",
+   "_kit/widgetlib.js": "098957ae9d0ad54e",
    "physics/particles-and-fields/src/book.json": "f98be9fa633b26a6",
    "physics/particles-and-fields/src/chapters/00-start.md": "30ebfe60975fd8c8",
    "physics/particles-and-fields/src/chapters/01-scale.md": "e7d69a508463cc37",
@@ -130,7 +130,7 @@
    "physics/particles-and-fields/src/widgets/d_world.js": "5556f7d2696e5185"
   },
   "outputs": {
-   "physics/particles-and-fields/particles-and-fields.pdf": "b4bfc6e7927ed43e"
+   "physics/particles-and-fields/particles-and-fields.pdf": "e7fd68cd99c6d9ec"
   }
  },
  "web": {
@@ -157,7 +157,7 @@
    "_kit/pdf.js": "4a26edf0895943af",
    "_kit/plots.py": "36769cdf9cd112ad",
    "_kit/print.css": "62b41ed4218cf247",
-   "_kit/style.css": "16d646a584c88841",
+   "_kit/style.css": "a7a4a0aa93001cc0",
    "_kit/vendor/katex/LICENSE": "766ccc1f306c885a",
    "_kit/vendor/katex/fonts/KaTeX_AMS-Regular.woff2": "0cdd387c9590a1a9",
    "_kit/vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2": "de7701e42cf1f4cf",
@@ -181,7 +181,7 @@
    "_kit/vendor/katex/fonts/KaTeX_Typewriter-Regular.woff2": "71d517d67827787c",
    "_kit/vendor/katex/katex.min.css": "1a18155222e88777",
    "_kit/vendor/katex/katex.min.js": "fa140498b8cfc830",
-   "_kit/widgetlib.js": "07fd7277227391aa",
+   "_kit/widgetlib.js": "098957ae9d0ad54e",
    "physics/particles-and-fields/src/book.json": "f98be9fa633b26a6",
    "physics/particles-and-fields/src/chapters/00-start.md": "30ebfe60975fd8c8",
    "physics/particles-and-fields/src/chapters/01-scale.md": "e7d69a508463cc37",
@@ -268,7 +268,7 @@
    "physics/particles-and-fields/web/action.html": "b46610c5f37cee55",
    "physics/particles-and-fields/web/book.js": "dd6d00b591e0e467",
    "physics/particles-and-fields/web/cards.js": "a0494b809e1c4da6",
-   "physics/particles-and-fields/web/colour.html": "377b3f0003d95815",
+   "physics/particles-and-fields/web/colour.html": "453c12de39791ccd",
    "physics/particles-and-fields/web/cover.jpg": "b0867aa1c32b2d81",
    "physics/particles-and-fields/web/credits.html": "c7b1d06676a911d4",
    "physics/particles-and-fields/web/dirac.html": "e3126d9976d74459",
@@ -460,8 +460,8 @@
    "physics/particles-and-fields/web/fig/pimc.svg": "299f45aae3fed7a2",
    "physics/particles-and-fields/web/fig/pionhand-dark.svg": "494c08f09123d2f5",
    "physics/particles-and-fields/web/fig/pionhand.svg": "9a535c3fd31b030c",
-   "physics/particles-and-fields/web/fig/potential-dark.svg": "9a8622067bc33fad",
-   "physics/particles-and-fields/web/fig/potential.svg": "3c0e71d2475077a4",
+   "physics/particles-and-fields/web/fig/potential-dark.svg": "98be8be33844bedf",
+   "physics/particles-and-fields/web/fig/potential.svg": "ca74c65667087cac",
    "physics/particles-and-fields/web/fig/probe-dark.svg": "265fe91070090af4",
    "physics/particles-and-fields/web/fig/probe.svg": "9464e9bfe0719ba2",
    "physics/particles-and-fields/web/fig/pull-p-dark.svg": "9ea8b59952f76bc9",
@@ -492,8 +492,8 @@
    "physics/particles-and-fields/web/fig/roll-p.svg": "65756d4f41440a85",
    "physics/particles-and-fields/web/fig/rowwaves-p-dark.svg": "c29c55e029970ba1",
    "physics/particles-and-fields/web/fig/rowwaves-p.svg": "991804b5b900c386",
-   "physics/particles-and-fields/web/fig/ruler-dark.svg": "fbc2de0521941720",
-   "physics/particles-and-fields/web/fig/ruler.svg": "88ddd19a68b0feea",
+   "physics/particles-and-fields/web/fig/ruler-dark.svg": "97783a217caadf42",
+   "physics/particles-and-fields/web/fig/ruler.svg": "4e933e4e993c2318",
    "physics/particles-and-fields/web/fig/rutherford-dark.svg": "cacfc3b6fcdf5d79",
    "physics/particles-and-fields/web/fig/rutherford.svg": "47b6d098328ab718",
    "physics/particles-and-fields/web/fig/scatter-p-dark.svg": "090a43f9d36f38d0",
@@ -624,8 +624,8 @@
    "physics/particles-and-fields/web/sm.html": "c60db1bd55be4edf",
    "physics/particles-and-fields/web/spacetime.html": "babc03f0bd4c1e4b",
    "physics/particles-and-fields/web/start.html": "cc5ae71b1cc8f98d",
-   "physics/particles-and-fields/web/style.css": "16d646a584c88841",
-   "physics/particles-and-fields/web/widgets.js": "ba0771b817bc772a"
+   "physics/particles-and-fields/web/style.css": "a7a4a0aa93001cc0",
+   "physics/particles-and-fields/web/widgets.js": "e2746e3338f72062"
   }
  }
 }

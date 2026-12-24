@@ -73,4 +73,17 @@ summary{cursor:pointer;font:600 15px/44px var(--sans)}details[open]{padding-bott
 .w input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:#ff6d66;background:none}
 .w .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.w button{background:#262833;color:#e9e9ee;min-height:40px;padding:0 14px;font-size:14px}.w button:hover{background:#373a48}.w button[aria-pressed=true]{background:#e9e9ee;color:#0b0c12}
 .w .read{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:14px;padding-top:12px;border-top:1px solid #2a2c36;font-variant-numeric:tabular-nums}.w .read span{color:#a9acb8}.w .read b{display:block;color:#fff;font-size:18px;font-weight:600}
-@media(max-width:560px){.w{margin-inline:-12px;padding:12px}.w .cv.st{grid-template-columns:1fr}}
+@media(max-width:560px){.w{margin-inline:-12px;padding:12px}}
+/* the same on a phone, where widgetlib.js makes the whole figure fit on the screen and sets the sizes */
+.w.fit{padding:12px;font-size:13px;line-height:1.3}.fit.beside{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.fit .cv{grid-template-columns:var(--large) var(--small);gap:6px 10px;justify-content:center;align-content:start;margin-inline:auto}.fit .cv.stack{grid-template-columns:minmax(0,1fr);gap:10px}
+.fit .lab{font-size:12.5px;margin-bottom:4px}.fit canvas{width:var(--large);margin-inline:auto}
+.fit .cv:not(.stack) figure:not(.small){display:contents}.fit .cv:not(.stack) figure:not(.small) .lab{grid-area:1/1/2/-1;margin:0 0 -2px}.fit .cv:not(.stack) figure:not(.small) canvas{grid-area:2/1/span var(--others)/2}
+.fit .cv:not(.stack) .small{grid-column:2;position:relative;display:flex;flex-direction:column;cursor:pointer}.fit .cv:not(.stack) .small canvas{order:-1;width:100%;pointer-events:none;outline:1px solid #4a4d5c}
+.fit .cv:not(.stack) .small .lab{font-size:11px;line-height:13px;margin:3px 0 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines);overflow:hidden}
+.fit .cv:not(.stack) .small::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border:solid #fff;border-width:2px 2px 0 0;filter:drop-shadow(0 0 2px #000)}
+.fit .side{overflow-y:auto;scrollbar-width:thin;display:grid;gap:8px}.fit:not(.beside) .side{margin-top:10px}.fit .side>*{margin:0}.fit .side>:empty{display:none}
+.fit .ctl{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;align-items:end}.fit label{column-gap:6px}.fit label:last-child:nth-child(odd){grid-column:1/-1}.fit input[type=range]{height:26px}
+.fit .btns{gap:6px}.fit .btns button{min-height:34px;padding:0 10px;font-size:13px}
+.fit .read{gap:4px 16px;padding-top:7px;font-size:12px}.fit .read b{font-size:14px}
+.fit.tight .side{gap:5px}.fit.tight label{font-size:12px;line-height:14px}.fit.tight input[type=range]{height:22px}.fit.tight .btns{gap:5px}.fit.tight .btns button{min-height:30px;padding:0 8px;font-size:12px}.fit.tight .read{gap:2px 12px;padding-top:5px;font-size:11px}.fit.tight .read b{font-size:13px}

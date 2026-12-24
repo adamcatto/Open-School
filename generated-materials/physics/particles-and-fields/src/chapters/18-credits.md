@@ -18,14 +18,14 @@ lede: Where the numbers came from, whose ideas these are, and where to go next.
 - **Pairs of photons in a PET scan** ({@ch:spacetime}). J. J. Vaquero and P. Kinahan, "Positron Emission Tomography: Current Challenges and Opportunities for Technological Advances in Clinical and Preclinical Imaging Systems", 2015.
 - **Electrons through two slits** ({@ch:quantum}). R. Bach, D. Pope, S.-H. Liou and H. Batelaan, "Controlled double-slit electron diffraction", 2012. The slits, the energy, the rate and the distance between electrons are theirs.
 - **Large molecules that interfere** ({@ch:quantum}). "Quantum superposition of molecules beyond 25 kDa", *Nature Physics* 15, 1242, 2019, as described by the University of Vienna.
+- **Mixing of neutrinos.** NuFIT 6.0, I. Esteban and others, 2024.
+- **The muon's magnetism.** Muon g−2 Collaboration at Fermilab, final result, 2025. The prediction is that of the Muon g−2 Theory Initiative, 2025.
+- **Numbers for the running of the Higgs coupling.** G. Degrassi and others, "Higgs mass and vacuum stability in the Standard Model at NNLO", 2012.
 - **Silver atoms that split in two** ({@ch:dirac}). B. Friedrich and D. Herschbach, "Stern and Gerlach: How a Bad Cigar Helped Reorient Atomic Physics", *Physics Today*, 2003.
 - **Neutrons turned by 360°** ({@ch:dirac}). H. Rauch, A. Zeilinger, G. Badurek, A. Wilfing, W. Bauspiess and U. Bonse, "Verification of coherent spinor rotation of fermions", 1975.
 - **Energies to remove an electron** ({@ch:dirac}). NIST Atomic Spectra Database, as tabulated in the *Review of Particle Physics*, 2025 update.
 - **The positron's track** ({@ch:dirac}). C. D. Anderson, "The Positive Electron", 1933.
 - **Quarks against muons** ({@ch:dirac}). The ratio R from many experiments, as collected by the Particle Data Group for the *Review of Particle Physics*, file of August 2019. The averages in the figure are this booklet's.
-- **Mixing of neutrinos.** NuFIT 6.0, I. Esteban and others, 2024.
-- **The muon's magnetism.** Muon g−2 Collaboration at Fermilab, final result, 2025. The prediction is that of the Muon g−2 Theory Initiative, 2025.
-- **Numbers for the running of the Higgs coupling.** G. Degrassi and others, "Higgs mass and vacuum stability in the Standard Model at NNLO", 2012.
 - **The state of the searches in {@ch:open}.** KATRIN (neutrino mass), Super-Kamiokande (proton decay), LUX-ZEPLIN (dark matter), JUNO (neutrinos) and DESI (dark energy), from their own papers.
 
 Everything else you see, from the scattered alphas to the cooling universe, is computed. The programs are in `src/code` and `src/figures`.

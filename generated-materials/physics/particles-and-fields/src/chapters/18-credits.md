@@ -14,6 +14,10 @@ lede: Where the numbers came from, whose ideas these are, and where to go next.
 - **Muons in a ring** ({@ch:spacetime}). The stretch factor of 29.3 and the lifetime of 64.4 µs: B. L. Roberts for the Muon g−2 Collaboration, "Status of the Fermilab Muon (g−2) Experiment", 2010, and earlier reports of the experiment at Brookhaven.
 - **Light from moving pions** ({@ch:spacetime}). T. Alväger, F. J. M. Farley, J. Kjellman and I. Wallin, "Test of the second postulate of special relativity in the GeV region", 1964.
 - **Pairs of photons in a PET scan** ({@ch:spacetime}). J. J. Vaquero and P. Kinahan, "Positron Emission Tomography: Current Challenges and Opportunities for Technological Advances in Clinical and Preclinical Imaging Systems", 2015.
+- **Lumps of sound in a crystal** ({@ch:fields}). Y. Chu and others, "Creation and control of multi-phonon Fock states in a bulk acoustic-wave resonator", 2018. The frequency, the number of lumps and the success rates are theirs.
+- **Single photons at a half-silvered mirror** ({@ch:fields}). J. J. Thorn and others, "Observing the quantum behavior of light in an undergraduate laboratory", 2004, after an experiment by P. Grangier, G. Roger and A. Aspect in 1986.
+- **The pull between two metal plates** ({@ch:fields}). G. Bressi, G. Carugno, R. Onofrio and G. Ruoso, "Measurement of the Casimir force between parallel metallic surfaces", 2002. That it can be explained without vacuum energy: R. L. Jaffe, "The Casimir effect and the quantum vacuum", 2005.
+- **Light that does not lag** ({@ch:fields}). Fermi LAT and GBM Collaborations, on the gamma-ray burst GRB 090510, 2009.
 - **Mixing of neutrinos.** NuFIT 6.0, I. Esteban and others, 2024.
 - **The muon's magnetism.** Muon g−2 Collaboration at Fermilab, final result, 2025. The prediction is that of the Muon g−2 Theory Initiative, 2025.
 - **Numbers for the running of the Higgs coupling.** G. Degrassi and others, "Higgs mass and vacuum stability in the Standard Model at NNLO", 2012.

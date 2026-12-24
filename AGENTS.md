@@ -41,5 +41,6 @@ Ask before you: change `policies/`, `.github/` or `_kit/`; add a dependency or a
 ## Read next, when it applies
 
 - Writing or changing text: [policies/content.md](policies/content.md), [policies/design.md](policies/design.md) and [policies/de-slop.md](policies/de-slop.md)
+- Writing or revising a whole section or chapter: also [policies/writing.md](policies/writing.md)
 - Markup and figures: [generated-materials/_kit/README.md](generated-materials/_kit/README.md)
 - Every rule with its reason: [policies/RULES.md](policies/RULES.md)

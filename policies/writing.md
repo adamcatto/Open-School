@@ -22,6 +22,8 @@ It is true and clear. But a newcomer has no reason to be surprised, no reason to
 
 **Find the hard step.** Most chapters have one or two places where readers get lost. Give them the most space, the best figure and a worked case. Easy parts can stay short.
 
+**Collect the debts.** List what earlier chapters used on trust, with a promise such as "we will see why later". Paying such a debt makes a good opening for a section, because the reader already knows what the result is for. The program that counts muons, for example, borrows the rule that the stretch factor is energy divided by mass, and the same chapter pays it back once energy has been explained.
+
 **Look up what readers get wrong.** For many subjects, somebody has studied it. Search for "student understanding of" or "misconceptions" with the topic. For example, [Scherr, Shaffer and Vokos](https://arxiv.org/abs/physics/0207109) found that students at all levels have serious difficulties with what "at the same time" means in relativity, even after they were taught it. [Passon, Zügge and Grebe-Ellis](https://arxiv.org/abs/1811.06230) collect the pitfalls of teaching particle physics.
 
 ## Building a section
@@ -59,7 +61,7 @@ Worked cases matter most for beginners. As readers learn more, the benefit shrin
 
 - **Lead in and follow up.** Say before a figure what question it answers, and after it what the reader should have seen. The same holds for a table or the output of a program: explain each column, and walk through one row.
 - **Give a live figure a task.** "Make the ball larger until nothing comes back" teaches more than "try the sliders". Check that what you promise happens.
-- **Do not hide the key step in a box.** Boxes are for the general derivation. The argument itself, with its easy numbers, belongs in the main text.
+- **Do not hide the key step in a box.** Boxes are for the general derivation. The argument itself, with its easy numbers, belongs in the main text. Check this above all where the text states a theorem. If the main text says only that it is so, a reader who skips the box has to take it on trust.
 - **Check the old captions too.** They age when the text around them changes, and some were wrong from the start.
 
 ## Revising a chapter

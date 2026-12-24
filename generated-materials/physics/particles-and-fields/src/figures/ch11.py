@@ -31,3 +31,31 @@ f = fig(6.5, 2.9); ax = f.add_axes([.09, .17, .88, .78]); v = 246.22; P = [("ele
 x = np.logspace(-3.7, 2.6, 10); ax.loglog(x, x / v, color=HIGGS, lw=1.6)
 for n, m, s in P: ax.plot([m], [m / v], "o", ms=6, mfc=HIGGS if s else PAPER, mec=HIGGS, mew=1.4); lf = n in ("strange", "charm", "W") ; label(ax, m * (.72 if lf else 1.4), m / v * (1.25 if lf else .72), n, ha="right" if lf else "left", va="center" if lf else "top")
 ax.set_xlabel("mass (GeV)"); ax.set_ylabel("coupling to the Higgs boson, m/v"); label(ax, .0003, .3, "filled: tested at the LHC\nopen: not yet", color=MUTE, va="center"); ax.set_ylim(5e-7, 3); save(f, "couplings")
+# --- roll: the energy for three strengths of the tie at zero
+f = fig(6.5, 2.5); x = np.linspace(-3.05, 3.05, 400)
+for i, (s, t) in enumerate(((4, "the tie pulls in: +4"), (0, "no tie: 0"), (-4, "the tie pushes out: −4"))):
+    ax = f.add_axes([.05 + i * .325, .13, .29, .74]); V = s * x**2 / 2 + x**4 / 4; ax.plot(x, V, color=HIGGS, lw=2); ax.set_ylim(-5.2, 9); ax.set_xlim(-3.05, 3.05); ax.axhline(0, color=GRID, lw=.8, zorder=0); ax.set_title(t, fontsize=8.5, fontweight="normal"); ax.set_xticks([-2, 0, 2]); ax.set_yticks([-4, 0, 4, 8]); ax.set_xlabel("field", labelpad=1)
+    r0 = np.sqrt(max(0, -s)); ax.scatter([r0], [s * r0**2 / 2 + r0**4 / 4 + .55], s=60, color=INK, zorder=5, lw=0)
+    if i == 0: ax.set_ylabel("energy", labelpad=1)
+    if i == 2: ax.annotate("", (1.75, .1), (.35, .8), arrowprops=dict(arrowstyle="-|>", color=RED, lw=1.5, connectionstyle="arc3,rad=-.35"))
+save(f, "roll-p")
+# --- eaten: a ripple in the arrows, and the same state with all arrows upright
+f = fig(6.5, 2.5); ax = flat(f, [0, 0, 1, 1], (-1.95, 9.0), (-1.25, 2.95)); a = [0, 10, 30, 60, 90, 110, 120]; d = np.diff(a)
+for y, ang, lk, n in ((1.75, a, [0] * 6, "a ripple in\nthe arrows"), (-.25, [0] * 7, [-q for q in d], "the same, after\neach point has\nreset its zero")):
+    ctr(ax, -1.2, y, n, fontsize=8, color=MUTE); line(ax, [0, 8.4], [y, y], GRID, 1, zorder=0)
+    for j, q in enumerate(ang):
+        X = j * 1.4; u = np.array([np.sin(np.radians(q)), np.cos(np.radians(q))]) * .42; arr(ax, (X - u[0], y - u[1]), (X + u[0], y + u[1]), HIGGS, 2.4, 12); label(ax, X, y + .56, f"{q}°", ha="center", fontsize=7.5, color=HIGGS)
+        if j < 6: l = lk[j]; line(ax, [X + .7 - abs(l) / 30 * .34, X + .7 + abs(l) / 30 * .34], [y, y], WEAK, 5, zorder=4) if l else None; ctr(ax, X + .7, y - .32, f"{l}°".replace("-", "−"), color=WEAK, fontsize=7.5)
+ctr(ax, 4.2, .72, "arrow difference minus link, in both rows:   " + "   ".join(f"{q}°" for q in d), fontsize=8)
+label(ax, 8.95, 1.43, "links", color=WEAK, ha="right", va="center", fontsize=7.5); label(ax, 8.95, -.57, "links", color=WEAK, ha="right", va="center", fontsize=7.5); save(f, "eaten")
+# --- compass: mass of each mixture of B and W3
+f = fig(6.5, 2.6); ax = f.add_axes([.09, .18, .88, .74]); q = np.linspace(0, 180, 721); g, gp, v = .6517, .3576, 246.22; M = lambda q: v / 2 * abs(gp * np.cos(np.radians(q)) - g * np.sin(np.radians(q))); ax.plot(q, M(q), color=WEAK, lw=2); w = np.degrees(np.arctan(gp / g))
+print("pure B, pure W3, photon, Z:", [round(float(M(k)), 1) for k in (0, 90, w, w + 90)], "at", round(w, 1))
+for k, s, c, dx, dy, ha in ((0, "pure B", INK, 3, 5, "left"), (w, "photon: 28.8°, no mass", EM, 9, 6, "left"), (90, "pure W³", INK, -2, 7, "right"), (w + 90, "Z: 118.8°, the largest", WEAK, 0, 7, "center")): ax.plot([k], [M(k)], "o", ms=7, color=c, clip_on=False, zorder=5); label(ax, k + dx, M(k) + dy, s, color=c, ha=ha, va="center")
+ax.set_xlim(0, 180); ax.set_ylim(0, 110); ax.set_xticks([0, 45, 90, 135, 180]); ax.set_xticklabels([f"{k}°" for k in (0, 45, 90, 135, 180)]); ax.set_xlabel("direction of the mixture, from B towards W³"); ax.set_ylabel("mass from the vacuum (GeV)"); save(f, "compass-p")
+# --- handswap: an electron at rest swaps hands at the vacuum's field
+f = fig(6.5, 1.9); ax = flat(f, [0, 0, 1, 1], (-.35, 10.4), (-1.35, 1.75)); X = [0, 2.0, 4.0, 6.0, 8.0, 10.0]
+for j in range(5):
+    L = j % 2 == 0; y0, y1 = (-.45, .45) if L else (.45, -.45); c = WEAK if L else MATTER; fermion(ax, (X[j], y0), (X[j + 1], y1), c, 2.2); ctr(ax, (X[j] + X[j + 1]) / 2 + (-.45 if L else .45), .42, "left" if L else "right", color=c); ctr(ax, (X[j] + X[j + 1]) / 2 + (.5 if L else -.5), -.52, "−½" if L else "0", color=c)
+    if j < 4: y = y1; e = 1.05 if y > 0 else -1.05; line(ax, [X[j + 1]] * 2, [y, e], HIGGS, 1.6, ls=(0, (3, 2))); ax.plot([X[j + 1]], [e], "x", color=HIGGS, ms=8, mew=2)
+label(ax, 2.25, 1.12, "× the field that fills space", color=HIGGS, va="center"); label(ax, 0, -1.12, "number: weak charge carried", color=MUTE, va="center"); save(f, "handswap")

@@ -56,6 +56,8 @@ Pandoc Markdown, with a few additions. A chapter starts with `id`, `n` (its numb
 | `::: cards` with `Q:` and `A:` lines | recall cards; put several small blocks in a chapter, each after the idea it tests. The PDF gathers them at the chapter's end |
 | `::: problems` with `P:` and `S:` lines | problems with solutions |
 
+On a phone a live figure is laid out to fit on the screen: the first `U.canvas` is large, the others are small beside it until tapped, and the controls sit below, or at the side when the phone is turned. `widgetlib.js` does this by itself. Keep labels of sliders, buttons and readings short, and put the picture that matters most first.
+
 Inside captions write `\lvert` or `\mid` for a vertical bar.
 
 ## Rules

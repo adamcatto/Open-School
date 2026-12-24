@@ -18,12 +18,14 @@ lit = A.reshape(SUB, PX, SUB, PX).mean((1, 3)) > .5
 # Deformable mirror: 17x17 actuators, each pushes up a pyramid-shaped bump
 a = np.linspace(-1, 1, SUB + 1)
 tent = lambda x, x0: np.clip(1 - np.abs(x - x0) * SUB / 2, 0, None)
-acts = [(p, q) for p in a for q in a if np.hypot(p, q) < 1 + 1.2 / SUB]
+edge = np.pad(lit, 1)                            # an actuator at every corner of every lenslet in use
+acts = [(a[i], a[j]) for j in range(SUB + 1) for i in range(SUB + 1)
+        if edge[j:j+2, i:i+2].any()]
 bumps = np.array([np.outer(tent(c, q), tent(c, p)).ravel() for p, q in acts])
 
 # Calibrate: poke each actuator, record the slopes, invert the matrix
 M = np.array([slopes(b.reshape(N, N)) for b in bumps]).T
-R = np.linalg.pinv(M, rcond=.03)
+R = np.linalg.pinv(M, rcond=.03)                 # drops the patterns that the sensor cannot see
 
 def strehl(ph): return np.abs(np.exp(1j * ph[A]).mean())**2
 
@@ -44,7 +46,8 @@ def run(steps=400, r0=.75, wind=12., rate=1000., gain=.45, noise=.12, delay=1, s
 
 if __name__ == "__main__":
     s, *_ = run(steps=300)
-    print(f"{len(acts)} actuators, {M.shape[0]} slope measurements")
+    blind = len(acts) - np.linalg.matrix_rank(M, .03 * np.linalg.norm(M, 2))
+    print(f"{len(acts)} actuators, {M.shape[0]} slopes, {blind} invisible patterns")
     print(f"no correction:   Strehl {s[50:, 0].mean():.3f}")
     for r in (1000, 300, 100):
         print(f"loop at {r:4d} Hz: Strehl {run(steps=300, rate=r)[0][50:, 1].mean():.2f}")

@@ -9,7 +9,9 @@
     python3 policies/check.py --branch NAME    branch to check (default: the current one)
     python3 policies/check.py --pull-request FILE   also check the title and description in FILE
     python3 policies/check.py --json           findings as JSON, for tools
+    python3 policies/check.py --strict         warnings count as failures too
     python3 policies/check.py --write-rules    rebuild RULES.md from rules.toml
+    python3 policies/check.py --write-catalogue   correct the counts in the catalogue
 
 Needs Python 3.11 and git, nothing else (--slow also needs numpy and scipy).
 The verdict of the fast checks depends only on the files and commits: no clock,
@@ -29,7 +31,7 @@ CHECKS = {}
 
 
 def check(rule_id):
-    """Register the function that yields (path, line, message) for one rule."""
+    """Register the function that yields (path, line, message) for one rule. A fourth item replaces the level of the rule."""
     def add(f): CHECKS[rule_id] = f; return f
     return add
 
@@ -184,6 +186,8 @@ def summary(r, t):
             f"{sum(len(c.code) for c in ch)} Python programs, {sum(count(c.cards, 'Q') for c in ch)} recall cards, "
             f"{sum(count(c.problems, 'P') for c in ch)} problems")
 
+COUNTS = r"\d+ chapters, \d+ figures \(\d+ interactive\), \d+ Python programs, \d+ recall cards, \d+ problems"
+
 @check("REPO-7")
 def catalogue(r, p):
     f = f"{GEN}/README.md"
@@ -194,11 +198,18 @@ def catalogue(r, p):
     for t in r.topics:
         if t not in rows: yield f, 0, f"no row for `{t}`"; continue
         i, l = rows[t]; s = summary(r, t)
-        if s not in l: yield f, i, f"the row for `{t}` should say: {s}"
+        if s not in l: yield f, i, f"the row for `{t}` should say: {s}", "should" if re.search(COUNTS, l) else "must"   # the action corrects counts
         who = (book(r, t) or {}).get("reviewed_by") or ["not yet reviewed"]
         for w in who:
             if w not in l: yield f, i, f"the row for `{t}` should give its review state: {w}"
     for t in rows.keys() - set(r.topics): yield f, rows[t][0], f"`{t}` has no folder"
+
+def write_catalogue(r):
+    """Put the counts of each topic in its row."""
+    f = f"{GEN}/README.md"; l = r.text(f).split("\n")
+    for path, line, message, *_ in catalogue(r, r.rules["REPO-7"]):
+        if " should say: " in message: l[line - 1] = re.sub(COUNTS, message.split(" should say: ")[1], l[line - 1])
+    (r.root / f).write_text("\n".join(l), encoding="utf-8")
 
 # ---------------------------------------------------------------- topics
 
@@ -365,7 +376,7 @@ def fresh(r, p):
             if target not in lock: yield f, 0, f"the {target} edition was never built"; continue
             a, b = lock[target]["inputs"], lock[target]["outputs"]; locked |= b.keys()
             changed = [x for x in sorted(now | a.keys()) if x not in now or x not in a or digest(x) != a[x]]
-            if changed: yield f, 0, f"the {target} edition of {rel} is out of date: {', '.join(changed[:3])}{' ...' if len(changed) > 3 else ''}"
+            if changed: yield f, 0, f"the {target} edition of {rel} is out of date: {', '.join(changed[:3])}{' ...' if len(changed) > 3 else ''}", "should"   # the action rebuilds it
             for x, h in b.items():
                 if f"{GEN}/{x}" not in r.fileset: yield f"{GEN}/{x}", 0, "a built file is missing"
                 elif digest(x) != h: yield f"{GEN}/{x}", 0, "a built file was changed by hand"
@@ -500,11 +511,11 @@ def run(r, only=None, slow=False):
         rule = r.rules[i]
         if (only and i not in only) or (rule.get("slow") and not slow and not (only and i in only)): continue
         ran.add(i)
-        for path, line, msg in f(r, rule):
+        for path, line, msg, *level in f(r, rule):
             w = next((k for k, w in enumerate(ws) if w.get("rule") == i and i not in ("REPO-5", "POL-1", "POL-2")
                       and fnmatch.fnmatch(path, str(w.get("path", "")))), None)
             if w is not None: used.add(w); continue
-            out.append(dict(rule=i, level=rule["level"], path=path, line=line, message=msg, fix=rule.get("fix", "")))
+            out.append(dict(rule=i, level=level[0] if level else rule["level"], path=path, line=line, message=msg, fix=rule.get("fix", "")))
     if "POL-2" in ran:
         for k, w in enumerate(ws):
             if k not in used and w.get("rule") in ran - {"POL-2"}:
@@ -516,22 +527,24 @@ def main():
     a = argparse.ArgumentParser(description="Check this repository against policies/rules.toml.")
     a.add_argument("--root", default=HERE.parent); a.add_argument("--only", nargs="+", metavar="ID"); a.add_argument("--slow", action="store_true")
     a.add_argument("--commits", metavar="A..B"); a.add_argument("--message", metavar="FILE"); a.add_argument("--branch", metavar="NAME"); a.add_argument("--pull-request", metavar="FILE")
-    a.add_argument("--json", action="store_true"); a.add_argument("--write-rules", action="store_true")
+    a.add_argument("--json", action="store_true"); a.add_argument("--strict", action="store_true")
+    a.add_argument("--write-rules", action="store_true"); a.add_argument("--write-catalogue", action="store_true")
     o = a.parse_args(); r = Repo(o.root, o.commits, o.branch, Path(o.pull_request).read_text(encoding="utf-8") if o.pull_request else "")
     if o.write_rules: (r.root / "policies/RULES.md").write_text(rules_page(r.register), encoding="utf-8"); print("wrote policies/RULES.md"); return 0
+    if o.write_catalogue: write_catalogue(r); print(f"wrote {GEN}/README.md"); return 0
     if o.only and (bad := set(o.only) - CHECKS.keys()): raise RuntimeError(f"no check for {', '.join(sorted(bad))}")
     if o.message:
         who = lambda k: re.match(r"(.*?) <(.*?)>", r.git("var", k)).groups()
         text = "\n".join(l for l in Path(o.message).read_text(encoding="utf-8").split("\n# ---", 1)[0].split("\n") if not l.startswith("#"))
         r.commits = [("(new)", *who("GIT_AUTHOR_IDENT"), *who("GIT_COMMITTER_IDENT"), text)]; o.only = ["GIT-1", "GIT-2", "GIT-3"]
-    found, ran = run(r, o.only, o.slow); bad = [f for f in found if f["level"] == "must"]
+    found, ran = run(r, o.only, o.slow); bad = [f for f in found if o.strict or f["level"] == "must"]
     if o.json: print(json.dumps(dict(ok=not bad, checked=sorted(ran), findings=found), indent=1)); return bool(bad)
     fixes = {}
     for f in found:
         where = f["path"] + (f":{f['line']}" if f["line"] else "")
-        print(f"{'FAIL' if f['level'] == 'must' else 'warn'}  {f['rule']:<8} {where}\n      {f['message']}"); fixes[f["rule"]] = f["fix"]
+        print(f"{'FAIL' if f in bad else 'warn'}  {f['rule']:<8} {where}\n      {f['message']}"); fixes[f["rule"]] = f["fix"]
         if os.environ.get("GITHUB_ACTIONS"):
-            print(f"::{'error' if f['level'] == 'must' else 'warning'} file={f['path']},line={f['line'] or 1},title={f['rule']}::{f['message']}")
+            print(f"::{'error' if f in bad else 'warning'} file={f['path']},line={f['line'] or 1},title={f['rule']}::{f['message']}")
     if fixes: print("\nHow to fix"); [print(f"  {k:<8} {v}") for k, v in fixes.items()]; print()
     print(f"{len(ran)} rules checked on {len(r.files)} files: {len(bad)} failures, {len(found) - len(bad)} warnings")
     return bool(bad)

@@ -15,6 +15,10 @@ lede: Where the numbers came from, whose ideas these are, and where to go next.
 - **Clocks at two heights** ({@ch:action}). C. W. Chou, D. B. Hume, T. Rosenband and D. J. Wineland, "Optical Clocks and Relativity", 2010, as described by the National Institute of Standards and Technology (NIST).
 - **Muons from the sky** ({@ch:spacetime}). Where they are made, and how many arrive: Particle Data Group, *Review of Particle Physics*, review of cosmic rays, 2022 edition.
 - **Muons in a ring** ({@ch:spacetime}). The stretch factor of 29.3 and the lifetime of 64.4 µs: B. L. Roberts for the Muon g−2 Collaboration, "Status of the Fermilab Muon (g−2) Experiment", 2010, and earlier reports of the experiment at Brookhaven.
+- **Lifetimes and widths of short-lived particles, and what stops them** ({@ch:evidence}). Particle Data Group, file of masses and widths, 2026, and "Atomic and Nuclear Properties of Materials", for the steps in lead tungstate and iron.
+- **How well CMS measures a track** ({@ch:evidence}). CMS Collaboration, "Description and performance of track and primary-vertex reconstruction with the CMS tracker", 2014, and "Performance of CMS muon reconstruction in pp collision events at √s = 7 TeV", 2012, for the 0.2% on the scale of momentum.
+- **The J/ψ and the Υ** ({@ch:evidence}). S. L. Wu's account of the discovery of the J/ψ for its 50th anniversary, 2024. On the false bump at 6 GeV: "Oops-Leon", *APS News*, 2022. On the real one: "Revisiting the b revolution", *CERN Courier*.
+- **The bump at 750 GeV** ({@ch:evidence}). ATLAS Collaboration, "Search for resonances in diphoton events at √s = 13 TeV with the ATLAS detector", 2016, and CMS Collaboration, "Search for resonant production of high-mass photon pairs", 2016. The number of papers about it is from *Physics World*, August 2016.
 - **Light from moving pions** ({@ch:spacetime}). T. Alväger, F. J. M. Farley, J. Kjellman and I. Wallin, "Test of the second postulate of special relativity in the GeV region", 1964.
 - **Pairs of photons in a PET scan** ({@ch:spacetime}). J. J. Vaquero and P. Kinahan, "Positron Emission Tomography: Current Challenges and Opportunities for Technological Advances in Clinical and Preclinical Imaging Systems", 2015.
 - **Electrons through two slits** ({@ch:quantum}). R. Bach, D. Pope, S.-H. Liou and H. Batelaan, "Controlled double-slit electron diffraction", 2012. The slits, the energy, the rate and the distance between electrons are theirs.
@@ -59,6 +63,7 @@ Everything else you see, from the scattered alphas to the cooling universe, is c
 - D. J. Gross and F. Wilczek, "Ultraviolet Behavior of Non-Abelian Gauge Theories", 1973, and H. D. Politzer, "Reliable Perturbative Results for Strong Interactions?", 1973. {@ch:colour}.
 - K. G. Wilson, "Confinement of Quarks", 1974. {@ch:colour}.
 - CMS Collaboration, "Observation of a new boson at a mass of 125 GeV with the CMS experiment at the LHC", 2012. {@ch:evidence}.
+- ATLAS Collaboration, "Observation of a new particle in the search for the Standard Model Higgs boson with the ATLAS detector at the LHC", 2012. {@ch:evidence}.
 - J. Maldacena, "The symmetry and simplicity of the laws of physics and the Higgs boson", 2014. Gauge theory explained with countries, currencies and exchange rates. Free to read online.
 
 ## Books to grow into

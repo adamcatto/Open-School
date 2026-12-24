@@ -28,6 +28,11 @@ lede: Where the numbers came from, whose ideas these are, and where to go next.
 - **Alphas counted at eleven angles** ({@ch:forces}). H. Geiger and E. Marsden, "The Laws of Deflexion of α Particles through Large Angles", 1913, the numbers for gold in Table II.
 - **Photon and W exchange compared** ({@ch:forces}). H1 and ZEUS Collaborations, "Combination of measurements of inclusive deep inelastic e±p scattering cross sections and QCD analysis of HERA data", 2015.
 - **Numbers for the running of the Higgs coupling.** G. Degrassi and others, "Higgs mass and vacuum stability in the Standard Model at NNLO", 2012.
+- **Silver atoms that split in two** ({@ch:dirac}). B. Friedrich and D. Herschbach, "Stern and Gerlach: How a Bad Cigar Helped Reorient Atomic Physics", *Physics Today*, 2003.
+- **Neutrons turned by 360°** ({@ch:dirac}). H. Rauch, A. Zeilinger, G. Badurek, A. Wilfing, W. Bauspiess and U. Bonse, "Verification of coherent spinor rotation of fermions", 1975.
+- **Energies to remove an electron** ({@ch:dirac}). NIST Atomic Spectra Database, as tabulated in the *Review of Particle Physics*, 2025 update.
+- **The positron's track** ({@ch:dirac}). C. D. Anderson, "The Positive Electron", 1933.
+- **Quarks against muons** ({@ch:dirac}). The ratio R from many experiments, as collected by the Particle Data Group for the *Review of Particle Physics*, file of August 2019. The averages in the figure are this booklet's.
 - **The state of the searches in {@ch:open}.** KATRIN (neutrino mass), Super-Kamiokande (proton decay), LUX-ZEPLIN (dark matter), JUNO (neutrinos) and DESI (dark energy), from their own papers.
 
 Everything else you see, from the scattered alphas to the cooling universe, is computed. The programs are in `src/code` and `src/figures`.
@@ -39,6 +44,7 @@ Everything else you see, from the scattered alphas to the cooling universe, is c
 - N. Byers, "E. Noether's Discovery of the Deep Connection Between Symmetries and Conservation Laws", 1998. How the theorem came about. {@ch:action}.
 - J. Hanc, S. Tuleja and M. Hancova, "Symmetries and conservation laws: Consequences of Noether's theorem", 2004. The argument for momentum with a few points of a path instead of calculus. {@ch:action}.
 - P. A. M. Dirac, "The Quantum Theory of the Electron", 1928. {@ch:dirac}.
+- R. P. Feynman, "The Reason for Antiparticles", Dirac Memorial Lecture, 1986. {@ch:dirac}.
 - H. Yukawa, "On the Interaction of Elementary Particles", 1935. {@ch:forces}.
 - J. Schwinger, "On Quantum-Electrodynamics and the Magnetic Moment of the Electron", 1948. {@ch:loops}.
 - C. N. Yang and R. L. Mills, "Conservation of Isotopic Spin and Isotopic Gauge Invariance", 1954. {@ch:gauge}.

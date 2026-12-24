@@ -36,6 +36,11 @@ lede: Where the numbers came from, whose ideas these are, and where to go next.
 - **The mass of the photon** ({@ch:gauge}). Particle Data Group, listing for the photon, which quotes D. D. Ryutov, 2007, for the solar wind, and L. Davis, A. S. Goldhaber and M. M. Nieto, 1975, for Jupiter.
 - **Electrons round a shielded magnet** ({@ch:gauge}). A. Tonomura and others, "Evidence for Aharonov-Bohm effect with magnetic field completely shielded from electron wave", 1986, as described by Hitachi, where it was done.
 - **The muon's magnetism.** Muon g−2 Collaboration at Fermilab, final result, 2025. The prediction is that of the Muon g−2 Theory Initiative, 2025.
+- **All things fall alike** ({@ch:gravity}). P. Touboul and others, "MICROSCOPE mission: final results of the test of the Equivalence Principle", 2022.
+- **Mercury's extra turn** ({@ch:gravity}). C. M. Will, "The Confrontation between General Relativity and Experiment", 2014.
+- **A ripple from two black holes** ({@ch:gravity}). LIGO and Virgo Collaborations, "Observation of Gravitational Waves from a Binary Black Hole Merger", 2016.
+- **Helium, photons and dark matter in the universe** ({@ch:gravity}). Particle Data Group, *Review of Particle Physics*, reviews of Big Bang nucleosynthesis and of dark matter, and the table of astrophysical constants, 2026.
+- **The galaxy M33** ({@ch:gravity}). E. Corbelli and P. Salucci, "The extended rotation curve and the dark matter halo of M33", 2000. The speeds in the figure are read off their graph. The line is this booklet's, from their masses of the stars and the gas.
 - **Alphas counted at eleven angles** ({@ch:forces}). H. Geiger and E. Marsden, "The Laws of Deflexion of α Particles through Large Angles", 1913, the numbers for gold in Table II.
 - **Photon and W exchange compared** ({@ch:forces}). H1 and ZEUS Collaborations, "Combination of measurements of inclusive deep inelastic e±p scattering cross sections and QCD analysis of HERA data", 2015.
 - **Numbers for the running of the Higgs coupling.** G. Degrassi and others, "Higgs mass and vacuum stability in the Standard Model at NNLO", 2012.
@@ -68,6 +73,7 @@ Everything else you see, from the scattered alphas to the cooling universe, is c
 - H. Yukawa, "On the Interaction of Elementary Particles", 1935. {@ch:forces}.
 - J. Schwinger, "On Quantum-Electrodynamics and the Magnetic Moment of the Electron", 1948. {@ch:loops}.
 - J. D. Jackson and L. B. Okun, "Historical roots of gauge invariance", 2001. How the idea went from length to phase. {@ch:gauge}.
+- J. C. Baez and E. F. Bunn, "The Meaning of Einstein's Equation", 2005. The law of gravity told with a cloud of falling balls. Free to read online. {@ch:gravity}.
 - C. N. Yang and R. L. Mills, "Conservation of Isotopic Spin and Isotopic Gauge Invariance", 1954. {@ch:gauge}.
 - Y. Aharonov and D. Bohm, "Significance of Electromagnetic Potentials in the Quantum Theory", 1959. {@ch:gauge}.
 - F. Englert and R. Brout, "Broken Symmetry and the Mass of Gauge Vector Mesons", 1964, and P. W. Higgs, "Broken Symmetries and the Masses of Gauge Bosons", 1964. {@ch:higgs}.

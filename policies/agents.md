@@ -46,7 +46,7 @@ A direct request from the person running the agent is the permission for the mid
 **While working.**
 
 - Make the smallest change that does the job (AGENT-7).
-- Edit sources and rebuild. A hand-edited page fails BUILD-1.
+- Edit sources, rebuild to look at the pages, and commit the sources only. A hand-edited page fails BUILD-1.
 - For each fact, note where it came from as you write, not afterwards. If you cannot open a source, you do not have one.
 - Compute rather than recall. A short program settles most numbers.
 - Look at rendered pages, not only at their code.

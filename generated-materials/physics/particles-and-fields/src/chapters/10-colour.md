@@ -343,7 +343,7 @@ The slope in the figure is 0.92 per GeV², so $\sigma=1/(2\pi\times0.92)=0.17$ G
 
 If you pull hard enough, can you not get a quark out after all? The energy in the tube grows as you pull. At some length it is enough to make a new quark and a new antiquark. Then the tube snaps. The new antiquark sits on the end that belongs to your quark, and the new quark on the other end. You wanted a quark, and you have two mesons. It is like cutting a magnet in half to get a north pole by itself.
 
-Press the button in {@fig:pull} to allow this, and pull again. The energy now levels off at 1.25 fm, the value found by a calculation that had quarks on its grid. So the straight line that climbs for ever belongs to a world without light quarks. In ours no tube gets much longer than a proton is wide. But a lone quark does not appear in either.
+Press the button in {@fig:pull} to allow this, and pull again. The energy now levels off at 1.25 fm, the value found by a calculation that had quarks on its grid, somewhat heavier than the real ones. So the straight line that climbs for ever belongs to a world without light quarks. In ours no tube gets much longer than a proton is wide. But a lone quark does not appear in either.
 
 In a collision the same thing happens many times over. A quark that is knocked out at high speed drags a tube behind it, which snaps again and again. What arrives is a spray of mesons and baryons, all flying in roughly the direction of the quark. This is the **jet** that we met above.
 

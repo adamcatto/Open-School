@@ -26,6 +26,12 @@ Every other picture, including the star fields, spectra, turbulence and planets,
 - Event Horizon Telescope Collaboration, "First M87 Event Horizon Telescope Results", papers I–VI, 2019.
 - M. Tsang, R. Nair and X.-M. Lu, "Quantum theory of superresolution for two incoherent optical point sources", 2016.
 
+## Sources for facts in the first chapter
+
+- A. MacRobert, [The stellar magnitude system](https://www.skyandtelescope.com/astronomy-resources/the-stellar-magnitude-system), *Sky & Telescope*. The history of magnitudes.
+- Museo Galileo, [Galileo's objective lens](https://catalogue.museogalileo.it/object/GalileosObjectiveLens.html). Its width, and its use in 1609 and 1610.
+- M. Kalloniatis and C. Luu, [Temporal resolution](https://www.webvision.pitt.edu/book/part-viii-psychophysics-of-vision/temporal-resolution/), *Webvision*. How long the eye adds up light.
+
 ## Books to grow into
 
 - *Observational Astrophysics*, P. Léna and others. The whole field at graduate level.

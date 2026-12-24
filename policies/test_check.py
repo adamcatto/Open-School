@@ -67,7 +67,7 @@ BREAK = {
     "REPO-1": [lambda s: s.write("notes/x.txt", "x"), lambda s: s.write(f"{G}/maths/x.txt", "x")],
     "REPO-2": [lambda s: s.write(f"{T}/src/my file.txt", "x"), lambda s: s.write(f"{G}/Maths/Sets/README.md", "x")],
     "REPO-3": [lambda s: s.write(f"{T}/src/notes.aux", "x")],
-    "REPO-4": [lambda s: s.write(f"{T}/src/big.txt", "x" * 15_000_001)],
+    "REPO-4": [lambda s: s.write(f"{T}/src/big.txt", "x" * 100_000_001)],
     "REPO-5": [lambda s: s.write(f"{T}/src/key.txt", TOKEN), lambda s: s.write(f"{T}/src/c.py", "pass" + "word = 'correct-horse'")],
     "REPO-6": [lambda s: s.write(f"{T}/README.md", "[x](gone.md)"), lambda s: s.write(f"{T}/README.md", "# A\n[x](#b)")],
     "REPO-7": [lambda s: s.edit(f"{G}/README.md", "4 recall", "5 recall"), lambda s: s.edit(f"{G}/README.md", "not yet reviewed", "reviewed"),

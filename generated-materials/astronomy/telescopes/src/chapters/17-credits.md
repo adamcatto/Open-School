@@ -76,3 +76,17 @@ Every other picture, including the star fields, spectra, turbulence and planets,
 An AI assistant wrote the text, figures and programs at the direction of Adam Catto. The programs were run, and the output you see is what they printed. No specialist has reviewed the whole text yet. Facts about telescopes being built are as of December 2026. If you find a mistake, please report it in the project's repository.
 
 You may copy, change and share the text and figures if you give credit (Creative Commons Attribution 4.0), and use the programs freely (MIT licence). The observations listed above remain under the terms of their archives.
+
+## Sources for facts in the fourteenth chapter
+
+- NASA Exoplanet Archive, [front page](https://exoplanetarchive.ipac.caltech.edu/). The number of known planets, 6,488 on 17 December 2026.
+- T. Currie and others, [Direct imaging and spectroscopy of extrasolar planets](https://arxiv.org/abs/2205.05696), 2022. How many have been seen, contrasts of Earth and Jupiter in visible and infrared light, and planets that were not planets.
+- B. Lyot, [A study of the solar corona and prominences without eclipses](https://adsabs.harvard.edu/pdf/1939MNRAS..99..580L), 1939, and High Altitude Observatory, [Bernard Lyot](https://www2.hao.ucar.edu/education/scientists/bernard-lyot-1897-1952).
+- C. Marois and others, [Direct imaging of multiple planets orbiting the star HR 8799](https://arxiv.org/abs/0811.2606), 2008. Angles, brightness and temperatures of the planets. R. Soummer and others, [on the pictures of 1998](https://arxiv.org/abs/1110.1382), 2011.
+- C. Marois and others, [Angular differential imaging](https://arxiv.org/abs/astro-ph/0512335), 2006.
+- M. Langlois and others, [The SPHERE infrared survey for exoplanets, II](https://arxiv.org/abs/2103.03976), 2021. What an 8 m telescope on the ground reaches.
+- I. Snellen and others, [The fast spin-rotation of a young extrasolar planet](https://arxiv.org/abs/1404.7506), 2014. β Pictoris b.
+- B.-J. Seo and others, [Testbed demonstration of high-contrast coronagraph imaging](https://authors.library.caltech.edu/records/rftvd-fv866), 2019.
+- HabEx team, [Final report](https://arxiv.org/abs/2001.06683), 2019. The starshade.
+- NASA, [Roman coronagraph achieves key goal](https://science.nasa.gov/blogs/roman/2026/12/22/nasas-roman-coronagraph-achieves-key-goal/), 22 December 2026, and Jet Propulsion Laboratory, [The Roman Coronagraph Instrument](https://www.jpl.nasa.gov/missions/the-roman-coronagraph-instrument/).
+- NASA, [Technology plan of the Habitable Worlds Observatory](https://ntrs.nasa.gov/api/citations/20260005925/downloads/Tech_Plan2-3.pdf), 2026. Contrast, stability and size.

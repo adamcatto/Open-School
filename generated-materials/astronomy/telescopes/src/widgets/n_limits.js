@@ -1,0 +1,29 @@
+{
+const { W, pen, COL } = Lab;
+const font = (g, s = 20) => { g.font = `500 ${s}px Archivo, sans-serif`; };
+// Two stars in one blur: a camera against a sorter of shapes, many tries
+W.split = U => {
+  U.cols(2); const a = U.canvas('What the camera records'), b = U.canvas('Separation found in 40 tries'), n = 97, dx = 12 / (n - 1), X = i => -6 + i * dx, TRY = 40; let seed = 3;
+  U.slider('s', 'True separation', 0, 4, .05, .5, x => x.toFixed(2) + ' σ'); U.slider('N', 'Photons', 2.3, 5, .1, 3.3, x => Math.round(10 ** x / 10) * 10 + ''); U.button('Again', () => { seed++; U.update(); });
+  const G = x => Math.exp(-x * x / 2) * .3989, I = (x, s) => (G(x - s / 2) + G(x + s / 2)) / 2;
+  const fit = c => { const L = s => { let t = 0; for (let i = 0; i < n; i++) if (c[i]) t -= c[i] * Math.log(I(X(i), s) + 1e-300); return t; }; let lo = 0, hi = 6; for (let k = 0; k < 30; k++) { const p = lo + (hi - lo) * .382, q = lo + (hi - lo) * .618; if (L(p) < L(q)) hi = q; else lo = p; } return (lo + hi) / 2; };
+  U.draw = () => { const { s } = U.v, N = Math.round(10 ** U.v.N / 10) * 10, r = Lab.rng(seed * 7919), cam = [], sort = []; let first;
+    for (let t = 0; t < TRY; t++) { const c = Array.from({ length: n }, (_, i) => Lab.poisson(N * I(X(i), s) * dx, r)); first ||= c; const e = fit(c); cam.push(e < .02 ? 0 : e); sort.push(4 * Math.sqrt(Lab.poisson(N * s * s / 16, r) / N)); }
+    let g = pen(a); font(g); const top = N * .3989 * dx * 1.25, Y = v => 460 - v / top * 420, P = i => 16 + i * 480 / (n - 1); g.fillStyle = COL.blue; first.forEach((v, i) => g.fillRect(P(i) - 2, Y(v), 4, 460 - Y(v)));
+    g.strokeStyle = COL.gold; g.lineWidth = 3; g.setLineDash([8, 6]); g.beginPath(); for (let i = 0; i < n; i++) g.lineTo(P(i), Y(N * G(X(i)) * dx)); g.stroke(); g.setLineDash([]); g.fillStyle = COL.gold; g.fillText('one star', 330, 60); g.fillStyle = COL.blue; g.fillText('photons', 330, 88); g.fillStyle = COL.mute; g.textAlign = 'center'; for (const v of [-4, -2, 0, 2, 4]) g.fillText(v + ' σ', 256 + v * 40, 490); g.textAlign = 'left';
+    g = pen(b); font(g); const top2 = Math.max(1, 1.5 * s), V = v => 440 - Math.min(v / top2, 1.03) * 390; g.strokeStyle = COL.line; for (let k = 0; k <= 4; k++) { const v = top2 * k / 4; g.beginPath(); g.moveTo(60, V(v)); g.lineTo(500, V(v)); g.stroke(); g.fillStyle = COL.mute; g.fillText(v.toFixed(2), 8, V(v) + 7); }
+    g.strokeStyle = COL.gold; g.setLineDash([8, 6]); g.beginPath(); g.moveTo(60, V(s)); g.lineTo(500, V(s)); g.stroke(); g.setLineDash([]); [[cam, COL.blue, 85, 'camera'], [sort, COL.red, 305, 'sorter']].forEach(([e, col, x0, t]) => { g.fillStyle = col; e.forEach((v, i) => { g.beginPath(); g.arc(x0 + i * 4.5, V(v), 5, 0, 7); g.fill(); }); g.fillText(t, x0 + 55, 486); }); g.fillStyle = COL.gold; g.fillText('truth', 252, V(s) - 9);
+    const rms = e => Math.sqrt(e.reduce((q, v) => q + (v - s) ** 2, 0) / TRY).toFixed(3) + ' σ'; U.read({ 'Typical error of the camera': rms(cam), 'of the sorter': rms(sort), 'Photons in the sorter’s second box': '≈ ' + (N * s * s / 16).toFixed(N * s * s < 160 ? 1 : 0) }); };
+};
+// Choose a space telescope and count the Earths it can study
+W.mission = U => {
+  U.cols(2); const a = U.canvas('Angle between planet and star, in milliarcseconds'), b = U.canvas('Hours for one spectrum'), MAX = 40;
+  U.slider('D', 'Mirror', 3, 12, .1, 6, x => x.toFixed(1) + ' m'); U.slider('l', 'Colour', 400, 1000, 10, 760, x => x + ' nm'); U.slider('k', 'Mask hides planets within', 2, 5, .1, 3, x => x.toFixed(1) + ' λ/D'); U.slider('q', 'Leftover starlight at the planet', 0, 20, .5, 2, x => x + ' × planet');
+  const axes = (g, t, ys, Y) => { font(g, 19); g.strokeStyle = COL.line; g.fillStyle = COL.mute; for (const [v, s] of ys) { g.beginPath(); g.moveTo(62, Y(v)); g.lineTo(500, Y(v)); g.stroke(); g.textAlign = 'right'; g.fillText(s, 56, Y(v) + 6); } g.textAlign = 'center'; for (const v of [10, 20, 30]) g.fillText(v, X(v), 474); g.fillText('distance of the star (parsecs)', 281, 500); g.textAlign = 'left'; }, X = d => 62 + d / MAX * 438;
+  U.draw = () => { const { D, l, k, q } = U.v, d = D / (k * l * 1e-9) / 206265, stars = 26 * (d / 10) ** 3, pl = .24 * stars, H = x => 100 * (1 + q) / (8.8e9 * 10 ** (-.4 * (29.6 + 5 * Math.log10(x / 10))) * Math.PI * D * D / 4 * .1 / 22.4) / 3600, edge = H(d);
+    let g = pen(a); const Y = v => 450 - v / 220 * 420; g.fillStyle = '#2a2f42'; g.fillRect(62, Y(1000 / d), 438, 450 - Y(1000 / d)); axes(g, '', [[50, '50'], [100, '100'], [150, '150'], [200, '200']], Y); g.lineWidth = 4;
+    for (const [lo, hi, col] of [[4.55, Math.min(d, MAX), COL.blue], [d, MAX, COL.mute]]) { if (lo >= hi) continue; g.strokeStyle = col; g.beginPath(); for (let x = lo; x <= hi; x += .1) g.lineTo(X(x), Y(1000 / x)); g.stroke(); } font(g, 20); g.fillStyle = COL.mute; g.fillText('hidden by the mask', 72, 440); g.fillStyle = COL.blue; g.fillText('an Earth beside a Sun', 170, 100);
+    g = pen(b); const T = [1, 10, 100, 1000], Z = v => 450 - Math.max(0, Math.log10(v)) / 3.3 * 420; axes(g, '', T.map(v => [v, v + '']), Z); g.strokeStyle = COL.teal; g.lineWidth = 4; g.beginPath(); for (let x = 1; x <= Math.min(d, MAX); x += .1) if (H(x) >= 1) g.lineTo(X(x), Z(H(x))); g.stroke(); if (d < MAX) { g.fillStyle = COL.gold; g.beginPath(); g.arc(X(d), Z(edge), 9, 0, 7); g.fill(); font(g, 20); g.textAlign = d > 24 ? 'right' : 'left'; g.fillText('last star in reach', X(d) + (d > 24 ? -16 : 16), Z(edge) - 10); g.textAlign = 'left'; }
+    U.read({ 'Reach': d.toFixed(1) + ' parsecs', 'Stars like the Sun': stars.toFixed(0), 'Planets, if 24% have one': pl.toFixed(0) + (pl < 25 ? ' (too few)' : ''), 'Spectrum at the edge': edge.toFixed(0) + ' hours', 'All spectra': (pl * .6 * edge / 24).toFixed(0) + ' days', 'In a rocket 5.4 m wide': D >= 5.4 ? 'must be folded' : 'fits in one piece' }); };
+};
+}

@@ -146,6 +146,21 @@ Every other picture, including the star fields, spectra, turbulence and planets,
 
 An AI assistant wrote the text, figures and programs at the direction of Adam Catto. The programs were run, and the output you see is what they printed. No specialist has reviewed the whole text yet. Facts about telescopes being built are as of December 2026. If you find a mistake, please report it in the project's repository.
 
+## Sources for facts in the fifteenth chapter
+
+- M. Tsang, R. Nair and X.-M. Lu, [Quantum theory of superresolution](https://arxiv.org/abs/1511.00552), 2016. Rayleigh's curse, the quantum limit, and why the centre must be known.
+- W. K. Tham, H. Ferretti and A. M. Steinberg, [Beating Rayleigh's curse by imaging using phase information](https://arxiv.org/abs/1606.02666), 2016. The experiment in Toronto.
+- Y. J. Kim and others, [On-sky demonstration of subdiffraction-limited astronomical measurement using a photonic lantern](https://arxiv.org/abs/2510.19911), 2025. The shape sorter at the Subaru telescope.
+- C. Reylé and others, [The 10 parsec sample in the Gaia era](https://arxiv.org/abs/2104.14972), 2021. The number of stars of each type.
+- C. C. Stark and others, [Paths to robust exoplanet science yield margin for the Habitable Worlds Observatory](https://arxiv.org/abs/2405.19418), 2024. The share of 24%, the goal of 25 planets, two years of observing and the noise of the detector.
+- T. D. Brandt and D. S. Spiegel, [Prospects for detecting oxygen, water, and chlorophyll on an exo-Earth](https://arxiv.org/abs/1404.5337), 2014. The resolving power for oxygen and water.
+- G. T. van Belle, A. B. Meinel and M. P. Meinel, [The scaling relationship between telescope cost and aperture size](https://arxiv.org/abs/2107.09605), 2004. The powers of 2.8 and 2.5. Gemini Observatory, [Media facts](https://webarchive.gemini.edu/media/mediafacts.html). European Southern Observatory, [Facts about the ELT](https://elt.eso.org/about/facts/).
+- European Space Agency, [Webb and Ariane 5: a fit made perfect](https://www.esa.int/ESA_Multimedia/Images/2021/06/Webb_and_Ariane_5_a_fit_made_perfect) and [LISA factsheet](https://www.esa.int/Science_Exploration/Space_Science/LISA_factsheet).
+- Fermilab, [Rubin begins its survey](https://news.fnal.gov/2026/06/action-nsf-doe-vera-c-rubin-observatory-begins-capturing-the-greatest-cosmic-movie-ever-made/), 2026. Spaceflight Now, [First images from Roman](https://spaceflightnow.com/2026/12/07/first-images-from-nasas-roman-telescope-capture-unprecedented-detail-of-the-cosmos/), 2026. *Wikipedia*, [Square Kilometre Array](https://en.wikipedia.org/wiki/Square_Kilometre_Array) and [Habitable Worlds Observatory](https://en.wikipedia.org/wiki/Habitable_Worlds_Observatory).
+- [The exploration of the unknown](https://www8.nationalacademies.org/astro2010/DetailFileDisplay.aspx?id=94), and *Wikipedia*, [History of gamma-ray burst research](https://en.wikipedia.org/wiki/History_of_gamma-ray_burst_research). Discoveries that nobody had planned.
+
+## Copying and sharing
+
 You may copy, change and share the text and figures if you give credit (Creative Commons Attribution 4.0), and use the programs freely (MIT licence). The observations listed above remain under the terms of their archives.
 
 ## Sources for facts in the fourteenth chapter

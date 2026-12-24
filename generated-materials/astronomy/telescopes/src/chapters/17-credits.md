@@ -26,6 +26,15 @@ Every other picture, including the star fields, spectra, turbulence and planets,
 - Event Horizon Telescope Collaboration, "First M87 Event Horizon Telescope Results", papers I–VI, 2019.
 - M. Tsang, R. Nair and X.-M. Lu, "Quantum theory of superresolution for two incoherent optical point sources", 2016.
 
+## Books to grow into
+
+- *Observational Astrophysics*, P. Léna and others. The whole field at graduate level.
+- *Astronomical Optics*, D. J. Schroeder. Telescope design and aberrations.
+- *Introduction to Fourier Optics*, J. W. Goodman. The clearest account of {@ch:diffraction}.
+- *Adaptive Optics for Astronomical Telescopes*, J. W. Hardy.
+- *Interferometry and Synthesis in Radio Astronomy*, A. R. Thompson, J. M. Moran and G. W. Swenson. Free to read online.
+- *Essential Radio Astronomy*, J. J. Condon and S. M. Ransom. Also free online.
+
 ## Sources for facts in the third chapter
 
 - *Wikipedia*: [Achromatic lens](https://en.wikipedia.org/wiki/Achromatic_lens), [Speculum metal](https://en.wikipedia.org/wiki/Speculum_metal), [Silvering](https://en.wikipedia.org/wiki/Silvering), [Yerkes Observatory](https://en.wikipedia.org/wiki/Yerkes_Observatory), [BTA-6](https://en.wikipedia.org/wiki/BTA-6). History of lenses, mirrors and mounts.
@@ -36,15 +45,6 @@ Every other picture, including the star fields, spectra, turbulence and planets,
 - Lawrence Berkeley Laboratory, [Keck telescope](https://www2.lbl.gov/Science-Articles/Archive/keck-telescope.html), 1992. Segments, sensors and motors.
 - Rubin Observatory, [Two mirrors in one](https://rubinobservatory.org/news/2-mirrors-in-one). The turning furnace.
 - University of Michigan, [Star data for a course](https://public.websites.umich.edu/~sarhaus/courses/NRE530_F1998/almc/data.html). Positions of the stars in {@fig:skyturn}.
-
-## Books to grow into
-
-- *Observational Astrophysics*, P. Léna and others. The whole field at graduate level.
-- *Astronomical Optics*, D. J. Schroeder. Telescope design and aberrations.
-- *Introduction to Fourier Optics*, J. W. Goodman. The clearest account of {@ch:diffraction}.
-- *Adaptive Optics for Astronomical Telescopes*, J. W. Hardy.
-- *Interferometry and Synthesis in Radio Astronomy*, A. R. Thompson, J. M. Moran and G. W. Swenson. Free to read online.
-- *Essential Radio Astronomy*, J. J. Condon and S. M. Ransom. Also free online.
 
 ## How this booklet was made
 

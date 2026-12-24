@@ -19,6 +19,10 @@ lede: Where the numbers came from, whose ideas these are, and where to go next.
 - **Pairs of photons in a PET scan** ({@ch:spacetime}). J. J. Vaquero and P. Kinahan, "Positron Emission Tomography: Current Challenges and Opportunities for Technological Advances in Clinical and Preclinical Imaging Systems", 2015.
 - **Electrons through two slits** ({@ch:quantum}). R. Bach, D. Pope, S.-H. Liou and H. Batelaan, "Controlled double-slit electron diffraction", 2012. The slits, the energy, the rate and the distance between electrons are theirs.
 - **Large molecules that interfere** ({@ch:quantum}). "Quantum superposition of molecules beyond 25 kDa", *Nature Physics* 15, 1242, 2019, as described by the University of Vienna.
+- **Lumps of sound in a crystal** ({@ch:fields}). Y. Chu and others, "Creation and control of multi-phonon Fock states in a bulk acoustic-wave resonator", 2018. The frequency, the number of lumps and the success rates are theirs.
+- **Single photons at a half-silvered mirror** ({@ch:fields}). J. J. Thorn and others, "Observing the quantum behavior of light in an undergraduate laboratory", 2004, after an experiment by P. Grangier, G. Roger and A. Aspect in 1986.
+- **The pull between two metal plates** ({@ch:fields}). G. Bressi, G. Carugno, R. Onofrio and G. Ruoso, "Measurement of the Casimir force between parallel metallic surfaces", 2002. That it can be explained without vacuum energy: R. L. Jaffe, "The Casimir effect and the quantum vacuum", 2005.
+- **Light that does not lag** ({@ch:fields}). Fermi LAT and GBM Collaborations, on the gamma-ray burst GRB 090510, 2009.
 - **Mixing of neutrinos.** NuFIT 6.0, I. Esteban and others, 2024.
 - **The muon's magnetism.** Muon g−2 Collaboration at Fermilab, final result, 2025. The prediction is that of the Muon g−2 Theory Initiative, 2025.
 - **Alphas counted at eleven angles** ({@ch:forces}). H. Geiger and E. Marsden, "The Laws of Deflexion of α Particles through Large Angles", 1913, the numbers for gold in Table II.

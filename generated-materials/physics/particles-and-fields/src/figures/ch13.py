@@ -60,3 +60,36 @@ save(f, "bump-p")
 # --- look elsewhere: 20,000 empty experiments
 r = np.random.default_rng(8); S = r.poisson(bg * 4, (20000, 60)); c5 = np.lib.stride_tricks.sliding_window_view(S, 5, axis=1).sum(2); b5 = np.convolve(bg * 4, np.ones(5), "valid"); Z = np.sign(c5 - b5) * np.sqrt(2 * np.maximum(0, c5 * np.log(np.maximum(c5, 1e-9) / b5) - c5 + b5)); one = Z[:, 23]; best = Z.max(1); print("one window >2,3:", (one > 2).mean(), (one > 3).mean(), "anywhere >2,3,4:", (best > 2).mean(), (best > 3).mean(), (best > 4).mean())
 f = fig(6.5, 2.5); ax = f.add_axes([.08, .19, .88, .77]); e = np.arange(-4, 5.01, .2); ax.hist(one, e, color=GRID); ax.hist(best, e, color=HIGGS, alpha=.75); label(ax, -2.2, 1300, "at 125 GeV only", color=MUTE, ha="center"); label(ax, 3.1, 2400, "the largest bump anywhere", color=HIGGS); ax.axvline(3, color=EM, lw=1.3, ls=(0, (4, 3))); label(ax, 3.06, 900, f"3σ or more: 1 in {1 / (best > 3).mean():.0f}\ninstead of 1 in 741", color=EM); ax.set_xlim(-4, 5); ax.set_xlabel("size of the bump (σ)"); ax.set_ylabel("experiments"); save(f, "elsewhere")
+# --- how matter stops things: one step for an electron, one for a proton, in a crystal of lead tungstate (0.89 cm and 20.3 cm, Particle Data Group)
+f = fig(6.5, 2.9); ax = flat(f, [0, .02, .5, .96], (-.6, 5.5), (-3.1, 3.1), eq=False); r = np.random.default_rng(3)
+def split(x, y, h, photon, n):
+    line(ax, [x, x + 1], [y, y], EM if photon else MATTER, 1.7 if n < 3 else 1.2, ls=(0, (3, 2)) if photon else "-")
+    if n < 4:
+        for s, ph in ((1, not photon), (-1, False)): line(ax, [x + 1, x + 1], [y, y + s * h], GRID, .8); split(x + 1, y + s * h, h / 2, ph, n + 1)      # an electron gives an electron and a photon, a photon gives a pair
+split(0, 0, 1.3, False, 0)
+for k, s in enumerate(("32", "16", "8", "4", "2")): ctr(ax, k + .5, 2.95, s, color=MUTE)
+ctr(ax, 2.5, -2.95, "energy of each, in GeV, written above", color=MUTE); label(ax, -.5, .22, "electron", color=MATTER)
+ax = flat(f, [.52, .02, .48, .96], (0, 28), (0, 10), eq=False)
+for y, d, c, s in ((6.6, .8903, EM, "electron, photon: a step of 0.9 cm"), (2.4, 20.3, STRONG, "proton, neutron: a step of 20 cm")):
+    ax.add_patch(plt.Rectangle((1, y - .9), 22, 1.8, color=BLUE, alpha=.16, lw=0)); label(ax, 1, y + 1.25, s, color=c)
+    for q in np.arange(1, int(22 / d) + 1): line(ax, [1 + q * d] * 2, [y - .9, y + .9], c, 1.5)
+    label(ax, 23.5, y, f"{int(22 / d + .5)} steps" if d < 1 else "1 step", color=c, va="center")
+line(ax, [1, 23], [.75, .75], MUTE, 1); ctr(ax, 12, .25, "a crystal, 22 cm deep", color=MUTE); save(f, "shower")
+# --- momentum across the beam: a real pair of muons (number 50,497, counted from 0), and a made-up event with a gap
+d = np.load(os.path.join(SRC, "data/dimuon.npz")); f = fig(6.5, 3.1); ends = [d[k][0, 50497] * np.array([np.cos(d[k][2, 50497]), np.sin(d[k][2, 50497])]) for k in ("mu1", "mu2")]; print("event", ends, D.muon_pairs()[0][50497])
+for k, title in enumerate(("a real pair of muons", "a made-up event")):
+    ax = flat(f, [.5 * k, 0, .5, .91], (-62, 62), (-54, 54), title); ax.add_patch(plt.Circle((0, 0), 50, fill=False, color=GRID, lw=1.2)); dot(ax, (0, 0), MUTE, 14)
+    if k == 0:
+        for e, y in zip(ends, (-26, 26)): arr(ax, (0, 0), e, INK, 2.2, 12); label(ax, 5, y, "muon, 46 GeV", va="center")
+    else:
+        arr(ax, (0, 0), (0, 36), MATTER, 2.2, 12); label(ax, -3, 30, "electron, 36", color=MATTER, ha="right"); arr(ax, (0, 0), (27, 0), STRONG, 2.2, 12); label(ax, 7, -8, "jet, 27", color=STRONG)
+        arr(ax, (0, 0), (27, 36), MUTE, 1.2, 9); label(ax, 21, 20, "sum, 45", color=MUTE); arr(ax, (0, 0), (-27, -36), WEAK, 2.2, 12, ls=(0, (4, 3))); label(ax, -21, -34, "missing, 45", color=WEAK)
+save(f, "balance")
+# --- two kinds of error: more data shrinks one of them only
+f = fig(6.5, 2.8); ax = f.add_axes([.1, .18, .4, .7]); M = m[op]; N = [1563, 3125, 6250, 12500, 25000, 50000, len(M)]
+for n in N: b, er = D.peak(M[:n], 2.9, 3.3, 3.1, .03)[:2]; ax.errorbar(n, b[1], er[1], fmt="o", ms=3.5, color=BLUE, lw=1.4); print("ruler", n, b[1], er[1])
+ax.axhline(3.0969, color=RED, lw=1.3, ls=(0, (4, 3))); ax.set_xscale("log"); ax.set_xlim(1100, 95000); ax.set_ylim(3.082, 3.102); label(ax, 14000, 3.0977, "known mass", color=RED); ax.set_xticks([2000, 10000, 50000]); ax.set_xticklabels(["2,000", "10,000", "50,000"]); ax.minorticks_off(); ax.set_xlabel("pairs used"); ax.set_ylabel("mass of the J/ψ (GeV)")
+ax = f.add_axes([.62, .18, .36, .7]); ax.axvline(0, color=RED, lw=1.3, ls=(0, (4, 3))); ax.axvspan(-.2, .2, color=GRID, alpha=.6, lw=0)
+for k, (s, lo, hi, g0, w, kn) in enumerate((("J/ψ", 2.9, 3.3, 3.1, .03, 3.0969), ("ψ(2S)", 3.5, 3.9, 3.69, .03, 3.6861), ("Υ", 9., 9.85, 9.46, .08, 9.4604), ("Z", 76, 106, 91, 2, 91.188))):
+    b, er = D.peak(M, lo, hi, g0, w)[:2]; ax.errorbar((b[1] / kn - 1) * 100, -k, xerr=er[1] / kn * 100, fmt="o", ms=3.5, color=BLUE, lw=1.4); print(s, (b[1] / kn - 1) * 100, er[1] / kn * 100)
+ax.set_yticks([0, -1, -2, -3]); ax.set_yticklabels(["J/ψ", "ψ(2S)", "Υ", "Z"]); ax.set_ylim(-3.6, .6); ax.set_xlim(-.45, .3); ax.set_xlabel("measured minus known mass (%)"); save(f, "ruler")

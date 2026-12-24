@@ -36,6 +36,15 @@ Every other picture, including the star fields, spectra, turbulence and planets,
 - Event Horizon Telescope Collaboration, "First M87 Event Horizon Telescope Results", papers I–VI, 2019.
 - M. Tsang, R. Nair and X.-M. Lu, "Quantum theory of superresolution for two incoherent optical point sources", 2016.
 
+## Sources for facts in the sixth chapter
+
+- J. Osborn and others, [Optical turbulence profiling with Stereo-SCIDAR for VLT and ELT](https://arxiv.org/abs/1806.02585). The measured air above Paranal.
+- P. Martinez and others, [Atmospheric image blur with finite outer scale](https://arxiv.org/abs/1003.4593). The largest swirls, and what they do to a large telescope.
+- J. E. Baldwin and others, [Diffraction-limited 800 nm imaging with the 2.56 m Nordic Optical Telescope](https://arxiv.org/abs/astro-ph/0101408). Lucky imaging, and Fried's formula.
+- N. M. Law and others, [Getting lucky with adaptive optics](https://arxiv.org/abs/0805.1921). Lucky imaging on the 5 m telescope at Palomar.
+- F. Patat, [an article on the night sky over Paranal](https://www.eso.org/sci/publications/messenger/archive/no.115-mar04/messenger-no115-18-21.pdf), *The Messenger* 115. The light of the sky itself.
+- *Wikipedia*, [Radio window](https://en.wikipedia.org/wiki/Radio_window). Which radio waves reach the ground.
+
 ## Sources for facts in the first chapter
 
 - A. MacRobert, [The stellar magnitude system](https://www.skyandtelescope.com/astronomy-resources/the-stellar-magnitude-system), *Sky & Telescope*. The history of magnitudes.

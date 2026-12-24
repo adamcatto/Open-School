@@ -1624,8 +1624,16 @@ z
 " style="fill: #ec5f5f; stroke: #ec5f5f; stroke-width: 1.8; stroke-linecap: round"/>
    </g>
    <g id="text_1">
+    <g id="patch_6">
+     <path d="M 111.16 55.26 
+L 121.96 55.26 
+L 121.96 42.38 
+L 111.16 42.38 
+z
+" style="fill: #111214"/>
+    </g>
     <!-- $θ_1$ -->
-    <g style="fill: #ececf0" transform="translate(113.451429 50.022857) scale(0.1 -0.1)">
+    <g style="fill: #ececf0" transform="translate(112.165714 52.165714) scale(0.1 -0.1)">
      <defs>
       <path id="STIXGeneral-Italic-207" d="M 3162 3270 
 Q 3162 2534 2925 1862 
@@ -1679,8 +1687,16 @@ z
     </g>
    </g>
    <g id="text_2">
+    <g id="patch_7">
+     <path d="M 135.59 145.26 
+L 146.69 145.26 
+L 146.69 132.38 
+L 135.59 132.38 
+z
+" style="fill: #212329"/>
+    </g>
     <!-- $θ_2$ -->
-    <g style="fill: #ececf0" transform="translate(137.022857 140.022857) scale(0.1 -0.1)">
+    <g style="fill: #ececf0" transform="translate(136.594286 142.165714) scale(0.1 -0.1)">
      <defs>
       <path id="Archivo-Regular-89" d="M 320 0 
 L 320 186 
@@ -1726,7 +1742,7 @@ z
     </g>
    </g>
    <g id="text_3">
-    <g id="patch_6">
+    <g id="patch_8">
      <path d="M 194.20 19.05 
 L 266.97 19.05 
 L 266.97 6.74 
@@ -2185,7 +2201,7 @@ z
     </g>
    </g>
    <g id="text_4">
-    <g id="patch_7">
+    <g id="patch_9">
      <path d="M 181.35 179.76 
 L 255.81 179.76 
 L 255.81 167.45 
@@ -2269,7 +2285,7 @@ z
    </g>
   </g>
   <g id="axes_2">
-   <g id="patch_8">
+   <g id="patch_10">
     <path d="M 283.55 155.98 
 L 470.75 155.98 
 L 470.75 29.77 
@@ -2277,7 +2293,7 @@ L 283.55 29.77
 z
 " style="fill: #111214"/>
    </g>
-   <g id="patch_9">
+   <g id="patch_11">
     <path d="M 357.16 134.94 
 L 356.27 133.52 
 L 355.40 132.09 

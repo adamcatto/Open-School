@@ -156,6 +156,49 @@ W.doubleslit = U => {
 }
 
 {
+const { W, pen, COL, P, TAU } = Lab;
+
+// A plane wave meets a hard disc of radius 1. This is the exact solution, a sum of ring-shaped waves (Bessel functions)
+W.probe = U => {
+  const a = U.canvas('The wave runs to the right and meets the disc'), b = U.canvas('What a screen behind the disc records'), n = 180, L = 6, M = 700, R1 = 8.6, half = n / 2;
+  const D = a.getContext('2d').createImageData(n, n), tmp = document.createElement('canvas'); tmp.width = tmp.height = n;
+  const re = new Float64Array(half * n), im = new Float64Array(half * n); let disc = true, made = '', phase = 0, last = 0, run = true;
+  U.slider('w', 'Wavelength, compared with the width of the disc', -2, 3, .05, -1.5, x => (2 ** x).toFixed(2) + ' ×');
+  const take = U.button('Take the disc away', () => { disc = !disc; take.textContent = disc ? 'Take the disc away' : 'Put the disc back'; U.update(); });
+  const pause = U.button('Pause', () => { run = !run; pause.textContent = run ? 'Pause' : 'Go on'; });
+  // J_0..J_N and Y_0..Y_N at x: J from the top down, Y from the bottom up
+  const bessel = (x, N) => {
+    const top = 2 * Math.ceil((Math.max(x, N) + 30) / 2), J = new Float64Array(top + 2), Y = new Float64Array(N + 1); J[top] = 1e-250;
+    for (let k = top; k > 0; k--) { J[k - 1] = 2 * k / x * J[k] - J[k + 1]; if (Math.abs(J[k - 1]) > 1e200) for (let i = k - 1; i <= top; i++) J[i] *= 1e-200; }
+    let s = J[0]; for (let k = 2; k <= top; k += 2) s += 2 * J[k]; for (let k = 0; k <= top; k++) J[k] /= s;
+    const g = Math.log(x / 2) + .5772156649015329; let y0 = g * J[0], y1 = -J[0] / x + (g - 1) * J[1];
+    for (let k = 1; 2 * k + 1 <= top; k++) { const q = k % 2 ? -1 : 1; y0 -= 2 * q * J[2 * k] / k; y1 -= q * (2 * k + 1) / (k * (k + 1)) * J[2 * k + 1]; }
+    Y[0] = 2 / Math.PI * y0; Y[1] = 2 / Math.PI * y1; for (let k = 1; k < N; k++) Y[k + 1] = 2 * k / x * Y[k] - Y[k - 1]; return [J, Y]; };
+  const solve = () => {
+    const k = Math.PI / 2 ** U.v.w, N = Math.ceil(k) + 10, C = [], [J, Y] = bessel(k, N + 1), d = (F, m) => m ? (F[m - 1] - F[m + 1]) / 2 : -F[1];
+    for (let m = 0; m <= N; m++) { const p = d(J, m), q = d(Y, m), z = p * p + q * q, e = -(m ? 2 : 1) / z, x = e * p * p, y = -e * p * q, t = m % 4; C.push(t === 0 ? [x, y] : t === 1 ? [-y, x] : t === 2 ? [-x, -y] : [y, -x]); }      // times i^m
+    const A = [], B = []; for (let j = 0; j <= M; j++) { const [p, q] = bessel(k * (1 + (R1 - 1) * j / M), N + 1); const u = new Float64Array(N + 1), v = new Float64Array(N + 1); for (let m = 0; m <= N; m++) { u[m] = C[m][0] * p[m] - C[m][1] * q[m]; v[m] = C[m][0] * q[m] + C[m][1] * p[m]; } A.push(u); B.push(v); }
+    for (let j = 0; j < half; j++) for (let i = 0; i < n; i++) {
+      const x = (i + .5) / n * 2 * L - L, y = (j + .5) / n * 2 * L, r = Math.hypot(x, y), o = j * n + i; let u = 0, v = 0; if (r < 1 && disc) { re[o] = NaN; continue; }
+      if (disc) { const f = (r - 1) / (R1 - 1) * M, l = Math.min(M - 1, f | 0), h = f - l, c = x / r; let c0 = 1, c1 = c; for (let m = 0; m <= N; m++) { u += c0 * (A[l][m] * (1 - h) + A[l + 1][m] * h); v += c0 * (B[l][m] * (1 - h) + B[l + 1][m] * h); [c0, c1] = [c1, 2 * c * c1 - c0]; } }
+      re[o] = u + Math.cos(k * x); im[o] = v + Math.sin(k * x); } };
+  const paint = () => {
+    const c = Math.cos(phase), s = Math.sin(phase), lo = [60, 120, 240], md = [22, 26, 44], hi = [240, 90, 84];
+    for (let j = 0; j < half; j++) for (let i = 0; i < n; i++) { const o = j * n + i, w = re[o] * c + im[o] * s, t = Math.min(1, Math.abs(w) / 1.7), e = w > 0 ? hi : lo; for (const y of [half + j, half - 1 - j]) { const q = 4 * (y * n + i); for (let z = 0; z < 3; z++) D.data[q + z] = Number.isNaN(w) ? 14 : md[z] + t * (e[z] - md[z]); D.data[q + 3] = 255; } }
+    tmp.getContext('2d').putImageData(D, 0, 0); const g = pen(a); g.imageSmoothingEnabled = true; g.drawImage(tmp, 0, 0, 512, 512); if (disc) { P.dot(g, 256, 256, 256 / L, '#0b0c12'); P.ring(g, 256, 256, 256 / L, COL.ink, 2.5); P.text(g, 'disc', 256, 262, COL.ink, 'center', 18); } P.line(g, [[509, 0], [509, 512]], COL.gold, 5); };
+  U.loop(t => { const dt = Math.min(.05, (t - last) / 1000); last = t; if (run && made) { phase = (phase + dt * 3) % TAU; paint(); } });
+  U.draw = () => {
+    const key = U.v.w + ' ' + disc; if (key !== made) { solve(); made = key; } paint();
+    const g = pen(b), X = v => 60 + v * 210, Y = j => 256 - j * 256 / half, I = j => re[j * n + n - 1] ** 2 + im[j * n + n - 1] ** 2, pts = []; for (let j = half - 1; j >= 0; j--) pts.push([X(I(j)), Y(j + .5)]); for (let j = 0; j < half; j++) pts.push([X(I(j)), Y(-j - .5)]);
+    g.fillStyle = 'rgba(230,171,60,.10)'; g.fillRect(60, 256 - 256 / L, 440, 512 / L); P.text(g, 'straight behind the disc', 490, 256 - 256 / L - 8, COL.mute, 'right', 16);
+    P.line(g, [[X(0), 8], [X(0), 470]], COL.mute, 1.5); P.line(g, [[X(1), 8], [X(1), 470]], COL.mute, 1.5, [6, 6]); P.text(g, 'none', X(0), 494, COL.mute, 'center', 16); P.text(g, 'as without the disc', X(1), 494, COL.mute, 'center', 16); g.save(); g.beginPath(); g.rect(0, 0, 512, 470); g.clip(); P.line(g, pts, COL.gold, 3); g.restore();
+    let least = 9, most = 0; for (let j = 0; j < half; j++) { least = Math.min(least, I(j)); most = Math.max(most, I(j)); }
+    U.read({ 'Wavelength': (2 ** U.v.w).toFixed(2) + ' × the width of the disc', 'Weakest place on the screen': (least * 100).toFixed(0) + '%', 'Strongest place': (most * 100).toFixed(0) + '%' });
+  };
+};
+}
+
+{
 const { W, pen, COL, P, TAU, rng } = Lab;
 
 // Two equal light clocks, one at rest and one flying past (c = 1, one beat of the clock at rest = 1)
@@ -196,6 +239,60 @@ W.parent = U => {
     P.line(h, [[40, 205], [680, 205]], COL.mute, 1.5); for (const m of [0, 50, 100, 125, 150, 200, 250, 300]) P.text(h, m === 300 ? '300 GeV' : m, X(m) - (m === 300 ? 24 : 0), 232, m === 125 ? COL.gold : COL.mute, 'center', 16);
     P.text(h, 'grey: strangers', 676, 40, COL.mute, 'right', 18); P.text(h, 'gold: from a parent', 676, 64, COL.gold, 'right', 18);
     U.read({ 'Total energy': E.toFixed(0) + ' GeV', 'Total momentum': Math.hypot(px, py).toFixed(0) + ' GeV', 'Invariant mass of the pair': mass(ph).toFixed(0) + ' GeV' });
+  };
+};
+}
+
+{
+const { W, pen, COL, P, TAU, rng } = Lab;
+
+// Electrons arrive one by one behind two slits. The slits are 7 (and each is 2.2) in units where the screen runs from -1 to 1
+W.onebyone = U => {
+  U.cols(1); const c = U.canvas('The screen, and below it how many landed in each strip', 700, 460), D = 7, A = 2.2, MARK = 1 / (2 * D), HALF = .013, X = x => 350 + x * 335, N = 2400;
+  const sinc = z => Math.abs(z) < 1e-9 ? 1 : Math.sin(Math.PI * z) / (Math.PI * z), cdf = {};
+  for (const s of ['two', 'one']) { const q = [0]; for (let i = 0; i < N; i++) { const x = (i + .5) / N * 2 - 1; q.push(q[i] + sinc(A * x) ** 2 * (s === 'two' ? Math.cos(Math.PI * D * x) ** 2 : 1)); } cdf[s] = q.map(v => v / q[N]); }
+  let dots = [], run = false, r = rng(7), wait = 0;
+  const land = s => { const u = r(), q = cdf[s]; let a = 0, b = N; while (b - a > 1) { const m = (a + b) >> 1; q[m] <= u ? a = m : b = m; } return [(a + (u - q[a]) / (q[b] - q[a])) / N * 2 - 1, r()]; };
+  const fire = n => { for (let i = 0; i < n && dots.length < 20000; i++) dots.push(land(U.v.open)); U.update(); };
+  U.choice('open', [['two', 'Both slits open'], ['one', 'One slit closed']], 'two', () => { dots = []; r = rng(7); U.update(); });
+  U.button('Fire 1', () => fire(1)); U.button('Fire 100', () => fire(100)); const go = U.button('Keep firing', () => { run = !run; go.textContent = run ? 'Pause' : 'Keep firing'; }); U.button('Clear', () => { dots = []; U.update(); });
+  for (let i = 0; i < 10; i++) dots.push(land('two'));
+  U.loop(() => { if (run && ++wait % 2 === 0) fire(Math.max(1, Math.min(60, Math.round(dots.length * .03)))); });
+  U.draw = () => {
+    const g = pen(c), n = dots.length, B = 90, h = new Array(B).fill(0); let hit = 0; g.fillStyle = '#12141f'; g.fillRect(X(-1), 10, 670, 270);
+    for (const m of [-MARK, MARK]) { g.fillStyle = 'rgba(255,125,119,.20)'; g.fillRect(X(m - HALF), 10, HALF * 670, 436); }
+    g.fillStyle = COL.ink; const z = n < 200 ? 5 : n < 2000 ? 3 : 2; for (const [x, y] of dots) { g.fillRect(X(x) - z / 2, 12 + y * 264, z, z); h[Math.min(B - 1, (x + 1) / 2 * B | 0)]++; if (Math.abs(Math.abs(x) - MARK) < HALF) hit++; }
+    const top = Math.max(4, ...h); g.fillStyle = COL.blue; h.forEach((v, i) => g.fillRect(X(-1) + i * 670 / B, 446 - v / top * 150, 670 / B - 1, v / top * 150));
+    P.line(g, [[X(-1), 446], [X(1), 446]], COL.mute, 1.5);
+    U.read({ 'Electrons so far': n.toLocaleString('en-GB'), 'Landed in the two marked strips': hit + (n >= 100 ? ` (${(100 * hit / n).toFixed(1)}%)` : '') });
+  };
+};
+
+// A family of paths x(t) = parabola + s sin(pi t / T). The action grows as s squared, so the arrow turns by K s^2
+W.allpaths = U => {
+  const a = U.canvas('Ways to throw a ball up and catch it. Height goes up, time goes right'), b = U.canvas('Arrows of the bright paths, tip to tail'), HALF = .15, M = 31;
+  U.slider('s', 'Which paths to add up', -1, 1, .01, .62, x => Math.abs(x) < .005 ? 'the best one and its neighbours' : Math.abs(x * 3).toFixed(1) + ' m ' + (x > 0 ? 'above' : 'below') + ' the best'); U.slider('K', 'Extra action of the outermost path', 0, 2, .02, 1.7, x => (10 ** x).toFixed(0) + ' ħ');
+  U.draw = () => {
+    const { s, K } = U.v, k = 10 ** K, X = t => 30 + t * 452, Y = h => 470 - h * 50, way = q => Array.from({ length: 41 }, (_, i) => { const t = i / 40; return [X(t), Y(19.6 * t * (1 - t) + 3 * q * Math.sin(Math.PI * t))]; });
+    let g = pen(a); for (let i = -12; i <= 12; i++) P.line(g, way(i / 12), '#343848', 1.3); for (let i = -4; i <= 4; i++) P.line(g, way(s + i / 4 * HALF), COL.blue, 1.8); P.line(g, way(0), COL.ink, 2, [7, 7]); P.text(g, 'best path (dashed)', 256, Y(4.9) - 12 < 40 ? 40 : 500, COL.ink, 'center', 17); for (const t of [0, 1]) P.dot(g, X(t), Y(0), 8, COL.gold);
+    g = pen(b); const z = [[0, 0]]; for (let i = 0; i < M; i++) { const q = s + (i / (M - 1) * 2 - 1) * HALF, f = k * q * q, [x, y] = z[i]; z.push([x + Math.cos(f), y - Math.sin(f)]); }
+    const xs = z.map(p => p[0]), ys = z.map(p => p[1]), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys), S = 430 / M, ox = 256 - S * (Math.min(...xs) + w / 2), oy = 240 - S * (Math.min(...ys) + h / 2), Q = z.map(([x, y]) => [ox + S * x, oy + S * y]), [e0, e1] = [Q[0], Q[M]];
+    for (let i = 0; i < M; i++) P.arrow(g, ...Q[i], Q[i + 1][0] - Q[i][0], Q[i + 1][1] - Q[i][1], COL.blue, 2, 8);
+    P.arrow(g, ...e0, e1[0] - e0[0], e1[1] - e0[1], COL.red, 5, 20); P.text(g, 'red: the sum', 256, 500, COL.red, 'center', 17);
+    const len = Math.hypot(z[M][0], z[M][1]) / M; U.read({ 'Length of the sum': (len * 100).toFixed(0) + '% of the most possible', 'These arrows differ by up to': (k * ((Math.abs(s) + HALF) ** 2 - Math.max(0, Math.abs(s) - HALF) ** 2) / TAU).toFixed(1) + ' turns' });
+  };
+};
+
+// Waves of different momentum, added. The weights are a bell curve of width d (standard deviation of the probability)
+W.squeeze = U => {
+  U.cols(1); const a = U.canvas('Nine of the waves, each with its own momentum. A stronger line counts for more', 700, 330), b = U.canvas('All the waves added up', 700, 210), X = x => 350 + x * 25;
+  U.slider('d', 'Spread of momentum, Δp', .06, 1.2, .02, .3, x => x.toFixed(2) + ' ħ per unit'); U.slider('k', 'Average momentum', 2, 8, .1, 5, x => x.toFixed(1) + ' ħ per unit');
+  U.draw = () => {
+    const { d, k } = U.v; let g = pen(a); P.line(g, [[X(0), 4], [X(0), 326]], COL.gold, 1.5, [5, 6]);
+    for (let i = -4; i <= 4; i++) { const q = k + i / 2 * d, p = []; for (let x = -14; x <= 14; x += .04) p.push([X(x), 165 + i * 36 - 14 * Math.cos(q * x)]); g.globalAlpha = .22 + .78 * Math.exp(-(i * i) / 16); P.line(g, p, COL.blue, 1 + 1.6 * Math.exp(-(i * i) / 16)); g.globalAlpha = 1; }
+    g = pen(b); const s = 1 / (2 * d), p = [], e = [], f = []; for (let x = -14; x <= 14; x += .03) { const v = Math.exp(-x * x / (4 * s * s)); p.push([X(x), 105 - 90 * v * Math.cos(k * x)]); e.push([X(x), 105 - 90 * v]); f.push([X(x), 105 + 90 * v]); }
+    P.line(g, e, COL.mute, 1.3, [5, 5]); P.line(g, f, COL.mute, 1.3, [5, 5]); P.line(g, p, COL.red, 2.4);
+    U.read({ 'Spread in place, Δx': s.toFixed(2) + ' units', 'Spread of momentum, Δp': d.toFixed(2) + ' ħ per unit', 'Δx times Δp': (s * d).toFixed(2) + ' ħ' });
   };
 };
 }

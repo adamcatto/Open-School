@@ -2,11 +2,18 @@
 #html:true
 #tags column:3
 What did alpha particles bouncing back from metal foil show?	The atom’s positive charge and nearly all its mass sit in a tiny nucleus, not spread through the atom.	particles-and-fields::scale
-What energy do you need to see details of size d?	About ħc/d, with ħc = 197 MeV fm. Smaller details need more energy.	particles-and-fields::scale
+Two atoms hold the same charge, one spread out and one in a tiny lump. Why can only the lump turn an alpha back?	The alpha can come close to all of the charge at once, so the energy hill gets high enough to stop it.	particles-and-fields::scale
+Alphas are aimed at random. How does the share that bounces back give a size?	It is the share of the sheet’s area covered by the discs, one around each nucleus, inside which an alpha is thrown back.	particles-and-fields::scale
 Roughly how large is a nucleus compared with its atom?	A few fm against about 100,000 fm: a pea in a stadium.	particles-and-fields::scale
+Why can no lens show an atom in green light?	The wavelength is almost 2,000 times the atom’s width, so the atom leaves no mark on the wave.	particles-and-fields::scale
+What energy do you need to see details of size d?	About ħc/d, with ħc = 197 MeV fm. Smaller details need more energy.	particles-and-fields::scale
+What comes out of an accelerator instead of a picture?	Counts, angles and energies of what flies out, from which the inside is worked out.	particles-and-fields::scale
 What are a proton and a neutron made of?	Quarks: up-up-down and up-down-down, held together by gluons.	particles-and-fields::scale
+A neutron turns into a proton. Which two particles fly off, and what is each needed for?	An electron, which balances the charge, and an antineutrino, which carries the missing energy.	particles-and-fields::scale
 What distinguishes the three families of matter particles?	Only their masses (and how they mix). Charges and forces are the same.	particles-and-fields::scale
+How do we know that there is a strong force?	The protons in a nucleus repel one another, so something stronger must hold them together.	particles-and-fields::scale
 How much of the proton’s mass is the mass of its quarks?	About 1%: 9 of 938 MeV.	particles-and-fields::scale
+Where do the particles of the second and third family come from, if ordinary matter has none?	They are made in collisions, where energy of motion becomes mass.	particles-and-fields::scale
 What experimental fact is special relativity built on, besides “nobody can feel a steady speed”?	Light in empty space has the same speed for every observer, however they move.	particles-and-fields::spacetime
 A lamp flies towards you at half the speed of light. How fast does its light pass you?	At c, the same as light from a lamp at rest.	particles-and-fields::spacetime
 An observer “sees” a moving clock run slow. Is this a delay of the light on its way to the eye?	No. It is what remains when each event is timed by a clock on the spot.	particles-and-fields::spacetime
@@ -29,14 +36,25 @@ What do the Euler–Lagrange equations give for L = ½mẋ² − V(x)?	Newton’
 What does Noether’s theorem say?	Each continuous symmetry of the action gives a quantity that is conserved.	particles-and-fields::action
 Which symmetries give momentum, energy and angular momentum?	Sameness of the laws under shifts in space, shifts in time, and rotations.	particles-and-fields::action
 How do you make sure that a law is the same for all observers?	Build its Lagrangian only from quantities on which all observers agree.	particles-and-fields::action
+Electrons go through two slits one at a time. What does each one leave on the screen, and what do thousands leave?	Each leaves one dot, at an unpredictable place. Thousands together draw stripes.	particles-and-fields::quantum
+Why can ordinary probabilities not explain the dark stripes?	They are never negative, so a second way to arrive could only make arrival more likely. At a dark stripe it makes it less likely.	particles-and-fields::quantum
 What are the three rules of quantum mechanics?	Each way something can happen has an arrow (amplitude). Add the arrows of ways that nothing can tell apart. The probability is the squared length of the sum.	particles-and-fields::quantum
+Two arrows of length 1 meet at a bright stripe. How many more electrons land there than with one slit open?	Four times as many, since the sum has length 2 and 2² = 4.	particles-and-fields::quantum
 Why does detecting which slit an electron used destroy the stripes?	The two ways now leave different records, so their probabilities add, not their arrows, and nothing can cancel.	particles-and-fields::quantum
 In the path integral, what is the direction (phase) of a path’s arrow?	The action of the path divided by ħ.	particles-and-fields::quantum
 Why do large objects follow the path of stationary action?	Their action is enormous compared with ħ, so arrows of neighbouring paths spin and cancel, except where the action is flat.	particles-and-fields::quantum
+Why can you speak of the path of a ball but not of the path of an electron in an atom?	For the ball only an extremely thin bundle of paths stays in step. In the atom the bundle is about as wide as the atom.	particles-and-fields::quantum
 What are energy and momentum, in terms of a wave?	E = ħω and p = ħk: how fast the phase turns in time and along space.	particles-and-fields::quantum
+An electron gets twice the momentum. What happens to its wavelength?	It is halved, since λ = 2πħ/p.	particles-and-fields::quantum
+What is the wave function ψ at a place, and what does the square of its length mean?	The sum of the arrows of all paths that end there. Its squared length says how likely you are to find the particle there.	particles-and-fields::quantum
+Why does a wave that is narrow in space have a wide spread of momentum?	To be in step at one place and out of step everywhere else, it must be a sum of waves that turn at many different rates.	particles-and-fields::quantum
+Is the uncertainty principle about disturbing a particle by measuring it?	No. It limits the spreads in any state, even if place and momentum are measured on different, equally prepared particles.	particles-and-fields::quantum
 Why does the electron in hydrogen not fall onto the proton?	Squeezing it into a smaller space raises its momentum, and so its energy, by the uncertainty principle.	particles-and-fields::quantum
+Why does a trapped particle have only certain energies?	Its wave has to fit into the trap, and only certain wavelengths do.	particles-and-fields::quantum
 What are the allowed energies of a quantum spring of frequency ω?	ħω(n + ½): equal steps, and a lowest energy that is not zero.	particles-and-fields::quantum
+Why can a quantum spring not have zero energy?	The mass would have to be exactly at the bottom and exactly at rest, which the uncertainty principle forbids.	particles-and-fields::quantum
 What does going to imaginary time do to the path integral?	The spinning arrow exp(iS/ħ) becomes a positive weight exp(−S_E/ħ), so paths can be sampled at random by computer.	particles-and-fields::quantum
+Why does a long imaginary time single out the lowest energy?	Each state shrinks as exp(−Eτ/ħ), so higher energies die out faster and the lowest one is left.	particles-and-fields::quantum
 What is a field?	A quantity with a value at every point of space, which changes in time and passes influence from point to neighbouring point.	particles-and-fields::fields
 In the row of springs, what is the mass of the particle?	The strength of the spring that ties the field to zero. It sets the lowest frequency, ω = m.	particles-and-fields::fields
 Which equation links frequency and wave number of a free field, and what does it become with E = ħω, p = ħk?	ω² = k² + m², which is E² = p² + m².	particles-and-fields::fields

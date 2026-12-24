@@ -40,7 +40,7 @@ By opening a pull request you agree to share your text and figures under [CC BY 
 ## What reviewers look for
 
 - **Is it true?** Every number has a source ([content.md](policies/content.md)).
-- **Does it teach?** Meaning comes before method ([design.md](policies/design.md)).
+- **Does it teach?** Meaning comes before method ([design.md](policies/design.md)), and each step has a reason ([writing.md](policies/writing.md)).
 - **Can a newcomer follow it?** The idea comes first, nothing is skipped and nothing is padded ([de-slop.md](policies/de-slop.md)).
 - **Can you defend it?** You answer for all of it, also for what a tool wrote ([agents.md](policies/agents.md)).
 

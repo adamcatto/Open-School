@@ -1,15 +1,32 @@
 #separator:tab
 #html:true
 #tags column:3
+Why does a star look fainter from further away, although no light is lost on the way?	The light spreads over a larger sphere. At twice the distance it covers four times the area, so an opening of the same size gets a quarter of it.	telescopes::why
+A telescope has three times the diameter of another. How much more light does it catch?	Nine times as much. Light goes with the area of the opening, which is proportional to D².	telescopes::why
+How much further away can you see the same kind of star with an opening ten times as wide?	Ten times as far. Light received goes as D² divided by distance², so the two squares cancel.	telescopes::why
 What two things does a larger aperture improve, and how does each scale with diameter D?	Light collected, as D². Resolution, with the smallest resolvable angle scaling as 1/D.	telescopes::why
+Light from two stars crosses an opening. What tells the two directions apart, and why does a wide opening help?	Crests from one star are tilted against those from the other, which leaves a gap of Dθ at the far edge. The wider the opening, the larger the gap for the same angle.	telescopes::why
+You expose for ten times as long. What improves, and what does not?	The grain gets weaker, because more photons are counted. The finest detail stays the same.	telescopes::why
 How many arcseconds are in one radian?	206,265.	telescopes::why
 Star A is magnitude 10 and star B is magnitude 15. Which is brighter and by what factor?	A, by a factor of 100. Smaller magnitudes are brighter, and 5 magnitudes is a factor of 100.	telescopes::why
 Roughly how many visible-band photons per second per square metre arrive from a magnitude-0 star?	About 9 × 10⁹.	telescopes::why
+What is different about the green light of a faint star: weaker photons, or fewer?	Fewer. Every photon of the same colour carries the same energy.	telescopes::why
 Why does extra magnification not reveal extra detail?	It spreads the same light and the same blur over a larger area. Detail is fixed by the resolution, which is set by aperture (and the air).	telescopes::why
+What is magnification good for?	It enlarges the finest detail that the telescope delivers until it is wide enough for your eye, about one arcminute.	telescopes::why
+Why is there no picture on a bare card held up to the sky?	Every spot on the card receives light from every star. A picture needs each spot to receive light from one direction only.	telescopes::rays
+You cover the upper half of a camera’s lens. What happens to a picture that was in focus?	It stays whole and gets half as bright. Every part of the lens sends light to every point of the picture.	telescopes::rays
+What does it mean that glass has a refractive index of 1.5?	Light travels 1.5 times more slowly in it than in empty space, and its crests are 1.5 times closer together.	telescopes::rays
+Why does light bend when it enters glass at an angle?	One end of each crest enters first and slows first, so the crest swings round.	telescopes::rays
 State Fermat’s principle as it applies to forming the image of a star.	Every path from a flat incoming wave crest to the focus must take the same time, so the light arrives in step.	telescopes::rays
+Why is a lens that focuses light thickest in the middle?	The way through the middle is the shortest. The extra glass, where light is slow, delays the light there until all the times are equal.	telescopes::rays
 What mirror shape focuses light from a star on its axis to a perfect point, and what is its equation?	A paraboloid, z = r²/4f.	telescopes::rays
+Why does a spherical mirror fail to focus starlight to one point?	Its rim rises more than a paraboloid’s. Light from the rim has a shorter way, and its rays cross too close to the mirror. This is spherical aberration.	telescopes::rays
 Two stars are separated by angle θ. How far apart are their images at focal length f?	s = f θ, with θ in radians.	telescopes::rays
+You replace a telescope’s mirror with one twice as wide and with the same focal length. How does the size of the Moon’s image change?	Not at all. The size depends only on the focal length. The image gets four times brighter.	telescopes::rays
+Why does a telescope for the eye need an eyepiece?	A relaxed eye focuses parallel light. The eyepiece turns each point of the image back into a parallel beam, at a larger angle.	telescopes::rays
 What is the magnification of a telescope with objective focal length F₁ and eyepiece focal length F₂?	F₁ / F₂.	telescopes::rays
+What is the exit pupil, and how wide is it?	The beam that leaves the eyepiece. It is D/M wide: the opening divided by the magnification.	telescopes::rays
+A camera lens is changed from f/4 to f/8 with the same focal length. How does the light per pixel from a nebula change?	It falls to a quarter, as 1/F².	telescopes::rays
 Why can no telescope make a nebula look brighter per unit area than the naked eye sees it?	Étendue (area × solid angle) is conserved, so magnifying spreads the extra light over a proportionally larger apparent area.	telescopes::rays
 Why do stars, unlike nebulae, get brighter relative to the sky in a larger telescope?	They are unresolved points. All the collected light still goes into one spot, while the sky’s surface brightness stays the same.	telescopes::rays
 Give three reasons why large telescopes use mirrors instead of lenses.	No chromatic aberration; a mirror can be supported across its whole back while a lens is held only at the edge; only one surface must be perfect and light does not pass through the glass.	telescopes::designs

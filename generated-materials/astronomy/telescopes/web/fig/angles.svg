@@ -142,8 +142,8 @@ L 251.17 169.2
 " clip-path="url(#p05941c443c)" style="fill: none; stroke: #d8343a; stroke-linecap: round"/>
    </g>
    <g id="line2d_24">
-    <path d="M 279.72 133.92 
-L 279.72 204.48 
+    <path d="M 285.80 133.92 
+L 285.80 204.48 
 " clip-path="url(#p05941c443c)" style="fill: none; stroke: #d8343a; stroke-linecap: round"/>
    </g>
    <g id="line2d_25">
@@ -1673,7 +1673,7 @@ z
    </g>
    <g id="text_14">
     <!-- 39 m ELT -->
-    <g style="fill: #17181c" transform="translate(262.040758 214.463) scale(0.085 -0.085)">
+    <g style="fill: #17181c" transform="translate(268.117516 214.463) scale(0.085 -0.085)">
      <defs>
       <path id="Archivo-Regular-90" d="M 1760 -77 
 Q 1293 -77 998 102 
@@ -1764,8 +1764,8 @@ z
      <use xlink:href="#Archivo-Regular-1e" transform="translate(310.109375 0)"/>
      <use xlink:href="#Archivo-Regular-2f" transform="translate(355.609375 0)"/>
     </g>
-    <!-- (1.6 µm: 11 mas) -->
-    <g style="fill: #17181c" transform="translate(248.330523 223.711) scale(0.085 -0.085)">
+    <!-- (1.6 µm: 8.5 mas) -->
+    <g style="fill: #17181c" transform="translate(252.791617 223.711) scale(0.085 -0.085)">
      <defs>
       <path id="Archivo-Regular-c7" d="M 1587 -1005 
 Q 1043 -410 752 329 
@@ -1874,6 +1874,40 @@ L 1261 0
 L 634 0 
 z
 " transform="scale(0.015625)"/>
+      <path id="Archivo-Regular-8c" d="M 1856 -77 
+Q 1395 -77 1049 96 
+Q 704 269 512 592 
+Q 320 915 320 1363 
+L 890 1363 
+Q 890 1062 1018 844 
+Q 1146 627 1366 512 
+Q 1587 397 1856 397 
+Q 2131 397 2342 509 
+Q 2554 621 2672 851 
+Q 2790 1082 2790 1434 
+Q 2790 1754 2681 1962 
+Q 2573 2170 2371 2272 
+Q 2170 2374 1907 2374 
+Q 1715 2374 1542 2313 
+Q 1370 2253 1232 2144 
+Q 1094 2035 1005 1875 
+L 474 1958 
+L 659 4390 
+L 3149 4390 
+L 3149 3866 
+L 1152 3866 
+L 1050 2496 
+Q 1158 2592 1296 2672 
+Q 1434 2752 1613 2800 
+Q 1792 2848 2022 2848 
+Q 2400 2848 2707 2701 
+Q 3014 2554 3193 2246 
+Q 3373 1939 3373 1453 
+Q 3373 973 3190 627 
+Q 3008 282 2669 102 
+Q 2330 -77 1856 -77 
+z
+" transform="scale(0.015625)"/>
       <path id="Archivo-Regular-c8" d="M 685 4704 
 Q 1235 4109 1523 3369 
 Q 1811 2630 1811 1843 
@@ -1899,13 +1933,14 @@ z
      <use xlink:href="#Archivo-Regular-5e" transform="translate(250.203125 0)"/>
      <use xlink:href="#Archivo-Regular-b8" transform="translate(336.203125 0)"/>
      <use xlink:href="#Archivo-Regular-de" transform="translate(365.796875 0)"/>
-     <use xlink:href="#Archivo-Regular-88" transform="translate(386.703125 0)"/>
-     <use xlink:href="#Archivo-Regular-88" transform="translate(438.796875 0)"/>
-     <use xlink:href="#Archivo-Regular-de" transform="translate(490.890625 0)"/>
-     <use xlink:href="#Archivo-Regular-5e" transform="translate(511.796875 0)"/>
-     <use xlink:href="#Archivo-Regular-3e" transform="translate(597.796875 0)"/>
-     <use xlink:href="#Archivo-Regular-6d" transform="translate(652.296875 0)"/>
-     <use xlink:href="#Archivo-Regular-c8" transform="translate(703.296875 0)"/>
+     <use xlink:href="#Archivo-Regular-8f" transform="translate(386.703125 0)"/>
+     <use xlink:href="#Archivo-Regular-b6" transform="translate(444.109375 0)"/>
+     <use xlink:href="#Archivo-Regular-8c" transform="translate(471.8125 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(528.90625 0)"/>
+     <use xlink:href="#Archivo-Regular-5e" transform="translate(549.8125 0)"/>
+     <use xlink:href="#Archivo-Regular-3e" transform="translate(635.8125 0)"/>
+     <use xlink:href="#Archivo-Regular-6d" transform="translate(690.3125 0)"/>
+     <use xlink:href="#Archivo-Regular-c8" transform="translate(741.3125 0)"/>
     </g>
    </g>
    <g id="text_15">
@@ -2627,7 +2662,7 @@ z
    </g>
    <g id="line2d_38">
     <g clip-path="url(#p05941c443c)">
-     <use xlink:href="#ma8d6907a54" x="279.72939" y="128.88" style="fill: #d8343a; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+     <use xlink:href="#ma8d6907a54" x="285.806148" y="128.88" style="fill: #d8343a; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="line2d_39">

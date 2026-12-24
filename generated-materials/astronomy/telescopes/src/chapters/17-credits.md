@@ -11,6 +11,9 @@ lede: The real data in this booklet are public. Here is where they came from and
 - **M51** ({@fig:twogains}, {@fig:ripples}, {@fig:hubble}, {@fig:stack}, {@fig:m51bands}). X-ray: Chandra X-ray Observatory, observation 13814, NASA/CXC. Ultraviolet: GALEX, NASA/JPL-Caltech. Visible and near infrared: Pan-STARRS1 Surveys, Institute for Astronomy, University of Hawaii, and partners. Infrared: WISE, NASA/JPL-Caltech/UCLA. Except in {@fig:m51bands} the galaxy serves as a test image: the blur, noise or flaw shown is simulated.
 - **A star seen by JWST** ({@fig:jwst}). NIRCam images of 2MASS J18022716+6043356 from programme 1536, taken on 8 July 2022. NASA, ESA, CSA, STScI, from the MAST archive.
 - **M87\*** ({@ch:m87}). Event Horizon Telescope Collaboration, *First M87 EHT Results: Calibrated Data*, release 2019-D01-01, 11 April 2017, low band, distributed under the Public Domain Dedication and License. The image, and any errors in it, are this booklet's and not the Collaboration's.
+- **Positions and brightness of the stars of the Plough** ({@fig:image}). "List of stars in Ursa Major", Wikipedia.
+
+Numbers from other sources in {@ch:rays}: refractive indices, *College Physics 2e*, OpenStax. What students expect of a half-covered lens: M. Risch, "Investigations about Science Misconceptions", 2010, table IX. The size of Newton's first mirror: "Newton's reflector", Wikipedia.
 
 Every other picture, including the star fields, spectra, turbulence and planets, is computed. The programs are in `src/code` and `src/figures`.
 
@@ -25,6 +28,12 @@ Every other picture, including the star fields, spectra, turbulence and planets,
 - M. Mayor and D. Queloz, "A Jupiter-mass companion to a solar-type star", 1995.
 - Event Horizon Telescope Collaboration, "First M87 Event Horizon Telescope Results", papers I–VI, 2019.
 - M. Tsang, R. Nair and X.-M. Lu, "Quantum theory of superresolution for two incoherent optical point sources", 2016.
+
+## Sources for facts in the first chapter
+
+- A. MacRobert, [The stellar magnitude system](https://www.skyandtelescope.com/astronomy-resources/the-stellar-magnitude-system), *Sky & Telescope*. The history of magnitudes.
+- Museo Galileo, [Galileo's objective lens](https://catalogue.museogalileo.it/object/GalileosObjectiveLens.html). Its width, and its use in 1609 and 1610.
+- M. Kalloniatis and C. Luu, [Temporal resolution](https://www.webvision.pitt.edu/book/part-viii-psychophysics-of-vision/temporal-resolution/), *Webvision*. How long the eye adds up light.
 
 ## Books to grow into
 

@@ -61,6 +61,18 @@ Every other picture, including the star fields, spectra, turbulence and planets,
 - Museo Galileo, [Galileo's objective lens](https://catalogue.museogalileo.it/object/GalileosObjectiveLens.html). Its width, and its use in 1609 and 1610.
 - M. Kalloniatis and C. Luu, [Temporal resolution](https://www.webvision.pitt.edu/book/part-viii-psychophysics-of-vision/temporal-resolution/), *Webvision*. How long the eye adds up light.
 
+## Sources for facts in the eighth chapter
+
+- G. Manasseh and others, [Retinal and post-retinal contributions to the quantum efficiency of the human eye](https://arxiv.org/abs/1208.1652). How many photons count towards seeing.
+- W. Keel, [Astronomical Photography](https://pages.astronomy.ua.edu/keel/techniques/photo.html), University of Alabama. What a photographic plate records.
+- [Characterization of the CSST Survey Camera CCDs](https://arxiv.org/abs/2609.19105). Measured efficiency, charge transfer and differences between pixels.
+- Teledyne e2v, data sheets of the [CCD231-C6](https://www.oir.caltech.edu/twiki_oir/pub/Palomar/WaSP/ScienceCcds/ccd231-C6_V2_Nov2014.pdf) and [CCD44-82](https://www.ing.iac.es/~eng/detectors/SDSU/hardware/Red+/CCD44-82datasheet.pdf). Dark current and how it depends on temperature, full wells, read noise.
+- D. Groom, [Cosmic rays and other nonsense in astronomical CCD imagers](https://www.astronomy.ohio-state.edu/MDM/OSMOS/CCD_CosmicRays_groom.pdf), and ESO, [EEV44-82 CCDs](https://eso.org/sci/facilities/develop/detectors/optdet/docs/reports/EEV-report.html). Particle hits.
+- J. Morrison and others, [JWST MIRI flight performance: Detector Effects and Data Reduction Algorithms](https://arxiv.org/abs/2308.16327). Infrared chips that are read without being emptied.
+- S. Tulloch and V. Dhillon, [On the use of electron-multiplying CCDs for astronomical spectroscopy](https://arxiv.org/abs/1009.3403).
+- B. A. Mazin and others, [ARCONS](https://arxiv.org/abs/1007.0752). A superconducting camera.
+- NOIRLab, [50 years of CCDs](https://noirlab.edu/public/blog/50-years-ccds), and [Large-format imaging systems based on solid-state detectors in optical astronomy](https://arxiv.org/abs/2412.10833). The early history.
+
 ## Books to grow into
 
 - *Observational Astrophysics*, P. Léna and others. The whole field at graduate level.

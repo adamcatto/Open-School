@@ -285,7 +285,9 @@ A: They are unresolved points. All the collected light still goes into one spot,
 
 We started with light spread over a wide opening and wanted each star in a point of its own. Equal time does it, and we found two things that provide equal time: a lens that is thicker in the middle, and a mirror in the shape of a paraboloid. Which one should you build a telescope from?
 
-Look at how each of them gets the times right. The mirror uses lengths only. The lens uses the refractive index $n$, the slowness of light in glass. We have treated $n$ as one number, and it is not. Blue light travels a little more slowly in glass than red light does. A lens whose times are equal for green light is therefore wrong for blue and for red, and a white star cannot come to a single point. {@ch:designs} shows what astronomers did about it, and why every large telescope today is built around a mirror.
+Look at how each of them gets the times right. The mirror uses lengths only. The lens uses the refractive index $n$, the slowness of light in glass. We have treated $n$ as one number, and it is not. Blue light travels a little more slowly in glass than red light does. A lens whose times are equal for green light is therefore wrong for blue and for red, and a white star cannot come to a single point.
+
+The mirror has troubles of its own. Its shape is perfect for a star straight ahead, but the sky is full of stars that are not. We have also treated it as if it weighed nothing, and as if the sky stood still. What becomes of the perfect shape in a real telescope? {@ch:designs} takes up these troubles one by one, and shows why every large telescope today is built around a mirror.
 
 ::: problems
 P: You use a magnifying glass with a focal length of 250 mm to throw a picture of the full Moon, half a degree wide, onto a sheet of paper. How large is it? You then stick a coin on the middle of the glass that covers a quarter of its area. What changes?

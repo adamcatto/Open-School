@@ -10,6 +10,8 @@ lede: Where the numbers came from, whose ideas these are, and where to go next.
 
 - **Muon pairs** ({@ch:evidence}). CMS Collaboration, muon pairs from the 2010 run of the Large Hadron Collider at 7 TeV, selected for education and published on the CERN Open Data Portal under CC0 (record 700, DOI 10.7483/OPENDATA.CMS.CB8H.MFFA). The analysis, and any errors in it, are this booklet's and not the Collaboration's.
 - **Masses, lifetimes, couplings and mixing of quarks.** Particle Data Group, *Review of Particle Physics*, 2026 edition.
+- **Alphas that came back** ({@ch:scale}). H. Geiger and E. Marsden, "On a Diffuse Reflection of the α-Particles", 1909, for 1 in 8,000 with platinum. The count for gold, 1 in 20,000, is quoted in Rutherford's paper of 1911, listed below.
+- **Hard knocks inside the proton** ({@ch:scale}). H. W. Kendall, "Deep Inelastic Scattering: Experiments on the Proton and the Observation of Scaling", Nobel lecture, 1990, and "Landmarks: Discovery of Particles inside the Proton", *Physics*, American Physical Society, 2014.
 - **Muons from the sky** ({@ch:spacetime}). Where they are made, and how many arrive: Particle Data Group, *Review of Particle Physics*, review of cosmic rays, 2022 edition.
 - **Muons in a ring** ({@ch:spacetime}). The stretch factor of 29.3 and the lifetime of 64.4 µs: B. L. Roberts for the Muon g−2 Collaboration, "Status of the Fermilab Muon (g−2) Experiment", 2010, and earlier reports of the experiment at Brookhaven.
 - **Light from moving pions** ({@ch:spacetime}). T. Alväger, F. J. M. Farley, J. Kjellman and I. Wallin, "Test of the second postulate of special relativity in the GeV region", 1964.

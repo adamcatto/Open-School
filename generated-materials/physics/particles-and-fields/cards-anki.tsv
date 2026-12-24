@@ -7,11 +7,22 @@ Roughly how large is a nucleus compared with its atom?	A few fm against about 10
 What are a proton and a neutron made of?	Quarks: up-up-down and up-down-down, held together by gluons.	particles-and-fields::scale
 What distinguishes the three families of matter particles?	Only their masses (and how they mix). Charges and forces are the same.	particles-and-fields::scale
 How much of the proton’s mass is the mass of its quarks?	About 1%: 9 of 938 MeV.	particles-and-fields::scale
-What experimental fact is special relativity built on?	Light in empty space has the same speed for every observer, however they move.	particles-and-fields::spacetime
+What experimental fact is special relativity built on, besides “nobody can feel a steady speed”?	Light in empty space has the same speed for every observer, however they move.	particles-and-fields::spacetime
+A lamp flies towards you at half the speed of light. How fast does its light pass you?	At c, the same as light from a lamp at rest.	particles-and-fields::spacetime
+An observer “sees” a moving clock run slow. Is this a delay of the light on its way to the eye?	No. It is what remains when each event is timed by a clock on the spot.	particles-and-fields::spacetime
 What is the stretch factor γ, and what does it do?	γ = 1/√(1 − v²/c²). Moving clocks run slow, and moving particles live longer, by this factor.	particles-and-fields::spacetime
+Why must a heartbeat slow down exactly as much as a light clock that travels with it?	Otherwise the two would drift apart, and the traveller could tell from inside that they were moving at a steady speed.	particles-and-fields::spacetime
+Seen by the muon, its own clock runs at the normal rate. Why does it reach the ground all the same?	The air rushes past it and is shorter by the factor γ, so there is less distance to cover.	particles-and-fields::spacetime
+Why can two observers each find that the other’s clock runs slow?	To compare distant clocks you need a common “now”, and they do not share one.	particles-and-fields::spacetime
+Which combination of the time t and distance x between two events is the same for everyone (c = 1)?	τ² = t² − x², the square of the proper time.	particles-and-fields::spacetime
+Why must forces be carried by fields and not act instantly at a distance?	“At the same instant” differs between observers, so influence can only pass from point to neighbouring point, at most at light speed.	particles-and-fields::spacetime
+Two twins part and meet again. Which one has aged more?	The one who never changed speed. The straight worldline has the longest proper time.	particles-and-fields::spacetime
+What is the energy of a thing of mass m at rest, and why did nobody notice it for so long?	E = mc². In daily life it does not change, so it drops out of every comparison.	particles-and-fields::spacetime
+Two equal lumps collide head on, stick and stop. Why is the new lump heavier than the two together?	Their kinetic energy is now inside a thing at rest, and energy at rest is mass.	particles-and-fields::spacetime
+What does “a Higgs boson has a mass of 125 GeV” tell you about making one?	The collision must have at least 125 GeV of energy to spare.	particles-and-fields::spacetime
 How are energy, momentum and mass related (c = 1)?	E² = p² + m². At rest E = m; with no mass, E = p and the speed is that of light.	particles-and-fields::spacetime
 What is the invariant mass of a group of particles, and why is it useful?	√((ΣE)² − (Σp)²). All observers agree on it, and it equals the mass of the parent that decayed into them.	particles-and-fields::spacetime
-Why must forces be carried by fields and not act instantly at a distance?	“At the same instant” differs between observers, so influence can only pass from point to neighbouring point, at most at light speed.	particles-and-fields::spacetime
+How can two photons without mass have an invariant mass of 125 GeV?	Mass belongs to the total. Their energies add up fully, but their momenta point in different directions and partly cancel.	particles-and-fields::spacetime
 What is the action of a path?	The sum over time of the Lagrangian, kinetic minus potential energy.	particles-and-fields::action
 Which path does a classical object take?	The one for which the action is stationary: small changes of the path do not change it.	particles-and-fields::action
 What do the Euler–Lagrange equations give for L = ½mẋ² − V(x)?	Newton’s law, mass times acceleration equals −dV/dx.	particles-and-fields::action

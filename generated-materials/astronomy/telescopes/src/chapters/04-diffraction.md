@@ -6,9 +6,9 @@ title: Why size sets sharpness
 lede: Light is a wave, so even a flawless telescope smears a star into a small disc. Its image is the Fourier transform of its aperture, squared.
 ---
 
-Suppose you have a telescope with nothing wrong with it. The mirror is a perfect paraboloid, no colour goes astray, and there is no air in the way. {@ch:rays} promised that such a mirror brings the light of a star to one point. Is the picture of the star then a point?
+Suppose you have a telescope with nothing wrong with it. The mirror is a perfect paraboloid, no colour goes astray, and there is no air in the way. Follow the rays, as in {@ch:designs}, and those of a star straight ahead all meet in one point, whatever the size of the mirror. Yet {@ch:why} said that the finest detail a telescope can show depends on its width. Which is right? Is the picture of the star a point?
 
-No. It is a small round disc with faint rings, and no polishing can make it smaller. The only cures are a **wider mirror** or a **shorter wavelength**. This chapter shows why, how large the disc is, and what it does to a picture of anything else. This limit is the reason why telescopes are built so large, and nearly every later chapter uses it.
+It is not. The rays leave something out: light is a wave. The picture is a small round disc with faint rings, and no polishing can make it smaller. The only cures are a **wider mirror** or a **shorter wavelength**. This chapter shows why, how large the disc is, and what it does to a picture of anything else. This limit is the reason why telescopes are built so large, and nearly every later chapter uses it.
 
 ## Just beside the focus
 

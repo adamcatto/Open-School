@@ -35,6 +35,9 @@ lede: Where the numbers came from, whose ideas these are, and where to go next.
 - **Energies to remove an electron** ({@ch:dirac}). NIST Atomic Spectra Database, as tabulated in the *Review of Particle Physics*, 2025 update.
 - **The positron's track** ({@ch:dirac}). C. D. Anderson, "The Positive Electron", 1933.
 - **Quarks against muons** ({@ch:dirac}). The ratio R from many experiments, as collected by the Particle Data Group for the *Review of Particle Physics*, file of August 2019. The averages in the figure are this booklet's.
+- **The strength of the strong force** ({@ch:colour}). M. Davier and others, "Update of the ALEPH non-strange spectral functions from hadronic τ decays", 2014. JADE Collaboration, S. Bethke and others, "Determination of the strong coupling α~S~ from hadronic event shapes and NNLO QCD predictions using JADE data", 2009. CMS Collaboration, a measurement from the masses of three jets at 7 TeV, 2015. The value at the Z and the colour charges of quarks and gluons: Particle Data Group, review of quantum chromodynamics, 2026.
+- **Where the colour tube snaps** ({@ch:colour}). G. S. Bali and others, "Observation of String Breaking in QCD", 2005.
+- **The mass of the proton, calculated** ({@ch:colour}). S. Dürr and others, "Ab-initio Determination of Light Hadron Masses", 2008. The share of 9%: Y.-B. Yang and others, "Proton Mass Decomposition from the QCD Energy Momentum Tensor", 2018.
 - **The state of the searches in {@ch:open}.** KATRIN (neutrino mass), Super-Kamiokande (proton decay), LUX-ZEPLIN (dark matter), JUNO (neutrinos) and DESI (dark energy), from their own papers.
 - **The electron's magnetism** ({@ch:loops}). The measurement: X. Fan, T. G. Myers, B. A. D. Sukra and G. Gabrielse, "Measurement of the Electron Magnetic Moment", 2023. The numbers behind the table of rounds: T. Aoyama, T. Kinoshita and M. Nio, "Revised and Improved Value of the QED Tenth-Order Electron Anomalous Magnetic Moment", 2018. The discovery: P. Kusch, "The Magnetic Moment of the Electron", Nobel lecture, 1955.
 - **The strength of electricity at high energy** ({@ch:loops}). OPAL Collaboration, "Measurement of the Running of the QED Coupling in Small-Angle Bhabha Scattering at LEP", 2006. TOPAZ Collaboration, "Measurement of the Electromagnetic Coupling at Large Momentum Transfer", 1997. The value at the mass of the Z is quoted by the L3 Collaboration, "Measurement of the Running of the Electromagnetic Coupling at Large Momentum-Transfer at LEP", 2005.
@@ -58,6 +61,9 @@ Everything else you see, from the scattered alphas to the cooling universe, is c
 - S. Weinberg, "A Model of Leptons", 1967. {@ch:higgs}.
 - D. J. Gross and F. Wilczek, "Ultraviolet Behavior of Non-Abelian Gauge Theories", 1973, and H. D. Politzer, "Reliable Perturbative Results for Strong Interactions?", 1973. {@ch:colour}.
 - K. G. Wilson, "Confinement of Quarks", 1974. {@ch:colour}.
+- D. J. Gross, "Twenty Five Years of Asymptotic Freedom", 1998. The argument in {@ch:colour} from the magnetism of the vacuum follows it.
+- J. Ellis, "The Discovery of the Gluon", 2014. The three jets of 1979, told by one of those who predicted them. {@ch:colour}.
+- N. Straumann, "On Pauli's invention of non-abelian Kaluza-Klein Theory in 1953", 2000. It holds Yang's memory of Pauli's question. {@ch:colour}.
 - CMS Collaboration, "Observation of a new boson at a mass of 125 GeV with the CMS experiment at the LHC", 2012. {@ch:evidence}.
 - J. Maldacena, "The symmetry and simplicity of the laws of physics and the Higgs boson", 2014. Gauge theory explained with countries, currencies and exchange rates. Free to read online.
 

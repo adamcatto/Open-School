@@ -17,6 +17,21 @@ Numbers from other sources in {@ch:rays}: refractive indices, *College Physics 2
 
 Every other picture, including the star fields, spectra, turbulence and planets, is computed. The programs are in `src/code` and `src/figures`.
 
+## Sources for facts in the eleventh chapter
+
+- Infrared Processing and Analysis Center, [Herschel discovers infrared light](https://www.ipac.caltech.edu/Outreach/Edu/Herschel/herschel_bio.html).
+- Chandra X-ray Center, [M51 in X-rays](https://chandra.cfa.harvard.edu/photo/2014/m51/), [the telescope system](https://www.chandra.harvard.edu/about/telescope_system.html) and [the mirrors in the Proposers' Observatory Guide](https://cxc.cfa.harvard.edu/proposer/POG/html/HRMA.html). Sizes, angles, areas and smoothness.
+- Green Bank Observatory, [Proposer's guide](https://www.gb.nrao.edu/scienceDocs/GBTpg.pdf). The beam of the 100 m telescope.
+- A. A. Penzias, [a look back at the paper of 1965](https://garfield.library.upenn.edu/classics1981/A1981LL57400001.pdf), 1981. The hiss from the sky, and the pigeons.
+- [The science performance of JWST](https://arxiv.org/abs/2207.05632) and [How dark the sky: the JWST backgrounds](https://arxiv.org/abs/2211.09890), and NASA, [Webb's sunshield](https://science.nasa.gov/mission/webb/webbs-sunshield).
+- Gemini Observatory, [Introduction to mid-infrared observing](https://www.gemini.edu/sciops/instruments/mid-ir-resources/mid-ir-observing). Chopping.
+- [Hans Wolter, a pioneer of applied optics](https://arxiv.org/abs/1610.00266).
+- [The Burst Alert Telescope on Swift](https://arxiv.org/abs/astro-ph/0507410). A coded mask in use.
+- [Fermi Gamma-ray Space Telescope](https://arxiv.org/abs/2210.12875), a review. How its detector works, and its area.
+- F. Aharonian and others, [Observations of the Crab Nebula with H.E.S.S.](https://arxiv.org/abs/astro-ph/0607333) The number of gamma rays above 1 TeV. Two reviews of [Cherenkov telescopes](https://arxiv.org/abs/0803.1609) and [their pictures of showers](https://arxiv.org/abs/0812.4198).
+- [IceCube quick facts](https://icecube.wisc.edu/about-us/facts), [LIGO facts](https://ligo.caltech.edu/page/facts), and [Multi-messenger observations of a binary neutron star merger](https://arxiv.org/abs/1710.05833).
+- The refractive index of gold for X-rays was computed with the Python package `periodictable`.
+
 ## Sources for facts in the fifth chapter
 
 - L. Allen and others, [*The Hubble Space Telescope Optical Systems Failure Report*](https://ntrs.nasa.gov/citations/19910003124), NASA, 1990. The null corrector, the rod and its cap, the tests that were put aside, and the size of the error.

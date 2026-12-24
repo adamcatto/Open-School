@@ -1,10 +1,12 @@
 name: Rebuild courses
-# After a merge, makes the pages, PDF and flashcards of each course whose text is newer than they are.
+# After a merge, makes the pages, PDF and flashcards of each course whose text is newer than they are,
+# and corrects the counts in the catalogue. In a pull request it builds the same way, to prove that it works, and commits nothing.
 # By hand it does the same for any branch: Actions, Rebuild courses, Run workflow, choose the branch.
 #
 # Building runs programs that contributors wrote. So the job that builds may only read, and gets no secret.
 # The job that may write runs nothing from the repository. It takes built files from the other job, and no others.
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
@@ -19,7 +21,7 @@ jobs:
     permissions:
       contents: read
     outputs:
-      topics: ${{ steps.old.outputs.topics }}
+      work: ${{ steps.old.outputs.work }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,11 +32,15 @@ jobs:
       - name: Find courses that are out of date
         id: old
         run: |
-          code=0; python policies/check.py --only BUILD-1 --json > "$RUNNER_TEMP/found.json" || code=$?
+          code=0; python policies/check.py --only BUILD-1 REPO-7 --json > "$RUNNER_TEMP/found.json" || code=$?
           if [ "$code" -gt 1 ]; then echo "The checker could not run."; exit 1; fi
-          topics=$(jq -r '.findings[].path' "$RUNNER_TEMP/found.json" | grep -oE '^generated-materials/[a-z0-9-]+/[a-z0-9-]+' | cut -d/ -f2- | sort -u | tr '\n' ' ' || true)
+          topics=$(jq -r '.findings[] | select(.rule == "BUILD-1") | .path' "$RUNNER_TEMP/found.json" | grep -oE '^generated-materials/[a-z0-9-]+/[a-z0-9-]+' | cut -d/ -f2- | sort -u | tr '\n' ' ' || true)
           echo "topics=$topics" >> "$GITHUB_OUTPUT"
+          # Counts that are behind are a warning. Other faults in the catalogue need a person.
+          counts=$(jq -r '.findings[] | select(.rule == "REPO-7" and .level == "should") | .message' "$RUNNER_TEMP/found.json")
+          if [ -n "$topics$counts" ]; then echo "work=yes" >> "$GITHUB_OUTPUT"; fi
           echo "Out of date: ${topics:-none}"
+          if [ -n "$counts" ]; then echo "$counts"; fi
       # These versions made the files that are in the repository now. Others can change every figure a little.
       - name: Install what the build needs
         if: steps.old.outputs.topics != ''
@@ -50,24 +56,25 @@ jobs:
           printf '#!/bin/sh\nexec "%s.real" --font-render-hinting=none "$@"\n' "$shell" > "$shell"
           chmod +x "$shell"
       - name: Build
-        if: steps.old.outputs.topics != ''
+        if: steps.old.outputs.work != ''
         env:
           TOPICS: ${{ steps.old.outputs.topics }}
         run: |
           for t in $TOPICS; do python .github/keep_results.py "$t"; python generated-materials/_kit/build.py "$t"; done
-          python policies/check.py --only BUILD-1 WEB-1 WEB-2 WEB-3
+          python policies/check.py --write-catalogue
+          python policies/check.py --strict --only BUILD-1 WEB-1 WEB-2 WEB-3
           git add -A generated-materials
           git diff --cached --stat
           git diff --cached --binary > "$RUNNER_TEMP/built.patch"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.old.outputs.topics != ''
+        if: steps.old.outputs.work != ''
         with:
           name: built
           path: ${{ runner.temp }}/built.patch
           retention-days: 1
   publish:
     needs: build
-    if: needs.build.outputs.topics != ''
+    if: github.event_name != 'pull_request' && needs.build.outputs.work != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -89,7 +96,12 @@ jobs:
           # Plain files that the build makes. A line that does not match is something else.
           built='^:[0-7]{6} (100644|000000) [0-9a-f]+ [0-9a-f]+ [AMD]'$'\t''generated-materials/[a-z0-9-]+/[a-z0-9-]+/(web/[A-Za-z0-9._/-]+|build\.lock\.json|cards-anki\.tsv|[a-z0-9-]+\.pdf)$'
           git diff --cached --raw --no-renames > "$RUNNER_TEMP/changes"
-          if grep -vE "$built" "$RUNNER_TEMP/changes"; then echo "::error::The build changed the files above, which it should not. Nothing was committed."; exit 1; fi
+          catalogue='^:100644 100644 [0-9a-f]+ [0-9a-f]+ M'$'\t''generated-materials/README\.md$'
+          # In the catalogue, only the counts may differ.
+          counts='s/[0-9]+ chapters, [0-9]+ figures \([0-9]+ interactive\), [0-9]+ Python programs, [0-9]+ recall cards, [0-9]+ problems/COUNTS/'
+          text() { git show "$1:generated-materials/README.md" | sed -E "$counts"; }
+          if [ "$(text HEAD)" != "$(text '')" ]; then echo "::error::The build changed more in the catalogue than the counts. Nothing was committed."; exit 1; fi
+          if grep -vE "$built|$catalogue" "$RUNNER_TEMP/changes"; then echo "::error::The build changed the files above, which it should not. Nothing was committed."; exit 1; fi
           git -c user.name="$NAME" -c user.email="$EMAIL" commit -q -m "Rebuild courses after a change to their text"
           if git push origin "HEAD:refs/heads/$BRANCH"; then exit 0; fi
           git fetch -q origin "refs/heads/$BRANCH"

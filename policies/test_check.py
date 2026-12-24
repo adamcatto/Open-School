@@ -128,6 +128,16 @@ class Checks(unittest.TestCase):
         s.write("policies/waivers.toml", f'[[waiver]]\nrule = "REPO-3"\npath = "{T}/src/a.aux"\nreason = "r"\napproved_by = "ann"\n')
         got = [f["path"] for f in s.failures() if f["rule"] in ("REPO-3", "POL-2")]; self.assertEqual(got, [f"{T}/src/b.aux"])
 
+    def test_what_the_action_brings_up_to_date_is_only_a_warning(self):
+        s = self.copy("behind"); s.edit(CH, "P: Again.", "P: And again.\nS: 3\nP: Again."); levels = lambda: {(f["rule"], f["level"]) for f in s.failures()}
+        self.assertEqual(levels(), {("BUILD-1", "should"), ("REPO-7", "should")})
+        run = lambda *a: subprocess.run([sys.executable, str(s.root / "policies/check.py"), *a], capture_output=True).returncode
+        self.assertEqual((run(), run("--strict")), (0, 1))
+        self.assertEqual(run("--write-catalogue"), 0); self.assertEqual(levels(), {("BUILD-1", "should")}); self.assertIn("3 problems | not yet", (s.root / G / "README.md").read_text(encoding="utf-8"))
+        s.edit(WEB, "up", "down"); self.assertIn(("BUILD-1", "must"), levels())         # a page edited by hand still fails, also when the text is newer
+        s.build(); self.assertEqual(levels(), set())
+        s.edit(f"{G}/README.md", "1 chapters, ", ""); self.assertEqual(levels(), {("REPO-7", "must")})   # no counts to correct
+
     def test_people_called_claude_or_devin_may_commit(self):
         s = self.copy("people"); s.commit("Add", "--author=Claude Monet <claude@example.org>"); s.commit("Add", "--author=Devin Booker <d@example.org>")
         self.assertNotIn("GIT-1", {f["rule"] for f in s.failures()})

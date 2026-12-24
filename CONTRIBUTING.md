@@ -31,7 +31,7 @@ The last line makes git run the fast checks before each commit. They need Python
 5. Check: `python3 policies/check.py`
 6. Open a pull request and fill in the form, with screenshots of what you changed (GIT-4). They are optional if you only edited existing text, without AI.
 
-If you cannot run the build, open the pull request anyway and say so. The check for BUILD-1 then fails, and after the merge the action [Rebuild courses](.github/workflows/rebuild.yml) builds the course.
+Commit the sources only, and leave out what the build made. Two pull requests that both contain a rebuilt course always conflict. The action [Rebuild courses](.github/workflows/rebuild.yml) builds the course in your pull request, to prove that it works, and builds it again and commits the result after the merge. So you can also contribute if you cannot run the build. The checks then warn that the pages are older than the text (BUILD-1) and that the counts in the catalogue are behind (REPO-7). Neither warning needs anything from you.
 
 ## Licence of what you contribute
 

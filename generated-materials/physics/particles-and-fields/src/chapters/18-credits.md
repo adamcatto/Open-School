@@ -30,6 +30,10 @@ lede: Where the numbers came from, whose ideas these are, and where to go next.
 - **Alphas counted at eleven angles** ({@ch:forces}). H. Geiger and E. Marsden, "The Laws of Deflexion of α Particles through Large Angles", 1913, the numbers for gold in Table II.
 - **Photon and W exchange compared** ({@ch:forces}). H1 and ZEUS Collaborations, "Combination of measurements of inclusive deep inelastic e±p scattering cross sections and QCD analysis of HERA data", 2015.
 - **Numbers for the running of the Higgs coupling.** G. Degrassi and others, "Higgs mass and vacuum stability in the Standard Model at NNLO", 2012.
+- **Weak events in which nothing changes** ({@ch:higgs}). CERN, "Forty years of neutral currents", 2013, and CERN's archive of bubble chamber pictures, on the search with Gargamelle in 1973.
+- **The first W bosons** ({@ch:higgs}). C.-E. Wulz, "Memories from the W Boson Discovery", 2023. The estimate of 78 and 89 GeV is also in P. Langacker, "Introduction to the Standard Model and Electroweak Physics", 2009.
+- **How deep a magnetic field gets into niobium** ({@ch:higgs}). R. M. L. McFadden and others, "Niobium's intrinsic coherence length and penetration depth revisited using low-energy muon spin spectroscopy and secondary-ion mass spectrometry", 2026. They find 29 nm and quote 39 nm as the usual value.
+- **Decays of the Higgs boson** ({@ch:higgs}). Particle Data Group, *Review of Particle Physics*, "Status of Higgs Boson Physics", 2026 edition.
 - **Silver atoms that split in two** ({@ch:dirac}). B. Friedrich and D. Herschbach, "Stern and Gerlach: How a Bad Cigar Helped Reorient Atomic Physics", *Physics Today*, 2003.
 - **Neutrons turned by 360°** ({@ch:dirac}). H. Rauch, A. Zeilinger, G. Badurek, A. Wilfing, W. Bauspiess and U. Bonse, "Verification of coherent spinor rotation of fermions", 1975.
 - **Energies to remove an electron** ({@ch:dirac}). NIST Atomic Spectra Database, as tabulated in the *Review of Particle Physics*, 2025 update.
@@ -56,6 +60,7 @@ Everything else you see, from the scattered alphas to the cooling universe, is c
 - Y. Aharonov and D. Bohm, "Significance of Electromagnetic Potentials in the Quantum Theory", 1959. {@ch:gauge}.
 - F. Englert and R. Brout, "Broken Symmetry and the Mass of Gauge Vector Mesons", 1964, and P. W. Higgs, "Broken Symmetries and the Masses of Gauge Bosons", 1964. {@ch:higgs}.
 - S. Weinberg, "A Model of Leptons", 1967. {@ch:higgs}.
+- M. Szleper, "The Higgs boson and the physics of WW scattering before and after Higgs discovery", 2014, for the limit of 1.2 TeV without a Higgs boson. {@ch:higgs}.
 - D. J. Gross and F. Wilczek, "Ultraviolet Behavior of Non-Abelian Gauge Theories", 1973, and H. D. Politzer, "Reliable Perturbative Results for Strong Interactions?", 1973. {@ch:colour}.
 - K. G. Wilson, "Confinement of Quarks", 1974. {@ch:colour}.
 - CMS Collaboration, "Observation of a new boson at a mass of 125 GeV with the CMS experiment at the LHC", 2012. {@ch:evidence}.

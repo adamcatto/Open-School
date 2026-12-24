@@ -10,6 +10,7 @@ lede: Where the numbers came from, whose ideas these are, and where to go next.
 
 - **Muon pairs** ({@ch:evidence}). CMS Collaboration, muon pairs from the 2010 run of the Large Hadron Collider at 7 TeV, selected for education and published on the CERN Open Data Portal under CC0 (record 700, DOI 10.7483/OPENDATA.CMS.CB8H.MFFA). The analysis, and any errors in it, are this booklet's and not the Collaboration's.
 - **Masses, lifetimes, couplings and mixing of quarks.** Particle Data Group, *Review of Particle Physics*, 2026 edition.
+- **Clocks at two heights** ({@ch:action}). C. W. Chou, D. B. Hume, T. Rosenband and D. J. Wineland, "Optical Clocks and Relativity", 2010, as described by the National Institute of Standards and Technology (NIST).
 - **Muons from the sky** ({@ch:spacetime}). Where they are made, and how many arrive: Particle Data Group, *Review of Particle Physics*, review of cosmic rays, 2022 edition.
 - **Muons in a ring** ({@ch:spacetime}). The stretch factor of 29.3 and the lifetime of 64.4 µs: B. L. Roberts for the Muon g−2 Collaboration, "Status of the Fermilab Muon (g−2) Experiment", 2010, and earlier reports of the experiment at Brookhaven.
 - **Light from moving pions** ({@ch:spacetime}). T. Alväger, F. J. M. Farley, J. Kjellman and I. Wallin, "Test of the second postulate of special relativity in the GeV region", 1964.
@@ -25,6 +26,8 @@ Everything else you see, from the scattered alphas to the cooling universe, is c
 
 - E. Rutherford, "The Scattering of α and β Particles by Matter and the Structure of the Atom", 1911. {@ch:scale}.
 - E. Noether, "Invariante Variationsprobleme", 1918. {@ch:action}.
+- N. Byers, "E. Noether's Discovery of the Deep Connection Between Symmetries and Conservation Laws", 1998. How the theorem came about. {@ch:action}.
+- J. Hanc, S. Tuleja and M. Hancova, "Symmetries and conservation laws: Consequences of Noether's theorem", 2004. The argument for momentum with a few points of a path instead of calculus. {@ch:action}.
 - P. A. M. Dirac, "The Quantum Theory of the Electron", 1928. {@ch:dirac}.
 - H. Yukawa, "On the Interaction of Elementary Particles", 1935. {@ch:forces}.
 - J. Schwinger, "On Quantum-Electrodynamics and the Magnetic Moment of the Electron", 1948. {@ch:loops}.

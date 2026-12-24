@@ -10,6 +10,11 @@ lede: Where the numbers came from, whose ideas these are, and where to go next.
 
 - **Muon pairs** ({@ch:evidence}). CMS Collaboration, muon pairs from the 2010 run of the Large Hadron Collider at 7 TeV, selected for education and published on the CERN Open Data Portal under CC0 (record 700, DOI 10.7483/OPENDATA.CMS.CB8H.MFFA). The analysis, and any errors in it, are this booklet's and not the Collaboration's.
 - **Masses, lifetimes, couplings and mixing of quarks.** Particle Data Group, *Review of Particle Physics*, 2026 edition.
+- **Electrons from spinning cobalt** ({@ch:sm}). C. S. Wu, E. Ambler, R. W. Hayward, D. D. Hoppes and R. P. Hudson, "Experimental Test of Parity Conservation in Beta Decay", 1957, as described by the National Institute of Standards and Technology (NIST).
+- **Pions that decay to electrons** ({@ch:sm}). Measured ratio: *Review of Particle Physics*, 2026. Prediction with photons included: V. Cirigliano and I. Rosell, "The Standard Model prediction for R(e/µ)", 2007.
+- **The width of the neutral pion** ({@ch:sm}). I. Larin and others (PrimEx-II), "Precision measurement of the neutral pion lifetime", 2020.
+- **Predictions against measurements, kinds of neutrino, and the neutrality of atoms** ({@ch:sm}). *Review of Particle Physics*, 2026: the review of the electroweak model, and the listings for neutrinos and the proton. Atoms: G. Bressi and others, 2011.
+- **The Sun's power and size** ({@ch:sm}). Nominal values of the International Astronomical Union, Resolution B3, 2015.
 - **Alphas that came back** ({@ch:scale}). H. Geiger and E. Marsden, "On a Diffuse Reflection of the α-Particles", 1909, for 1 in 8,000 with platinum. The count for gold, 1 in 20,000, is quoted in Rutherford's paper of 1911, listed below.
 - **Hard knocks inside the proton** ({@ch:scale}). H. W. Kendall, "Deep Inelastic Scattering: Experiments on the Proton and the Observation of Scaling", Nobel lecture, 1990, and "Landmarks: Discovery of Particles inside the Proton", *Physics*, American Physical Society, 2014.
 - **Clocks at two heights** ({@ch:action}). C. W. Chou, D. B. Hume, T. Rosenband and D. J. Wineland, "Optical Clocks and Relativity", 2010, as described by the National Institute of Standards and Technology (NIST).
@@ -50,6 +55,8 @@ Everything else you see, from the scattered alphas to the cooling universe, is c
 - P. A. M. Dirac, "The Quantum Theory of the Electron", 1928. {@ch:dirac}.
 - R. P. Feynman, "The Reason for Antiparticles", Dirac Memorial Lecture, 1986. {@ch:dirac}.
 - H. Yukawa, "On the Interaction of Elementary Particles", 1935. {@ch:forces}.
+- T. D. Lee and C. N. Yang, "Question of Parity Conservation in Weak Interactions", 1956. {@ch:sm}.
+- C. Campagnari and M. Franklin, "The Discovery of the Top Quark", 1997. Why it was expected. {@ch:sm}.
 - J. Schwinger, "On Quantum-Electrodynamics and the Magnetic Moment of the Electron", 1948. {@ch:loops}.
 - J. D. Jackson and L. B. Okun, "Historical roots of gauge invariance", 2001. How the idea went from length to phase. {@ch:gauge}.
 - C. N. Yang and R. L. Mills, "Conservation of Isotopic Spin and Isotopic Gauge Invariance", 1954. {@ch:gauge}.

@@ -199,6 +199,42 @@ W.probe = U => {
 }
 
 {
+const { W, pen, COL, P } = Lab;
+
+// Two balls (masses 1 and 2) joined by a spring. Break one symmetry at a time and see which total is lost
+W.symmetry = U => {
+  U.cols(1); const a = U.canvas('Two balls and a spring', 700, 170), b = U.canvas('Total momentum and total energy', 700, 330), END = 12, N = 2400, h = END / N, K = 3, LEN = 1.6; let run, t = 0, last = 0, hold = 0, go = true;
+  const stiff = (t, kind) => K * (kind === 'time' ? 1 + .12 * t : 1);
+  const rate = (t, [x, y, v, w], kind) => { const F = stiff(t, kind) * (y - x - LEN); return [v, w, F - (kind === 'place' ? 2 * x : 0), -F / 2]; };
+  const solve = () => {
+    const kind = U.v.kind; let s = [0, 2.4, .5, .1]; run = [];
+    for (let i = 0; i <= N; i++) {
+      const T = i * h, [x, y, v, w] = s; run.push([x, y, v + 2 * w, v * v / 2 + w * w + stiff(T, kind) * (y - x - LEN) ** 2 / 2 + (kind === 'place' ? x * x : 0)]);
+      const add = (k, f) => s.map((q, j) => q + f * k[j]), k1 = rate(T, s, kind), k2 = rate(T + h / 2, add(k1, h / 2), kind), k3 = rate(T + h / 2, add(k2, h / 2), kind), k4 = rate(T + h, add(k3, h), kind);
+      s = s.map((q, j) => q + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]));
+    }
+    t = 0; hold = 0;
+  };
+  U.choice('kind', [['none', 'Same everywhere, always'], ['place', 'Tie one ball to a wall'], ['time', 'Let the spring grow stiffer']], 'none', () => { solve(); U.update(); });
+  const pause = U.button('Pause', () => { go = !go; pause.textContent = go ? 'Pause' : 'Go on'; });
+  const spring = (g, x0, x1, y, c, w) => { const n = 14, p = [[x0, y]]; for (let i = 1; i < n; i++) p.push([x0 + (x1 - x0) * i / n, y + (i % 2 ? 11 : -11)]); p.push([x1, y]); P.line(g, p, c, w); };
+  solve();
+  U.loop(now => { const dt = Math.min(.05, (now - last) / 1000); last = now; if (!go) return; if (t < END) t = Math.min(END, t + dt * 1.5); else if ((hold += dt) > 1.8) { t = 0; hold = 0; } U.draw(); });
+  U.draw = () => {
+    const i = Math.min(N, Math.round(t / h)), [x, y] = run[i], X = q => 150 + q * 82, kind = U.v.kind; let g = pen(a);
+    if (kind === 'place') { P.line(g, [[24, 40], [24, 120]], COL.ink, 6); spring(g, 24, X(x), 80, COL.ink, 2.5); P.text(g, 'wall', 24, 150, COL.ink, 'center', 17); }
+    spring(g, X(x), X(y), 80, COL.mute, kind === 'time' ? 2 + t / 3 : 2); P.dot(g, X(x), 80, 15, COL.blue); P.dot(g, X(y), 80, 21, COL.blue); P.text(g, 'mass 1', X(x), 124, COL.mute, 'center', 17); P.text(g, 'mass 2', X(y), 130, COL.mute, 'center', 17);
+    g = pen(b); const wide = [2, 3].map(j => { let lo = 1e9, hi = -1e9; for (const r of run) { lo = Math.min(lo, r[j]); hi = Math.max(hi, r[j]); } return hi - lo; });
+    [['Total momentum', 2, 95, 25], ['Total energy', 3, 290, 40]].forEach(([name, j, base, scale], k) => {
+      const ok = wide[k] < 1e-3, c = ok ? COL.red : COL.blue, T = q => 30 + q / N * 640; P.line(g, [[30, base], [670, base]], COL.line, 1.5); const p = []; for (let q = 0; q <= i; q += 8) p.push([T(q), base - run[q][j] * scale]); p.push([T(i), base - run[i][j] * scale]);
+      P.line(g, p, c, 4); P.dot(g, T(i), base - run[i][j] * scale, 7, c); P.text(g, name + (ok ? ': level' : ': not level'), 30, [26, 184][k], COL.ink, 'left', 18); P.text(g, '0', 20, base + 6, COL.mute, 'center', 16);
+    });
+    U.read({ 'Total momentum': run[i][2].toFixed(2).replace('-', '−'), 'Total energy': run[i][3].toFixed(2), 'Special place': kind === 'place' ? 'the wall' : 'none', 'Special time': kind === 'time' ? 'each moment differs' : 'none' });
+  };
+};
+}
+
+{
 const { W, pen, COL, P, TAU, rng } = Lab;
 
 // Two equal light clocks, one at rest and one flying past (c = 1, one beat of the clock at rest = 1)
@@ -367,6 +403,125 @@ W.unify = U => {
 }
 
 {
+const { W, pen, COL, P, TAU } = Lab;
+
+// A field with a mass, shaken at one point. Below the mass it follows the source and fades. Above it, waves run off
+W.shake = U => {
+  U.cols(1); const c = U.canvas('The field along a line, 30 fm long. The source is in the middle', 760, 300), HC = 197.327; let ph = 0;
+  U.slider('E', 'Energy of the shaking', 0, 400, 5, 60, x => x + ' MeV'); U.slider('m', 'Mass of the field’s particle', 0, 300, 5, 140, x => x + ' MeV');
+  U.loop(() => { ph += U.v.E / 140 * .045; U.draw(); });
+  U.draw = () => {
+    const g = pen(c), { E, m } = U.v, off = E > m, k = Math.sqrt(Math.abs(E * E - m * m)) / HC, f = x => off ? Math.sin(k * Math.abs(x) - ph) : -Math.exp(-k * Math.abs(x)) * Math.cos(ph), p = [];
+    for (let i = 0; i <= 760; i += 2) p.push([i, 150 - 100 * f((i - 380) / 25.33)]);
+    P.line(g, [[0, 150], [760, 150]], COL.line, 1); P.line(g, [[380, 12], [380, 288]], COL.mute, 1.5, [5, 6]); P.line(g, p, COL.blue, 3); P.dot(g, 380, 150 - 100 * f(0), 8, COL.red); P.text(g, 'source', 392, 26, COL.red);
+    if (off) for (const s of [-1, 1]) P.arrow(g, 380 + s * 250, 272, s * 70, 0, COL.gold, 3, 14);
+    U.read({ 'The disturbance': off ? 'runs away as waves' : 'stays with the source', [off ? 'Wavelength' : 'Reach']: k < 1e-6 ? 'unlimited' : ((off ? TAU : 1) / k).toFixed(1) + ' fm', 'Real particles made': off ? 'yes' : 'none' });
+  };
+};
+
+// A wave that dies out, and the bump it makes. Rates are in units of the wave's own
+W.ring = U => {
+  const a = U.canvas('The wave of a particle that decays, against time'), b = U.canvas('Counts against energy, around the mass');
+  U.slider('T', 'Lifetime', 3, 40, .5, 10, x => (x / TAU).toFixed(1) + ' beats of the wave');
+  U.draw = () => {
+    const G = 1 / U.v.T; let g = pen(a), p = [], e = [], d = []; for (let i = 0; i <= 480; i++) { const t = i / 6, q = Math.exp(-G * t / 2), x = 16 + i; p.push([x, 256 - 200 * q * Math.cos(t)]); e.push([x, 256 - 200 * q]); d.push([x, 256 + 200 * q]); }
+    P.line(g, [[16, 256], [496, 256]], COL.line, 1); P.line(g, e, COL.mute, 1.5, [6, 6]); P.line(g, d, COL.mute, 1.5, [6, 6]); P.line(g, p, COL.blue, 2.5); P.text(g, 'time', 496, 500, COL.mute, 'right');
+    g = pen(b); const X = z => 256 + z * 480, Y = v => 450 - v * 380, q = []; for (let z = -.5; z <= .5; z += .002) q.push([X(z), Y(G * G / 4 / (z * z + G * G / 4))]);
+    P.line(g, [[16, 450], [496, 450]], COL.mute, 1.2); P.line(g, [[256, 40], [256, 450]], COL.line, 1); P.line(g, q, COL.red, 3.5); P.line(g, [[X(-G / 2), Y(.5)], [X(G / 2), Y(.5)]], COL.gold, 4); P.text(g, 'width Γ', X(G / 2) + 12, Y(.5) + 6, COL.gold); P.text(g, 'the mass', 256, 482, COL.mute, 'center'); P.text(g, 'energy', 496, 482, COL.mute, 'right');
+    U.read({ 'Lifetime τ': (U.v.T / TAU).toFixed(1) + ' beats', 'Width Γ': (G * 100).toFixed(1) + '% of the mass', 'τ times Γ': '1 (in units of ħ)' });
+  };
+};
+}
+
+{
+const { W, pen, COL, P, TAU } = Lab;
+
+// The electron's loop, added up as far as a cutoff. Put in any strength there, and see what comes out further away
+W.cutoff = U => {
+  U.cols(1); const c = U.canvas('1/α against the energy of the probe, with the electron’s loop only', 760, 400), me = Math.log10(.000511), s = 2 / (3 * Math.PI) * Math.LN10;
+  U.slider('L', 'Cutoff: the sum stops here', 2, 19, .5, 6, x => '10' + P.sup(x) + ' GeV'); U.slider('b', '1/α that you put in at the cutoff', 125, 137, .01, 130, x => x.toFixed(2));
+  U.button('Tune it to the measurement', () => { U.set_b(137.036 - s * (U.v.L - me)); U.update(); });
+  U.draw = () => {
+    const g = pen(c), { L, b } = U.v, at = x => b + s * (L - x), X = x => 64 + (x + 4.3) / 24 * 680, Y = v => 350 - (v - 123) * 17.5;
+    g.fillStyle = COL.line; g.globalAlpha = .45; g.fillRect(X(L), 14, 744 - X(L), 336); g.globalAlpha = 1; if (L < 15) P.text(g, 'not counted', 736, 338, COL.mute, 'right');
+    P.line(g, [[64, 14], [64, 350], [744, 350]], COL.mute, 1.2); for (const v of [125, 130, 135, 140]) P.text(g, v, 56, Y(v) + 5, COL.mute, 'right'); for (const x of [-3, 1, 5, 9, 13, 17]) P.text(g, x === 1 ? '10' : '10' + P.sup(x), X(x), 376, COL.mute, 'center'); P.text(g, 'GeV', 744, 376, COL.mute, 'right');
+    P.line(g, [[X(1), 14], [X(1), 350]], COL.line, 1.5, [5, 6]); P.line(g, [[X(-4.3), Y(at(me))], [X(me), Y(at(me))], [X(L), Y(b)]], COL.gold, 3.5);
+    P.ring(g, X(me), Y(137.036), 11, COL.ink, 2.5); P.text(g, 'measured at rest', X(me) + 18, Y(137.036) + (at(me) > 137 ? 24 : -12), COL.ink); P.dot(g, X(1), Y(at(1)), 6, COL.blue); P.dot(g, X(L), Y(b), 8, COL.violet); P.text(g, 'put in', X(L) - 12, Y(b) + 22, COL.violet, 'right');
+    const hit = Math.abs(at(me) - 137.036) < .02; U.read({ 'Comes out at rest': at(me).toFixed(2) + (hit ? ': as measured' : ', measured 137.04'), 'At 10 GeV': at(1).toFixed(2), 'So this theory': hit ? 'fits, and its value at 10 GeV is a prediction' : 'is ruled out' });
+  };
+};
+
+// A charged particle with spin on a circle in a magnetic field, seen from above. The spin turns 1 + a times per lap (slow particle)
+W.spinrace = U => {
+  const c = U.canvas('A slow electron circles in a magnetic field'), d = U.canvas('The spin as seen by the electron, which always looks ahead'); let n = 0, t0 = 0;
+  U.slider('a', 'g', 0, .1, .00001, .05, x => (2 + 2 * x).toFixed(5)); U.slider('s', 'Laps each second', .1, 2, .1, .4, x => x.toFixed(1)); U.on = k => { if (k === 'a') n = 0; };
+  const set = a => { U.set_a(a); n = 0; U.update(); }; U.button('Dirac: g = 2', () => set(0)); U.button('Real electron', () => set(.00116)); U.button('Start again', () => { n = 0; U.update(); });
+  U.loop(t => { if (t0) n += Math.min(.1, (t - t0) / 1000) * U.v.s; t0 = t; U.draw(); });
+  U.draw = () => {
+    const { a } = U.v, h = TAU * n, q = h * (1 + a), x = 256 + 170 * Math.sin(h), y = 256 + 170 * Math.cos(h); let g = pen(c); P.ring(g, 256, 256, 170, COL.line, 2);
+    P.arrow(g, x, y, 78 * Math.cos(h), -78 * Math.sin(h), COL.mute, 2.5, 12); P.arrow(g, x, y, 62 * Math.cos(q), -62 * Math.sin(q), COL.gold, 5, 16); P.dot(g, x, y, 9, COL.blue); P.text(g, 'spin', 256, 246, COL.gold, 'center'); P.text(g, 'direction of flight', 256, 272, COL.mute, 'center');
+    g = pen(d); P.ring(g, 256, 256, 170, COL.line, 2); P.arrow(g, 256, 256, 0, -200, COL.mute, 2, 12); P.text(g, 'ahead', 268, 50, COL.mute); const e = TAU * a * n; for (let i = Math.max(1, Math.floor(n) - 60); i <= n; i++) P.dot(g, 256 - 170 * Math.sin(TAU * a * i), 256 - 170 * Math.cos(TAU * a * i), 4, COL.gold);
+    P.arrow(g, 256, 256, -150 * Math.sin(e), -150 * Math.cos(e), COL.gold, 5, 18); P.text(g, 'one dot for each lap', 256, 470, COL.mute, 'center');
+    U.read({ 'Laps': n.toFixed(1), 'The spin has gained': (a * n * 360).toFixed(1) + '°', 'A whole turn takes': a ? (1 / a).toFixed(a < .01 ? 0 : 1) + ' laps' : 'for ever' });
+  };
+};
+}
+
+{
+const { W, pen, COL, P, TAU, rng } = Lab;
+
+// An atom prepared "up" meets a second magnet, tilted by q. The amplitude for "up" along it is cos(q/2)
+W.tilt = U => {
+  const a = U.canvas('The two magnets. Dashed: “up” for the first. Blue: “up” for the second'), b = U.canvas('The two amplitudes at the second magnet'); let r = rng(3), n = 0, up = 0;
+  U.slider('q', 'Tilt of the second magnet', 0, 720, 5, 60, x => x + '°'); U.button('Send 100 atoms', () => { const p = Math.cos(U.v.q * TAU / 720) ** 2; for (let i = 0; i < 100; i++) if (r() < p) up++; n += 100; U.draw(); });
+  U.on = () => { n = up = 0; };
+  U.draw = () => {
+    const q = U.v.q * TAU / 360, x = Math.cos(q / 2), y = Math.sin(q / 2), c = x < -.004 ? COL.red : COL.gold, R = 185; let g = pen(a);
+    P.ring(g, 256, 256, R, COL.line, 2); P.line(g, [[256, 256], [256, 256 - R]], COL.mute, 2.5, [7, 6]); P.arrow(g, 256, 256, R * Math.sin(q), -R * Math.cos(q), COL.blue, 6, 24); P.text(g, 'first “up”', 256, 46, COL.mute, 'center');
+    g = pen(b); P.ring(g, 256, 256, R, COL.line, 2); P.line(g, [[40, 256], [472, 256]], COL.mute, 1.2); P.line(g, [[256, 40], [256, 472]], COL.mute, 1.2); P.text(g, 'up along the second', 266, 52, COL.mute); P.text(g, 'down', 472, 244, COL.mute, 'right');
+    const X = 256 + R * y, Y = 256 - R * x; P.line(g, [[256, Y], [X, Y], [X, 256]], COL.mute, 1.8, [4, 5]); P.arrow(g, 256, 256, R * y, -R * x, c, 6, 24); P.text(g, `arrow turned by ${U.v.q / 2}°`, 256, 496, c, 'center');
+    const f = z => (Math.abs(z) < .005 ? 0 : z).toFixed(2).replace('-', '−'); U.read({ 'Amplitude for up': f(x), 'Its square': (100 * x * x).toFixed(0) + '%', 'Atoms that went up': n ? `${up} of ${n}` : 'send some' });
+  };
+};
+
+// Particles in a box in their lowest state. Level n costs n^2 / width^2, and holds two electrons or any number of bosons
+W.fill = U => {
+  U.cols(1); const c = U.canvas('Waves between two walls, each at its energy', 760, 440);
+  U.slider('N', 'Particles', 1, 10, 1, 6); U.slider('L', 'Width of the box', .8, 1.4, .05, 1, x => (100 * x).toFixed(0) + '%'); U.choice('kind', [['e', 'Electrons'], ['b', 'Bosons']], 'e');
+  U.draw = () => {
+    const g = pen(c), { N, L, kind } = U.v, w = 330 * L, x0 = 380 - w / 2, x1 = 380 + w / 2, Y = e => 415 - e * 9.6, el = kind === 'e'; let sum = 0;
+    for (let n = 1; n <= 5; n++) { const e = n * n / L / L, p = []; for (let i = 0; i <= 100; i++) p.push([x0 + w * i / 100, Y(e) - 13 * Math.sin(n * Math.PI * i / 100)]); P.line(g, [[x0, Y(e)], [x1, Y(e)]], COL.line, 1.5); P.line(g, p, COL.mute, 1.3); P.text(g, e.toFixed(1), x1 + 14, Y(e) + 5, COL.mute); }
+    P.line(g, [[x0, 8], [x0, 425]], COL.ink, 3); P.line(g, [[x1, 8], [x1, 425]], COL.ink, 3); P.text(g, 'energy', x1 + 60, 24, COL.mute);
+    for (let i = 0; i < N; i++) { const n = el ? (i >> 1) + 1 : 1, e = n * n / L / L; sum += e; if (el) { const s = i % 2 ? 1 : -1; P.arrow(g, 380 + s * 14, Y(e) + s * 12, 0, -s * 24, COL.blue, 4, 11); } else P.dot(g, 380 + (i - (N - 1) / 2) * 22, Y(e), 8, COL.gold); }
+    U.read({ 'Total energy': sum.toFixed(1), 'Per particle': (sum / N).toFixed(1), 'The same number of bosons': (N / L / L).toFixed(1) });
+  };
+};
+}
+
+{
+const { W, pen, COL, P } = Lab;
+
+// Nine masses on a row with fixed ends. Below, the same motion told as nine waves, each a spring of its own.
+W.rowwaves = U => {
+  U.cols(1); const a = U.canvas('The row. Click or tap to pluck a mass', 760, 250, 'draw'), b = U.canvas('The same motion as nine waves. Bar: energy in the wave. Dot: how far the wave is swung', 760, 270);
+  const N = 9, KAP = 1, dt = .02, LAM = 3; let y = new Float64Array(N), v = new Float64Array(N);
+  U.slider('m', 'Tie to the ground', 0, 1, .01, .15, x => x.toFixed(2)); U.slider('n', 'Number of half-waves', 1, 9, 1, 3);
+  const S = (n, j) => Math.sqrt(2 / (N + 1)) * Math.sin(Math.PI * n * j / (N + 1)), w2 = n => U.v.m + 4 * KAP * Math.sin(Math.PI * n / 2 / (N + 1)) ** 2;
+  const pluck = j => { y.fill(0); v.fill(0); y[j] = 1; U.update(); };
+  U.button('Pluck one mass', () => pluck(2)); U.button('Start with a single wave', () => { v.fill(0); for (let j = 0; j < N; j++) y[j] = S(U.v.n, j + 1) * 1.6; U.update(); });
+  U.choice('kind', [['plain', 'Plain springs'], ['stiff', 'A tie that stiffens']], 'plain');
+  const X = j => 40 + j * 68; a.onpointerdown = e => pluck(Math.max(0, Math.min(N - 1, Math.round((P.at(a, e)[0] - 40) / 68) - 1))); pluck(2);
+  const push = h => { const l = U.v.kind === 'stiff' ? LAM : 0; for (let j = 0; j < N; j++) v[j] += h * (KAP * ((y[j - 1] || 0) + (y[j + 1] || 0) - 2 * y[j]) - U.v.m * y[j] - l * y[j] ** 3); };
+  U.loop(() => { for (let i = 0; i < 4; i++) { push(dt / 2); for (let j = 0; j < N; j++) y[j] += dt * v[j]; push(dt / 2); } U.draw(); });
+  U.draw = () => {
+    let g = pen(a); P.line(g, [[X(0), 125], [X(10), 125]], COL.line, 1.5); const pts = [[X(0), 125], ...Array.from(y, (h, j) => [X(j + 1), 125 - h * 100]), [X(10), 125]]; for (const [x, h] of pts.slice(1, -1)) P.line(g, [[x, 125], [x, h]], COL.line, 2); P.line(g, pts, COL.mute, 1.5); pts.slice(1, -1).forEach(([x, h]) => P.dot(g, x, h, 11, COL.blue)); for (const q of [0, 10]) P.dot(g, X(q), 125, 5, COL.mute);
+    g = pen(b); const E = []; for (let n = 1; n <= N; n++) { let q = 0, p = 0; for (let j = 0; j < N; j++) { q += S(n, j + 1) * y[j]; p += S(n, j + 1) * v[j]; } const e = (p * p + w2(n) * q * q) / 2, x = 60 + (n - 1) * 80; E.push(e); const h = Math.min(205, e * 330); g.fillStyle = COL.blue; g.fillRect(x - 26, 235 - h, 22, h); P.line(g, [[x + 16, 40], [x + 16, 230]], COL.line, 2); P.dot(g, x + 16, 135 - Math.max(-95, Math.min(95, q * 75)), 8, COL.gold); P.text(g, n, x - 5, 260, COL.mute, 'center'); }
+    P.line(g, [[24, 235], [740, 235]], COL.mute, 1); const top = E.indexOf(Math.max(...E)); U.read({ 'Most energy is in': `wave ${top + 1}`, 'Its share': (100 * E[top] / E.reduce((s, e) => s + e, 0)).toFixed(0) + '%', 'Its frequency': Math.sqrt(w2(top + 1)).toFixed(2) });
+  };
+};
+}
+
+{
 const { W, pen, COL, P, TAU } = Lab, wrap = a => a - TAU * Math.round(a / TAU);
 
 // Arrows on a grid, a connection on the links. Ax[j][i] joins (i, j) to (i + 1, j)
@@ -428,6 +583,36 @@ W.quench = U => {
     if (cold) { for (let j = 8; j < n; j += 16) for (let i = 8; i < n; i += 16) { const k = j * n + i, x = 13 * u[k], y = 13 * v[k]; P.arrow(g, i * s - x, j * s - y, 2 * x, 2 * y, 'rgba(255,255,255,.8)', 1.8, 8); } for (const [i, j, w] of knots) { P.dot(g, i * s, j * s, 6, '#000'); P.ring(g, i * s, j * s, 6, '#fff', 2); if (w) P.dot(g, i * s, j * s, 2.5, '#fff'); } }
     g = pen(b); const X = x => 60 + Math.log10(Math.max(x, 3) / 3) / 2.7 * 435, Y = y => 440 - Math.log10(Math.max(y, .8) / .8) / 3 * 400; for (const y of [1, 10, 100]) { P.line(g, [[60, Y(y)], [500, Y(y)]], COL.line, 1); P.text(g, y, 52, Y(y) + 6, COL.mute, 'right'); } for (const x of [10, 100, 1000]) P.text(g, x, X(x), 470, COL.mute, 'center'); P.text(g, 'time', 280, 496, COL.mute, 'center'); P.line(g, log.map(([x, y]) => [X(x), Y(y)]), COL.violet, 3);
     U.read({ 'Time': t.toFixed(0), 'Temperature': t < U.v.tau / 2 ? 'hot: the field is about zero' : t < U.v.tau ? 'falling off the hill' : 'cold', 'Knots (ring), opposite knots (dot in ring)': cold ? knots.filter(k => !k[2]).length + ' and ' + knots.filter(k => k[2]).length : 'not yet' });
+  };
+};
+}
+
+{
+const { W, pen, COL, P, TAU } = Lab;
+
+// Arrows of an electron at rest along a line on which the energy falls steadily. After a time t, arrow i has turned by slope * t * i
+W.push = U => {
+  U.cols(1); const c = U.canvas('The electron’s arrows along a line, and below them their shadow, a wave', 760, 300), n = 15;
+  U.slider('E', 'Slope of the voltage', 0, 3, .5, 1, x => x.toFixed(1)); U.slider('t', 'Time', 0, 10, 1, 4);
+  U.draw = () => {
+    const g = pen(c), w = 6 * U.v.E * U.v.t, X = i => 44 + i * 48; P.line(g, [[30, 220], [730, 220]], COL.line, 1);
+    for (let i = 0; i < n; i++) { const a = w * i * TAU / 360, x = 19 * Math.sin(a), y = -19 * Math.cos(a); P.ring(g, X(i), 90, 21, COL.line, 1.5); P.arrow(g, X(i) - x, 90 - y, 2 * x, 2 * y, COL.blue, 3.4, 12); }
+    const p = []; for (let q = 0; q <= 700; q += 2) p.push([30 + q, 220 - 38 * Math.cos(w * (q - 14) / 48 * TAU / 360)]); P.line(g, p, COL.gold, 3);
+    U.read({ 'Turn from one arrow to the next': w.toFixed(0) + '°', 'Wavelength, in steps': w ? (360 / w).toFixed(1) : 'endless', 'Momentum': w.toFixed(0) });
+  };
+};
+
+// Aharonov-Bohm: the flux inside the coil turns the arrow of one way against the other
+W.coil = U => {
+  const a = U.canvas('The two ways and the coil'), b = U.canvas('Stripes on the screen'); U.slider('F', 'Field inside the coil', 0, 2, .05, 0, x => x.toFixed(2)); U.choice('at', [['in', 'Coil between the ways'], ['out', 'Coil beside them']], 'in');
+  U.draw = () => {
+    const F = U.v.F, d = U.v.at === 'in' ? F : 0; let g = pen(a); const way = s => { const p = []; for (let i = 0; i <= 60; i++) { const t = i / 60; p.push([256 + s * 330 * t * (1 - t), 470 - 420 * t]); } return p; };
+    P.line(g, way(-1), COL.blue, 4); P.line(g, way(1), COL.blue, 4); P.dot(g, 256, 470, 8, COL.ink); P.text(g, 'source', 272, 482, COL.mute); P.line(g, [[60, 50], [452, 50]], COL.ink, 5); P.text(g, 'screen', 60, 36, COL.mute);
+    const x = U.v.at === 'in' ? 256 : 430; g.globalAlpha = .12 + .4 * F; P.dot(g, x, 262, 38, COL.gold); g.globalAlpha = 1; P.ring(g, x, 262, 38, COL.gold, 4); P.text(g, 'coil', x, 328, COL.gold, 'center');
+    g = pen(b); const H = 1.1, I = u => { const z = Math.PI * H * u, s = z ? Math.sin(z) / z : 1; return s * s * Math.cos(Math.PI * (5 * u - d)) ** 2; }, X = u => 256 + 226 * u, line = [];
+    for (let q = -226; q <= 226; q += 2) { g.globalAlpha = I(q / 226); g.fillStyle = COL.blue; g.fillRect(256 + q, 60, 2.4, 110); line.push([256 + q, 440 - 200 * I(q / 226)]); } g.globalAlpha = 1;
+    P.line(g, [[30, 440], [482, 440]], COL.line, 1.5); P.line(g, line, COL.blue, 3); P.line(g, [[256, 50], [256, 450]], COL.red, 1.5, [6, 6]); P.text(g, 'straight ahead', 256, 474, COL.red, 'center'); P.text(g, 'where electrons land', 30, 46, COL.mute); P.text(g, 'how many', 30, 226, COL.mute);
+    U.read({ 'One arrow turned against the other by': (360 * d).toFixed(0) + '°', 'Stripes moved by': d.toFixed(2) + ' of a stripe', 'Field met by the electrons': 'none' });
   };
 };
 }

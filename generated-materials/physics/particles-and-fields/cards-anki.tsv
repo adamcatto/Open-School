@@ -31,11 +31,17 @@ How are energy, momentum and mass related (c = 1)?	E² = p² + m². At rest E = 
 What is the invariant mass of a group of particles, and why is it useful?	√((ΣE)² − (Σp)²). All observers agree on it, and it equals the mass of the parent that decayed into them.	particles-and-fields::spacetime
 How can two photons without mass have an invariant mass of 125 GeV?	Mass belongs to the total. Their energies add up fully, but their momenta point in different directions and partly cancel.	particles-and-fields::spacetime
 What is the action of a path?	The sum over time of the Lagrangian, kinetic minus potential energy.	particles-and-fields::action
+In the action of a thrown ball, what raises the score and what lowers it?	Speed raises it and height lowers it. The real path is the best bargain between the two.	particles-and-fields::action
+Which two things are held fixed when you compare histories?	The start and the end: the same two places at the same two moments.	particles-and-fields::action
 Which path does a classical object take?	The one for which the action is stationary: small changes of the path do not change it.	particles-and-fields::action
+Why say “stationary” and not “least”?	The action has to be level at the real path. That happens at the bottom of a valley, but also on a mountain pass.	particles-and-fields::action
+A whole path has stationary action. What does that say about each small piece of it?	Each piece is stationary between its own ends. This turns the rule for the whole flight into a rule for each moment.	particles-and-fields::action
+What takes the place of the force in the action?	The way the potential energy changes from place to place. It bends the path away from a straight line.	particles-and-fields::action
 What do the Euler–Lagrange equations give for L = ½mẋ² − V(x)?	Newton’s law, mass times acceleration equals −dV/dx.	particles-and-fields::action
 What does Noether’s theorem say?	Each continuous symmetry of the action gives a quantity that is conserved.	particles-and-fields::action
 Which symmetries give momentum, energy and angular momentum?	Sameness of the laws under shifts in space, shifts in time, and rotations.	particles-and-fields::action
-How do you make sure that a law is the same for all observers?	Build its Lagrangian only from quantities on which all observers agree.	particles-and-fields::action
+A ball in the air slows down on its way up. Why is its momentum not conserved?	For the ball alone, the place matters: potential energy depends on height. Shift the Earth along with it, and the total momentum is conserved.	particles-and-fields::action
+How do you make sure that a law is the same for all observers?	Build its action only from quantities on which all observers agree.	particles-and-fields::action
 Electrons go through two slits one at a time. What does each one leave on the screen, and what do thousands leave?	Each leaves one dot, at an unpredictable place. Thousands together draw stripes.	particles-and-fields::quantum
 Why can ordinary probabilities not explain the dark stripes?	They are never negative, so a second way to arrive could only make arrival more likely. At a dark stripe it makes it less likely.	particles-and-fields::quantum
 What are the three rules of quantum mechanics?	Each way something can happen has an arrow (amplitude). Add the arrows of ways that nothing can tell apart. The probability is the squared length of the sum.	particles-and-fields::quantum
@@ -56,39 +62,105 @@ Why can a quantum spring not have zero energy?	The mass would have to be exactly
 What does going to imaginary time do to the path integral?	The spinning arrow exp(iS/ħ) becomes a positive weight exp(−S_E/ħ), so paths can be sampled at random by computer.	particles-and-fields::quantum
 Why does a long imaginary time single out the lowest energy?	Each state shrinks as exp(−Eτ/ħ), so higher energies die out faster and the lowest one is left.	particles-and-fields::quantum
 What is a field?	A quantity with a value at every point of space, which changes in time and passes influence from point to neighbouring point.	particles-and-fields::fields
-In the row of springs, what is the mass of the particle?	The strength of the spring that ties the field to zero. It sets the lowest frequency, ω = m.	particles-and-fields::fields
+In a row of springs, when do the neighbours pull on a mass?	When it is out of line with them, that is, where the row is bent. They pull it towards their average height.	particles-and-fields::fields
+How do we know that the electromagnetic field is more than a list of numbers?	A radio wave carries energy across empty space, after it has left one antenna and before it reaches the next.	particles-and-fields::fields
+In the row of springs, what is the mass of the particle?	The effect of the tie to zero. A tie of stiffness m² makes the whole row bob at the frequency m, the lowest there is.	particles-and-fields::fields
 Which equation links frequency and wave number of a free field, and what does it become with E = ħω, p = ħk?	ω² = k² + m², which is E² = p² + m².	particles-and-fields::fields
+What is rest energy, in the picture of a field?	The frequency of a wave with k = 0, where the whole field swings without going anywhere, times ħ.	particles-and-fields::fields
+Why does a pluck keep its shape in a massless field but not in one with mass?	Without mass all waves travel at the speed of light. With mass, long waves are slower than short ones.	particles-and-fields::fields
+Why can the motion of a whole row of masses be treated as separate springs?	Any motion is a sum of waves, and each wave swings at its own frequency without giving energy to the others.	particles-and-fields::fields
 What is a particle, in quantum field theory?	One step of energy ħω in one wave of a field, carrying momentum ħk.	particles-and-fields::fields
+A wave holds two lumps instead of one. Why is that two particles, and not one heavier or faster one?	Energy and momentum both double, which is what two particles of the same mass, moving side by side, have.	particles-and-fields::fields
 Why are all electrons exactly alike?	They are excitations of one and the same field.	particles-and-fields::fields
+What is the least energy that makes a new particle, and why?	mc², because no wave of a field with mass m swings more slowly than at k = 0.	particles-and-fields::fields
+Why is a visible ripple on a row of springs not a picture of one particle?	It contains a great many lumps, and no definite number of them. A state with exactly one lump has no definite height.	particles-and-fields::fields
 What is the vacuum?	The lowest energy state of all fields. No particles, but every wave of the field still has its zero-point jitter.	particles-and-fields::fields
+Does the jitter of the vacuum mean that things flicker in and out as time goes by?	No. The vacuum does not change with time. Only the result of measuring the field is uncertain.	particles-and-fields::fields
+What happens to the vacuum energy if you include waves half as long?	It grows 16 times: 8 times as many waves, with twice the frequency. Without a shortest wave it has no limit.	particles-and-fields::fields
+Two sources sit in the same field. What makes the force between them?	The energy of the field depends on their distance. The force is the slope of that energy.	particles-and-fields::forces
+In the row of springs, how does the dent change from step to step, away from the source?	It shrinks by the same factor at each step. The stronger the tie (the mass), the faster it shrinks.	particles-and-fields::forces
+Like sources of a one-number field attract. Why do like electric charges repel?	The part of the electromagnetic field that makes the force between resting charges enters the action with the opposite sign.	particles-and-fields::forces
 What sets the reach of a force?	The mass of its carrier: reach = ħ/(mc). Massless carriers give unlimited reach, with a 1/r potential.	particles-and-fields::forces
-Why is the weak force weak at low energy?	Its carriers are heavy (80 and 91 GeV), so its reach is only about 0.002 fm.	particles-and-fields::forces
+Where does the 1/r in the field of a massless carrier come from?	From geometry. The influence spreads over spheres whose area grows as r², so the slope of the field falls as 1/r² and the field as 1/r.	particles-and-fields::forces
+How did Yukawa predict a new particle from the size of the nuclear force’s reach?	A reach of about 2 fm needs a carrier of about ħc/(2 fm) ≈ 100 MeV. The pion, found in 1947, has 140 MeV.	particles-and-fields::forces
+When does a field give a strong answer to a source that shakes it?	When the energy and momentum fed in are close to those of a real particle: q² = E² − p² near m².	particles-and-fields::forces
+You shake a field at a point. What is the least energy that sends off particles?	The mass of the field’s particle (mc²). Below that, the disturbance stays near the source.	particles-and-fields::forces
+What is a virtual particle?	A disturbance of a field between two sources, with q² ≠ m². It never appears in a detector.	particles-and-fields::forces
 In a Feynman diagram, what factors do a corner and an internal line stand for?	A corner: the coupling strength. An internal line: 1/(q² − m²), the propagator.	particles-and-fields::forces
-What is a virtual particle?	A disturbance of a field between two corners of a diagram, with q² ≠ m². It never appears in a detector.	particles-and-fields::forces
+Why can one kind of drawing describe both attraction and repulsion?	The sign comes from the product of the charges at the two corners.	particles-and-fields::forces
+Alphas scatter off a heavy nucleus by exchanging a photon. Why does the count fall as 1/sin⁴(θ/2)?	The arrow goes as 1/q², with q = 2p sin(θ/2), and the chance is the square of the arrow.	particles-and-fields::forces
 Why does perturbation theory work so well for electricity?	Each further photon costs a factor of about α = 1/137.	particles-and-fields::forces
+When does it fail?	When the coupling is close to 1, as for quarks bound in a proton. Then complicated drawings count as much as simple ones.	particles-and-fields::forces
 What is a cross-section?	The effective target area of a particle for a given reaction. Rate = beam intensity × cross-section.	particles-and-fields::forces
+Why is the weak force weak at low energy?	Its carriers are heavy (80 and 91 GeV), so the propagator is only 1/m² and the reach only about 0.002 fm. Its coupling is larger than that of electricity.	particles-and-fields::forces
+What happens to the weak force at energies near 100 GeV?	q² is as large as the mass squared of the W, the handicap is gone, and it is about as strong as electricity.	particles-and-fields::forces
+Why does the rate of a reaction shoot up at a certain energy?	The energy matches the mass of a particle that can be made, so the propagator is largest there. The bump is called a resonance.	particles-and-fields::forces
 How is the lifetime of a very short-lived particle measured?	From the width of its peak: τ = ħ/Γ.	particles-and-fields::forces
+What did Stern and Gerlach see when they sent silver atoms past an uneven magnet?	Two separate spots instead of a smear. Along any direction, spin ½ has only two answers.	particles-and-fields::dirac
+An atom is prepared “up”. What is its amplitude for “up” along an axis tilted by θ?	cos(θ/2). The chance is its square.	particles-and-fields::dirac
+Why does the amplitude turn by half the angle?	Up and down are 180° apart in space, but as answers they exclude each other, so their amplitudes are only 90° apart.	particles-and-fields::dirac
 What happens to the amplitude of a spin-½ particle after a turn of 360°?	It changes sign. It takes 720° to come back.	particles-and-fields::dirac
+How can the minus sign from a full turn be seen, if chances are squares?	Let the particle take two ways and turn it on one of them only. The two amplitudes then cancel. It was done with neutrons in 1975.	particles-and-fields::dirac
 What spins do matter particles, force carriers and the Higgs boson have?	½, 1 and 0.	particles-and-fields::dirac
+Why must swapping two identical particles multiply the amplitude by +1 or −1?	Swapping twice brings everything back, so the factor times itself is 1.	particles-and-fields::dirac
 Why can two fermions not be in the same state?	Swapping them changes the sign of the amplitude; for equal states it would equal minus itself, so it is zero.	particles-and-fields::dirac
+What decides whether a particle is a boson or a fermion?	Its spin. Whole spin: boson. Half spin: fermion.	particles-and-fields::dirac
+Six electrons sit in a box whose waves have the energies 1, 4 and 9. What is the lowest total energy?	Two in each wave: 2 × (1 + 4 + 9) = 28. Bosons would have 6.	particles-and-fields::dirac
+Why is it so easy to pull one electron off a lithium atom?	The lowest wave is full with two electrons, so the third sits further out.	particles-and-fields::dirac
 What was Dirac looking for, and what did he find besides?	An equation linear in energy and momentum whose square gives E² = p² + m². It came with spin ½ and antimatter.	particles-and-fields::dirac
+Why can the factors α and β in E = αp + βm not be ordinary numbers?	The mixed terms must cancel, αβ = −βα, while α² = β² = 1. Only things whose order matters, such as matrices, can do that.	particles-and-fields::dirac
+How many components does the electron field have, and why?	Four. Three directions and the mass need four matrices that cancel in pairs, and the smallest are 4 × 4.	particles-and-fields::dirac
+What did Dirac’s equation contain that he did not want?	For every solution with energy E, one with −E.	particles-and-fields::dirac
+How does quantum field theory read the solutions with negative energy?	As the part of the field that puts in an antiparticle with positive energy, instead of taking out a particle.	particles-and-fields::dirac
 Why must every particle have an antiparticle?	Quantum particles leak outside the light cone, where the time order depends on the observer. A particle going from A to B for one is an opposite charge going from B to A for another.	particles-and-fields::dirac
+How did Anderson know that his track was not an electron flying the other way?	The track was bent more strongly on one side of a lead plate. The particle loses energy in the lead, so that side came later, and this gave the direction.	particles-and-fields::dirac
 What does “left-handed” mean for a particle, and when do all observers agree on it?	Its spin points against its direction of flight. All agree only if it is massless, because then it cannot be overtaken.	particles-and-fields::dirac
 What does a mass term do to the left- and right-handed parts of a matter field?	It joins them: it turns left-handed into right-handed and back.	particles-and-fields::dirac
+Why does the weak force make the electron’s mass a problem?	It acts only on the left-handed field, so left and right have different weak charges, and a term that turns one into the other is forbidden.	particles-and-fields::dirac
+At high energy, an electron and a positron make a muon pair. How does the count depend on the angle to the beam?	As 1 + cos²θ: twice as many along the beam as at right angles.	particles-and-fields::dirac
+What would the same plot look like for a pair of particles with spin 0?	Like sin²θ: none along the beam, most at right angles.	particles-and-fields::dirac
+How does the cross-section for making a muon pair change when the total energy is doubled?	It falls to a quarter, as 1/s. The corners give α², and an area can only come from 1/energy².	particles-and-fields::dirac
 How do we know that quarks come in three colours, from e⁺e⁻ collisions?	The rate into quarks, compared with muons, is three times the sum of the squared quark charges.	particles-and-fields::dirac
+How does the Δ⁺⁺ hint at colour?	It has three up quarks in the same wave with the same spin. The exclusion principle forbids that unless they differ in something else.	particles-and-fields::dirac
+Why does a loop in a drawing call for a sum over all momenta?	The momentum running round the loop is not fixed by the particles outside.	particles-and-fields::loops
+Why does the sum for a loop have no limit?	Each doubling of the momentum k brings 16 times as many values, each worth 16 times less. So every doubling adds the same amount.	particles-and-fields::loops
+How does a sum grow if every doubling of the cutoff adds the same amount?	Like a logarithm.	particles-and-fields::loops
+What is a cutoff?	The energy at which you stop the sum over a loop, because you do not know the laws beyond it.	particles-and-fields::loops
 What is renormalisation?	Writing predictions in terms of measured quantities, so that the unknown physics at very small distances drops out.	particles-and-fields::loops
-How does the strength of electricity change with energy, and why?	It grows (1/137 at rest, about 1/128 at the Z mass). Virtual pairs screen the charge, and at high energy you probe inside the screen.	particles-and-fields::loops
+Two people use different cutoffs in the theory of electrons and photons. What must differ between them, and what must agree?	The bare strength (and bare mass) that they put in differs. All predictions for measurable things agree.	particles-and-fields::loops
+How does the strength of electricity change with energy, and why?	It grows (1/137 at rest, about 1/129 at the Z mass). Virtual pairs hide the charge, and at high energy you probe inside them.	particles-and-fields::loops
+Why does the strength of electricity look constant in atoms?	Atoms are much larger than ħ/mc = 386 fm, the size of the largest electron–positron pairs. So all the pairs already hide the charge, and distance makes no difference.	particles-and-fields::loops
 How does the strong coupling change with energy?	It falls: about 0.31 at 1.8 GeV, 0.118 at the Z mass, 0.09 at 1 TeV.	particles-and-fields::loops
+An electron with g = 2 circles in a magnetic field, its spin along its flight. What happens to the spin?	It keeps pointing along the flight. If g is larger, the spin gains the share (g − 2)/2 of a turn in each lap.	particles-and-fields::loops
 What did Schwinger’s one-loop calculation give for (g − 2)/2?	α/2π = 0.00116, the same for electron and muon.	particles-and-fields::loops
+Why does the loop for the electron’s magnetism need no cutoff?	Beyond the electron’s mass, each doubling of the momentum adds only a quarter of what the one before added. So the sum has a limit.	particles-and-fields::loops
+Why is the muon’s magnetism a better place than the electron’s to look for heavy new particles?	The effect of a particle of mass M goes as (m/M)², and the muon is 207 times as heavy as the electron.	particles-and-fields::loops
+In a row of magnets, neighbours agree with the chance 0.9. You keep every second magnet. What is the new chance?	0.9² + 0.1² = 0.82. The law has the same form, with another number.	particles-and-fields::loops
 What does the renormalisation group do?	It blurs out small-scale detail step by step and follows how the numbers in the laws change.	particles-and-fields::loops
+What do “relevant” and “irrelevant” mean for a number in the laws?	Relevant: its effect grows as you zoom out to larger distances (lower energies). Irrelevant: it fades.	particles-and-fields::loops
 How strongly does a term with units of energy^d in the Lagrangian act at energy E, far below its scale Λ?	As (E/Λ)^(d−4). For d &gt; 4 it fades at low energy.	particles-and-fields::loops
 What is an effective field theory?	A theory that is valid up to some energy and absorbs what lies beyond in a few measured numbers.	particles-and-fields::loops
-What is the difference between a global and a local (gauge) phase symmetry?	Global: all arrows turn by the same angle. Local: by a different angle at each point and time.	particles-and-fields::gauge
-What does the field A do in gauge theory?	It records how the zeros of phase at neighbouring points relate, so that arrows at different places can be compared.	particles-and-fields::gauge
-Write the covariant derivative of a field with charge q.	D_μψ = (∂_μ − iqA_μ)ψ.	particles-and-fields::gauge
-How is the field strength F related to the potential A, geometrically?	F is the turn an arrow gets when carried round a small loop, per charge and area. It does not depend on the choice of zeros.	particles-and-fields::gauge
-Why must the photon be massless?	A mass term A_μA^μ changes under a gauge change, so it is forbidden.	particles-and-fields::gauge
-What does the Aharonov–Bohm effect show?	Electrons are affected by a magnetic field that they never touch, through the phase around a loop that encloses it.	particles-and-fields::gauge
+Two arrows meet at an angle of 60°. Both are then turned by a further 40°. What happens to the length of their sum?	Nothing. The length depends only on the angle between them.	particles-and-fields::gauge
+Which conserved quantity belongs to the freedom to turn all arrows by the same angle?	Electric charge.	particles-and-fields::gauge
+What is the difference between a global and a local (gauge) change of phase?	Global: all arrows turn by the same angle. Local: each point and moment has an angle of its own.	particles-and-fields::gauge
+Why does a local change of the zeros seem to give an electron momentum?	Momentum is how fast the arrow turns from point to point. If neighbours count from different zeros, the difference of their angles is changed.	particles-and-fields::gauge
+What does the field A do in a gauge theory?	It records how the zeros of phase at neighbouring points are turned against each other, so that arrows at different places can be compared.	particles-and-fields::gauge
+Two neighbouring arrows read 30° and 100°, and the link between them says 50°. How far does the arrow truly turn on this step?	100° − 30° − 50° = 20°.	particles-and-fields::gauge
+Write the covariant derivative of a field with charge q, and say what each term does.	D_μψ = (∂_μ − iqA_μ)ψ. The first compares neighbouring arrows, the second takes off the angle on the link.	particles-and-fields::gauge
+The zeros are reset by α(x). What happens to the links?	Each changes by the difference of the resets at its two ends: A_μ → A_μ + ∂_μα/q.	particles-and-fields::gauge
+What is a voltage, in terms of the electron’s arrow?	An angle on the links in time. It makes the arrow at that place turn faster or slower, by qΦ/ħ.	particles-and-fields::gauge
+How does a voltage that changes from place to place make a force?	The arrows turn at different rates, so the turn from point to point grows steadily. That is momentum, growing with time.	particles-and-fields::gauge
+Why does a magnetic field bend the path of a charge?	Neighbouring ways collect different angles. This tilts the crests of the wave, and a wave moves at right angles to its crests.	particles-and-fields::gauge
+Why does the angle round a closed loop not depend on the choice of zeros?	The zero of each corner enters twice, at the end of one link and at the start of the next, with opposite signs.	particles-and-fields::gauge
+How is the field strength F related to the potential A, geometrically?	F is the angle that an arrow collects round a small square, for each unit of charge and area.	particles-and-fields::gauge
+How many components has the electromagnetic field, and why?	Six, one for each pair of the four directions: three squares in space (magnetic) and three with a side in time (electric).	particles-and-fields::gauge
+What is the angle collected round a large loop?	The sum of the angles round all small squares inside it, which is the charge times the flux.	particles-and-fields::gauge
+Why must the photon be massless?	A mass would be a tie that pulls each link towards the angle zero, a term with A². But a reset of the zeros changes that angle without changing anything real.	particles-and-fields::gauge
+Where does the corner between electron and photon come from, in gauge theory?	From the covariant derivative: D contains qAψ, so the electron’s Lagrangian has a term with ψ̄, A and ψ.	particles-and-fields::gauge
+Why are there no magnetic charges in this theory?	The magnetic field is a turn round a square. Over the six faces of a cube the turns cancel, since each edge is walked once in each direction.	particles-and-fields::gauge
+What does the Aharonov–Bohm effect show?	Electrons are affected by a magnetic field that they never touch, through the angle round a loop that encloses it.	particles-and-fields::gauge
+The flux in the coil is raised until the stripes have moved by exactly one stripe. How does the pattern differ from the one without flux?	Not at all. An arrow that has turned once round points the same way again.	particles-and-fields::gauge
+Why did Tonomura’s group use a ring magnet covered with a superconductor?	So that no field could leak out and push the electrons on their way.	particles-and-fields::gauge
 What is new in a gauge theory where the order of turns matters?	The carriers carry the charge themselves, so they interact with each other.	particles-and-fields::colour
 How many gluons are there, and why?	Eight: the number of independent small turns in SU(3), the 3×3 matrices with U†U = 1 and determinant 1.	particles-and-fields::colour
 What combinations of quarks are found as free particles?	Only white (colourless) ones: quark–antiquark, three quarks, and rarer combinations.	particles-and-fields::colour

@@ -657,8 +657,8 @@ z
      </g>
     </g>
     <g id="text_7">
-     <!-- sharpness (Strehl) of each 10 ms frame -->
-     <g style="fill: #17181c" transform="translate(15.032891 145.542) scale(0.09 -0.09)">
+     <!-- sharpness (Strehl ratio) of each frame -->
+     <g style="fill: #17181c" transform="translate(18.245469 145.542) scale(0.09 -0.09)">
       <defs>
        <path id="Archivo-Regular-6d" d="M 1619 -77 
 Q 1274 -77 1011 -6 
@@ -1017,19 +1017,17 @@ L 1005 0
 L 442 0 
 z
 " transform="scale(0.015625)"/>
-       <path id="Archivo-Regular-c8" d="M 685 4704 
-Q 1235 4109 1523 3369 
-Q 1811 2630 1811 1843 
-Q 1811 1062 1523 320 
-Q 1235 -422 685 -1011 
-L 320 -1011 
-Q 582 -621 793 -153 
-Q 1005 314 1129 822 
-Q 1254 1331 1254 1843 
-Q 1254 2362 1129 2870 
-Q 1005 3379 793 3846 
-Q 582 4314 320 4704 
-L 685 4704 
+       <path id="Archivo-Regular-53" d="M 442 4000 
+L 442 4627 
+L 1005 4627 
+L 1005 4000 
+L 442 4000 
+z
+M 442 0 
+L 442 3366 
+L 1005 3366 
+L 1005 0 
+L 442 0 
 z
 " transform="scale(0.015625)"/>
        <path id="Archivo-Regular-61" d="M 1824 -77 
@@ -1061,6 +1059,21 @@ L 838 1613
 Q 838 1197 947 925 
 Q 1056 653 1277 525 
 Q 1498 397 1824 397 
+z
+" transform="scale(0.015625)"/>
+       <path id="Archivo-Regular-c8" d="M 685 4704 
+Q 1235 4109 1523 3369 
+Q 1811 2630 1811 1843 
+Q 1811 1062 1523 320 
+Q 1235 -422 685 -1011 
+L 320 -1011 
+Q 582 -621 793 -153 
+Q 1005 314 1129 822 
+Q 1254 1331 1254 1843 
+Q 1254 2362 1129 2870 
+Q 1005 3379 793 3846 
+Q 582 4314 320 4704 
+L 685 4704 
 z
 " transform="scale(0.015625)"/>
        <path id="Archivo-Regular-50" d="M 576 0 
@@ -1178,27 +1191,27 @@ z
       <use xlink:href="#Archivo-Regular-4b" transform="translate(650.40625 0)"/>
       <use xlink:href="#Archivo-Regular-52" transform="translate(705.203125 0)"/>
       <use xlink:href="#Archivo-Regular-5d" transform="translate(761.5 0)"/>
-      <use xlink:href="#Archivo-Regular-c8" transform="translate(784 0)"/>
-      <use xlink:href="#Archivo-Regular-de" transform="translate(819.5 0)"/>
-      <use xlink:href="#Archivo-Regular-61" transform="translate(840.40625 0)"/>
-      <use xlink:href="#Archivo-Regular-50" transform="translate(897.40625 0)"/>
-      <use xlink:href="#Archivo-Regular-de" transform="translate(925.40625 0)"/>
-      <use xlink:href="#Archivo-Regular-4b" transform="translate(946.3125 0)"/>
-      <use xlink:href="#Archivo-Regular-3e" transform="translate(1001.109375 0)"/>
-      <use xlink:href="#Archivo-Regular-47" transform="translate(1055.609375 0)"/>
-      <use xlink:href="#Archivo-Regular-52" transform="translate(1107.515625 0)"/>
-      <use xlink:href="#Archivo-Regular-de" transform="translate(1163.8125 0)"/>
-      <use xlink:href="#Archivo-Regular-88" transform="translate(1184.71875 0)"/>
-      <use xlink:href="#Archivo-Regular-87" transform="translate(1236.8125 0)"/>
-      <use xlink:href="#Archivo-Regular-de" transform="translate(1294.109375 0)"/>
-      <use xlink:href="#Archivo-Regular-5e" transform="translate(1315.015625 0)"/>
-      <use xlink:href="#Archivo-Regular-6d" transform="translate(1401.015625 0)"/>
-      <use xlink:href="#Archivo-Regular-de" transform="translate(1452.015625 0)"/>
-      <use xlink:href="#Archivo-Regular-50" transform="translate(1472.921875 0)"/>
-      <use xlink:href="#Archivo-Regular-6c" transform="translate(1500.921875 0)"/>
-      <use xlink:href="#Archivo-Regular-3e" transform="translate(1533.125 0)"/>
-      <use xlink:href="#Archivo-Regular-5e" transform="translate(1587.625 0)"/>
-      <use xlink:href="#Archivo-Regular-4b" transform="translate(1673.625 0)"/>
+      <use xlink:href="#Archivo-Regular-de" transform="translate(784 0)"/>
+      <use xlink:href="#Archivo-Regular-6c" transform="translate(804.90625 0)"/>
+      <use xlink:href="#Archivo-Regular-3e" transform="translate(837.109375 0)"/>
+      <use xlink:href="#Archivo-Regular-6f" transform="translate(891.609375 0)"/>
+      <use xlink:href="#Archivo-Regular-53" transform="translate(921.3125 0)"/>
+      <use xlink:href="#Archivo-Regular-61" transform="translate(943.8125 0)"/>
+      <use xlink:href="#Archivo-Regular-c8" transform="translate(1000.8125 0)"/>
+      <use xlink:href="#Archivo-Regular-de" transform="translate(1036.3125 0)"/>
+      <use xlink:href="#Archivo-Regular-61" transform="translate(1057.21875 0)"/>
+      <use xlink:href="#Archivo-Regular-50" transform="translate(1114.21875 0)"/>
+      <use xlink:href="#Archivo-Regular-de" transform="translate(1142.21875 0)"/>
+      <use xlink:href="#Archivo-Regular-4b" transform="translate(1163.125 0)"/>
+      <use xlink:href="#Archivo-Regular-3e" transform="translate(1217.921875 0)"/>
+      <use xlink:href="#Archivo-Regular-47" transform="translate(1272.421875 0)"/>
+      <use xlink:href="#Archivo-Regular-52" transform="translate(1324.328125 0)"/>
+      <use xlink:href="#Archivo-Regular-de" transform="translate(1380.625 0)"/>
+      <use xlink:href="#Archivo-Regular-50" transform="translate(1401.53125 0)"/>
+      <use xlink:href="#Archivo-Regular-6c" transform="translate(1429.53125 0)"/>
+      <use xlink:href="#Archivo-Regular-3e" transform="translate(1461.734375 0)"/>
+      <use xlink:href="#Archivo-Regular-5e" transform="translate(1516.234375 0)"/>
+      <use xlink:href="#Archivo-Regular-4b" transform="translate(1602.234375 0)"/>
      </g>
     </g>
    </g>

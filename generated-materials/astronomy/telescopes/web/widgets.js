@@ -113,10 +113,43 @@ W.conic = U => {
     U.read({ 'rms blur': rms < .005 ? '0.00″' : rms.toFixed(2) + '″', 'Compared with 1″ of seeing': rms < 1 ? 'hidden' : 'visible' });
   };
 };
+// Two mirrors: bend the first away from a paraboloid, let the second make up for it
+W.twomirror = U => {
+  U.cols(1); const c = U.canvas('One star at three places in the picture: in the centre, 5 and 10 arcminutes off the axis', 1100, 420);
+  const f1 = 16, F = 64, s0 = 3.4, sep = f1 - s0, R2 = 2 * s0 * 4 / 3, match = K => { const x = K + 1; return -2.77776 + 11.175 * x + .3379 * x * x; }; // the K of the second mirror that keeps the centre sharp
+  U.slider('K', 'Main mirror K', -1.1, -.9, .001, -1, x => x.toFixed(3).replace('-', '−'));
+  U.choice('m', [[1, 'Second mirror makes up for it'], [0, 'Second mirror stays as it was']], 1);
+  U.button('Main mirror a paraboloid', () => { U.set_K(-1); U.update(); }); U.button('Ritchey–Chrétien', () => { U.set_K(-1.034); U.update(); });
+  const hit = (p, d, z0, R, K) => { const w = p[2] - z0, a = d[0] ** 2 + d[1] ** 2 + (1 + K) * d[2] ** 2, b = p[0] * d[0] + p[1] * d[1] - R * d[2] + (1 + K) * w * d[2], q = p[0] ** 2 + p[1] ** 2 - 2 * R * w + (1 + K) * w * w, h = -(b + (b > 0 ? 1 : -1) * Math.sqrt(b * b - a * q)), t2 = q / h, t1 = Math.abs(a) > 1e-15 ? h / a : 1e9, t = Math.abs(w + t1 * d[2]) < Math.abs(w + t2 * d[2]) ? t1 : t2;
+    const g = p.map((v, i) => v + t * d[i]); let n = [g[0], g[1], (1 + K) * (g[2] - z0) - R]; const l = Math.hypot(...n); n = n.map(v => v / l); const k = d[0] * n[0] + d[1] * n[1] + d[2] * n[2]; return [g, d.map((v, i) => v - 2 * k * n[i])]; };
+  const spot = (K1, K2, th) => { const t = th / 206265, A = [], S = []; for (let i = 0; i < 16; i++) for (let j = 0; j < 40; j++) { const r = 4 * Math.sqrt(.09 + .91 * (i + .5) / 16), a = j / 40 * Lab.TAU; let [p, d] = hit([r * Math.cos(a), r * Math.sin(a), 6], [Math.sin(t), 0, -Math.cos(t)], 0, 2 * f1, K1); [p, d] = hit(p, d, sep, R2, K2); const u = d[0] / d[2], v = d[1] / d[2]; A.push([p[0] - u * p[2], p[1] - v * p[2]]); S.push([u, v]); }
+    const mid = L => { const m = [0, 1].map(k => L.reduce((s, q) => s + q[k], 0) / L.length); return L.map(q => [q[0] - m[0], q[1] - m[1]]); }, a = mid(A), s = mid(S); let x = 0, y = 0; a.forEach((q, i) => { x += q[0] * s[i][0] + q[1] * s[i][1]; y += s[i][0] ** 2 + s[i][1] ** 2; }); // each star at its own best focus
+    return a.map((q, i) => [q[0] - s[i][0] * x / y, q[1] - s[i][1] * x / y].map(v => v / F * 206265)); };
+  U.draw = () => {
+    const K1 = U.v.K, K2 = match(U.v.m ? K1 : -1), P = [0, 300, 600].map(t => spot(K1, K2, t)), rms = P.map(p => Math.sqrt(p.reduce((s, q) => s + q[0] ** 2 + q[1] ** 2, 0) / p.length)), g = pen(c), need = Math.max(...P.flat().map(q => Math.hypot(...q)));
+    const e = [1.2, 2.5, 5, 10, 20].find(v => v > need) || 40; P.forEach((p, i) => { const x = 190 + i * 360, y = 190; g.strokeStyle = COL.line; g.lineWidth = 2; g.strokeRect(x - 170, y - 170, 340, 340); g.fillStyle = COL.gold; for (const q of p) g.fillRect(x + q[0] / e * 170 - 1.5, y - q[1] / e * 170 - 1.5, 3, 3); const r = .35 / e * 170; g.strokeStyle = COL.red; g.beginPath(); g.arc(x - 162 + r, y + 162 - r, r, 0, 7); g.stroke(); g.fillStyle = COL.mute; g.fillText(['in the centre', '5′ off the axis', '10′ off the axis'][i], x - 165, y + 210); });
+    g.fillText(`box ${2 * e}″`, 990, 400);
+    U.read({ 'Second mirror K': K2.toFixed(2).replace('-', '−'), 'Blur in the centre': rms[0].toFixed(2) + '″ rms', 'at 5′': rms[1].toFixed(2) + '″', 'at 10′': rms[2].toFixed(2) + '″' });
+  };
+};
 const N = 256;
 const hex = (x, y) => { const P = .406, q = P / 2 * .96; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { if (Math.max(Math.abs(a), Math.abs(b), Math.abs(a + b)) > 2 || (!a && !b)) continue; const u = x - P * .866 * b, v = y - P * (a + b / 2); if (Math.abs(v) < q && Math.abs(u * .866 + v / 2) < q && Math.abs(u * .866 - v / 2) < q) return 1; } return 0; };
 const SH = { disc: (x, y, r) => r <= 1, obstructed: (x, y, r) => r <= 1 && r > .33 && Math.abs(x) > .025 && Math.abs(y) > .025, jwst: hex, square: (x, y) => Math.abs(x) < .8 && Math.abs(y) < .8, triangle: (x, y) => y > -.5 && y < 1 - 1.732 * Math.abs(x), two: (x, y) => Math.hypot(Math.abs(x) - .75, y) < .2, golay: (x, y) => [[0, .8], [-.75, -.35], [.75, -.35], [.3, .1]].some(([a, b]) => Math.hypot(x - a, y - b) < .17) };
 const fill = f => { const A = new Float64Array(N * N), R = N / 8; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = (i - N / 2) / R, y = (j - N / 2) / R; if (Math.abs(x) <= 1.2 && Math.abs(y) <= 1.2 && f(x, y, Math.hypot(x, y))) A[j * N + i] = 1; } return A; };
+// The chain of arrows from strips of a mirror, square or round
+W.chain = U => {
+  const K = 24, a = U.canvas('The mirror in 24 strips, and the arrow of each'), b = U.canvas('The arrows joined up: red is the sum'), c = U.canvas('Brightness across the image of a star'); U.cols(3);
+  const area = x => x * Math.sqrt(Math.max(0, 1 - x * x)) + Math.asin(x), ks = Array.from({ length: K }, (_, k) => k);
+  const wt = { square: ks.map(() => 1 / K), round: ks.map(k => (area(2 * (k + 1) / K - 1) - area(2 * k / K - 1)) / Math.PI) };
+  const chain = (w, q) => { let x = 0, y = 0; return [[0, 0], ...w.map((v, k) => { const p = Lab.TAU * q * (k + .5) / K; return [x += v * Math.cos(p), y += v * Math.sin(p)]; })]; }, len = z => Math.hypot(...z[K]);
+  U.slider('q', 'Angle from the centre of the image', 0, 3, .01, .5, x => x.toFixed(2) + ' λ/D'); U.choice('m', [['square', 'Square mirror'], ['round', 'Round mirror']], 'square');
+  const arr = (g, x0, y0, x1, y1, h) => { const t = Math.atan2(y1 - y0, x1 - x0); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - h * Math.cos(t - .45), y1 - h * Math.sin(t - .45)); g.lineTo(x1 - h * Math.cos(t + .45), y1 - h * Math.sin(t + .45)); g.fill(); };
+  U.draw = () => { const { q, m } = U.v, w = wt[m], z = chain(w, q), L = len(z), s = 460 / K; let g = pen(a);
+    ks.forEach(k => { const x = 26 + k * s, u = (k + .5) / K * 2 - 1, h = 230 * (m === 'round' ? Math.sqrt(1 - u * u) : 1), p = Lab.TAU * q * (k + .5) / K; g.fillStyle = '#20263a'; g.fillRect(x + 1, 256 - h, s - 2, 2 * h); g.strokeStyle = g.fillStyle = COL.blue; arr(g, x + s / 2 - 8 * Math.cos(p), 256 + 8 * Math.sin(p), x + s / 2 + 8 * Math.cos(p), 256 - 8 * Math.sin(p), 6); });
+    g = pen(b); const xs = z.map(p => p[0]), ys = z.map(p => p[1]), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, P = p => [256 + (p[0] - cx) * 470, 256 - (p[1] - cy) * 470]; g.strokeStyle = g.fillStyle = COL.blue; for (let k = 0; k < K; k++) arr(g, ...P(z[k]), ...P(z[k + 1]), Math.min(8, 300 * w[k])); if (L > .01) { g.strokeStyle = g.fillStyle = COL.red; g.lineWidth = 4; arr(g, ...P(z[0]), ...P(z[K]), 15); }
+    g = pen(c); const X = v => 256 + v * 80, Y = v => 470 - v * 430; g.strokeStyle = COL.line; g.beginPath(); g.moveTo(16, 470); g.lineTo(496, 470); g.stroke(); g.strokeStyle = COL.blue; g.lineWidth = 3; g.beginPath(); for (let v = -3; v <= 3.001; v += .02) g.lineTo(X(v), Y(len(chain(w, v)) ** 2)); g.stroke(); g.fillStyle = COL.red; g.beginPath(); g.arc(X(q), Y(L * L), 8, 0, 7); g.fill(); g.fillStyle = COL.mute; g.textAlign = 'center'; for (const v of [-2, -1, 0, 1, 2]) g.fillText(v, X(v), 492); g.textAlign = 'left';
+    U.read({ 'Lag from edge to edge': q.toFixed(2) + ' wavelengths', 'Length of the sum': L.toFixed(2), 'Brightness (its square)': (L * L).toFixed(3) }); };
+};
 // Paint any aperture, see the star it makes
 W.aperture = U => {
   let A = fill(SH.jwst); const w = 80, o = (N - w) / 2; const a = U.canvas('Aperture: draw on it', 512, 512, 'draw'), b = U.canvas('Image of a star, log brightness');
@@ -292,5 +325,23 @@ W.corona = U => {
   U.draw = () => { const { m, s, q, r, e } = U.v, nm = 10 ** e, amp = 10 ** (-q / 2), p0 = run(0, 0, 0, nm, 1)[0], pp = run(r, 0, 0, nm, amp)[0], ref = Math.max(...run(0, 0, s, 0, 1)[0]), [st, ly] = run(0, m, s, nm, 1), pl = run(r, m, s, nm, amp)[0], top = Math.max(...p0), tot = p0.map((v, i) => (v + pp[i]) / top), out = st.map((v, i) => (v + pl[i]) / ref), cr = [128 - 60, 128 - 60, 121, 121];
     Lab.image(a, tot, n, n, { hi: 1, f: Lab.logf(q + 1.5), crop: cr }); Lab.image(b, ly, n, n, { f: t => Math.sqrt(t), crop: [106, 106, 45, 45] }); Lab.image(c, out, n, n, { hi: 1, f: Lab.logf(q + 1.5), crop: cr }); const g = b.getContext('2d'); g.strokeStyle = COL.teal; g.lineWidth = 3; g.beginPath(); g.arc(256 * 45.0 / 45 , 256, s * R / 45 * 512, 0, 7); g.stroke();
     let z = 0, k = 0; const px = 2 * R / n; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const d = Math.hypot(i - 128, j - 128) * px; if (Math.abs(d - r) < 1) { z += st[j * n + i] / ref; k++; } } z /= k; const P = Math.max(...pl) / ref; U.read({ 'Starlight left at the planet’s radius': z.toExponential(1), 'Planet peak': P.toExponential(1), 'Planet ÷ leftover': (P / z).toPrecision(2), 'Same brightness scale': 'left and right' }); };
+};
+}
+
+{
+const { W, pen, COL } = Lab;
+// Raise part of a mirror: the arrows from its strips, and the star
+W.dents = U => {
+  U.cols(3); const N = 256, R = N / 8, a = U.canvas('Mirror from the side, raised part exaggerated'), b = U.canvas('Arrows from 20 strips; red is their sum'), c = U.canvas('Star');
+  U.slider('h', 'Height of the raised part', 0, 300, 1, 69, x => x + ' nm'); U.slider('p', 'Raised part of the area', 0, 100, 5, 50, x => x + '%'); U.slider('l', 'Wavelength', 400, 2200, 10, 550, x => x < 1000 ? x + ' nm' : (x / 1000).toFixed(2) + ' µm');
+  const A = new Float64Array(N * N), on = []; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = (i - N / 2) / R, y = (j - N / 2) / R; if (Math.hypot(x, y) <= 1) { A[j * N + i] = 1; on.push([x + y * 1e-6, j * N + i]); } }
+  on.sort((s, t) => s[0] - t[0]); const top = Math.max(...Lab.psf(A, null, N));
+  const arrow = (g, x0, y0, x1, y1, col, w, s) => { const d = Math.atan2(y1 - y0, x1 - x0), e = Math.hypot(x1 - x0, y1 - y0); if (e < 2) return; g.strokeStyle = g.fillStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1 - s * .7 * Math.cos(d), y1 - s * .7 * Math.sin(d)); g.stroke(); g.beginPath(); g.moveTo(x1, y1); for (const q of [-.4, .4]) g.lineTo(x1 - s * Math.cos(d + q), y1 - s * Math.sin(d + q)); g.fill(); };
+  U.draw = () => { const { h, p, l } = U.v, q = p / 100, f = 2 * h / l * Lab.TAU, cut = Math.round(on.length * (1 - q)), P = new Float64Array(N * N); for (let k = cut; k < on.length; k++) P[on[k][1]] = f;
+    const edge = q >= 1 ? -1 : q <= 0 ? 1 : on[cut][0]; let g = pen(a); const X = x => 256 + x * 215, y0 = 300, y1 = y0 - h * .5; g.beginPath(); g.moveTo(X(-1), 400); g.lineTo(X(-1), y0); g.lineTo(X(edge), y0); g.lineTo(X(edge), y1); g.lineTo(X(1), y1); g.lineTo(X(1), 400); g.fillStyle = '#2a3b5e'; g.fill();
+    g.beginPath(); if (q < 1) g.moveTo(X(-1), y0); g.lineTo(X(edge), y0); g.lineTo(X(edge), y1); if (q > 0) g.lineTo(X(1), y1); g.strokeStyle = COL.blue; g.lineWidth = 4; g.stroke();
+    g = pen(b); const m = 20, k = Math.round(m * (1 - q)), L = 400 / m; let x = 56, y = 330; const sx = x, sy = y; for (let i = 0; i < m; i++) { const t = i < k ? 0 : f, u = x + L * Math.cos(t), v = y - L * Math.sin(t); arrow(g, x, y, u, v, COL.blue, 2, 9); x = u; y = v; } arrow(g, sx, sy + (Math.abs(y - sy) < 12 ? 14 : 0), x, y + (Math.abs(y - sy) < 12 ? 14 : 0), COL.red, 4, 16);
+    Lab.image(c, Lab.psf(A, P, N), N, N, { hi: top, f: t => Math.sqrt(t), crop: [102, 102, 53, 53] });
+    const S = (1 - q + q * Math.cos(f)) ** 2 + (q * Math.sin(f)) ** 2; U.read({ 'Dent in the wave': 2 * h + ' nm', 'In wavelengths': (2 * h / l).toFixed(2), 'Centre, compared with a perfect mirror': (100 * S).toFixed(0) + '%' }); };
 };
 }

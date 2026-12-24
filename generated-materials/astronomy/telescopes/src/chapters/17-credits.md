@@ -45,6 +45,16 @@ Every other picture, including the star fields, spectra, turbulence and planets,
 - F. Patat, [an article on the night sky over Paranal](https://www.eso.org/sci/publications/messenger/archive/no.115-mar04/messenger-no115-18-21.pdf), *The Messenger* 115. The light of the sky itself.
 - *Wikipedia*, [Radio window](https://en.wikipedia.org/wiki/Radio_window). Which radio waves reach the ground.
 
+## Sources for facts in the seventh chapter
+
+- H. W. Babcock, the [paper of 1953](https://iopscience.iop.org/article/10.1086/126606) listed above. The oil film, its speed and the star it needs.
+- R. Davies and M. Kasper, [Adaptive Optics for Astronomy](https://arxiv.org/abs/1201.5741), 2012. The first systems, and the kinds of adaptive optics.
+- ESO, [press release of 26 October 1989](https://www.eso.org/public/news/eso8908), and [the ELT's fourth mirror](https://elt.eso.org/mirror/M4/) and [timeline](https://elt.eso.org/about/timeline/).
+- W. M. Keck Observatory, [Laser guide star adaptive optics: basics](https://www2.keck.hawaii.edu/optics/lgsao/lgsbasics.html). Which stars are bright and close enough, and the sodium layer.
+- C. Max, *Adaptive Optics*, lecture 7, University of California, Santa Cruz, 2020. The sizes of the errors.
+- O. Guyon, [Adaptive optics](https://subarutelescope.org/staff/guyon/15teaching.web/00AstrOptics.web/AstrOpt_16adaptiveoptics.pdf), lecture notes. Why a laser star cannot show a lean of the whole wave.
+- [Infrared adaptive optics reveals stars orbiting within light-hours of the Milky Way's center](https://physicstoday.aip.org/news/infrared-adaptive-optics-reveals-stars-orbiting-within-light-hours-of-the-milky-ways-center), *Physics Today*, 2003; GRAVITY Collaboration, [on the orbit of S2](https://arxiv.org/abs/1807.09409), 2018; and the [Nobel Prize in Physics 2020](https://www.nobelprize.org/prizes/physics/2020/press-release/).
+
 ## Sources for facts in the first chapter
 
 - A. MacRobert, [The stellar magnitude system](https://www.skyandtelescope.com/astronomy-resources/the-stellar-magnitude-system), *Sky & Telescope*. The history of magnitudes.

@@ -4,8 +4,8 @@ Self-contained courses, one folder per topic, grouped by subject. Each takes a r
 
 | Subject | Topic | Read | What is inside | Expert review |
 |---|---|---|---|---|
-| Astronomy | [Catching Light: How Telescopes Work](astronomy/telescopes/) | [PDF](astronomy/telescopes/telescopes.pdf) · [web](astronomy/telescopes/web/index.html) | 15 chapters, 65 figures (11 interactive), 14 Python programs, 88 recall cards, 48 problems | not yet reviewed |
-| Physics | [Everything Ripples: Fundamental Particle Physics](physics/particles-and-fields/) | [PDF](physics/particles-and-fields/particles-and-fields.pdf) · [web](physics/particles-and-fields/web/index.html) | 16 chapters, 93 figures (18 interactive), 19 Python programs, 130 recall cards, 71 problems | not yet reviewed |
+| Astronomy | [Catching Light: How Telescopes Work](astronomy/telescopes/) | [PDF](astronomy/telescopes/telescopes.pdf) · [web](astronomy/telescopes/web/index.html) | 15 chapters, 91 figures (17 interactive), 15 Python programs, 146 recall cards, 62 problems | not yet reviewed |
+| Physics | [Everything Ripples: Fundamental Particle Physics](physics/particles-and-fields/) | [PDF](physics/particles-and-fields/particles-and-fields.pdf) · [web](physics/particles-and-fields/web/index.html) | 16 chapters, 121 figures (31 interactive), 19 Python programs, 213 recall cards, 94 problems | not yet reviewed |
 
 GitHub shows the source of web pages, so clone the repository and run `python3 generated-materials/_viewer` to read every course in [one web app](_viewer/README.md). You can also open a topic's `web/index.html` as a file. Neither needs an internet connection.
 
@@ -22,4 +22,4 @@ The same system can carry other forms for topics that suit them: a one-page chea
 
 ## Adding a topic
 
-Create `<subject>/<topic>/src/`, follow [`_kit/README.md`](_kit/README.md) for the markup and [`policies/`](../policies/README.md) for the rules, and add a row above. `python3 policies/check.py` prints the counts for it.
+Create `<subject>/<topic>/src/`, follow [`_kit/README.md`](_kit/README.md) for the markup and [`policies/`](../policies/README.md) for the rules, and add a row above. Its counts may be zeros at first: `python3 policies/check.py --write-catalogue` fills them in.

@@ -239,4 +239,3 @@ S: It stops where all its energy has gone into pushing against the charge: $r = 
 P: A mosquito of 2.5 mg flies at 0.4 m/s. What is its kinetic energy in TeV? Why does it not make Higgs bosons when it hits a wall?
 S: $\tfrac12(2.5\times10^{-6})(0.4)^2 = 2\times10^{-7}$ J $= 1.25$ TeV. The mosquito shares this among some $10^{20}$ atoms, so each collision has a tiny fraction of an eV. What counts is energy *per particle*, in one spot.
 :::
-

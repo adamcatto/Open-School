@@ -16,6 +16,22 @@ W.telescope = U => {
     const M = fo / fe, ep = D / M; U.read({ 'Magnification': M.toFixed(0) + '×', 'Focal ratio': 'f/' + (fo / D).toFixed(1), 'Exit pupil': ep.toFixed(1) + ' mm' + (ep > 7 ? ' (wider than your eye: light lost)' : ep < .5 ? ' (too thin: dim, empty)' : ''), 'Stars appear apart by': (th * M / 60).toFixed(1) + '°', 'Useful limit': '≈ ' + 2 * D + '×' });
   };
 };
+// Magnify a model Jupiter: more power enlarges the blur and thins the light
+W.magnify = U => {
+  const n = 256, half = 240, c = U.canvas('Jupiter in the eyepiece, 8° of your view'), c2 = U.canvas('The same size, if nothing were lost');
+  U.slider('D', 'Diameter of the opening', 7, 400, 1, 60, x => x + ' mm'); U.slider('M', 'Magnification', 1, 600, 1, 600, x => x + '×');
+  U.choice('air', [[0, 'Above the air'], [1, 'Through average air, 1″']], 0);
+  for (const [t, D, M] of [['Bare eye', 7, 1], ['Toy at 600×', 60, 600], ['Same toy at 100×', 60, 100], ['200 mm at 200×', 200, 200]]) U.button(t, () => { U.set_D(D); U.set_M(M); U.update(); });
+  const G = (x, c, w) => Math.exp(-(((x - c) / w) ** 2)), belts = [[.17, .085, -.42], [-.2, .1, -.36], [.45, .04, -.2], [-.5, .045, -.18], [.8, .16, -.25], [-.82, .16, -.25]];
+  const blur = (a, s) => { const h = Math.min(n, Math.ceil(3.5 * s)), k = []; let t = 0; for (let i = -h; i <= h; i++) { const q = Math.exp(-i * i / 2 / s / s); k.push(q); t += q; }
+    const go = (src, dx, dy) => { const o = new Float64Array(n * n); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let v = 0; for (let i = -h; i <= h; i++) { const X = x + i * dx, Y = y + i * dy; if (X >= 0 && Y >= 0 && X < n && Y < n) v += k[i + h] * src[Y * n + X]; } o[y * n + x] = v / t; } return o; }; return go(go(a, 1, 0), 0, 1); };
+  U.draw = () => { const { D, M, air } = U.v, d = Math.min(D, 7 * M), th = 1.03 * 550e-6 / d * 206265, seen = Math.hypot(th, air) * M / 60, R = 22.5 * M / 60, px = 2 * half / n, a = new Float64Array(n * n);
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const u = ((i + .5) * px - half) / R, v = ((j + .5) * px - half) / R / .935, r2 = u * u + v * v, e = Math.max(0, Math.min(1, (1 - Math.sqrt(r2)) * R / px + .5)); if (!e) continue;
+      let b = .8 - .28 * G(u, .32, .13) * G(v, -.36, .065); for (const [q, w, s] of belts) b += s * G(v + .02 * Math.sin(9 * u + 40 * q) + .008 * Math.sin(31 * u + 9 * q), q, w); a[j * n + i] = b * Math.sqrt(Math.max(0, 1 - .75 * r2)) * e; }
+    if (R < 1) for (const j of [n / 2 - 1, n / 2]) for (const i of [n / 2 - 1, n / 2]) a[j * n + i] = 3 * (Math.PI * R * R / 4 / px / px) ** .25; // smaller than a pixel
+    const light = Math.min(1, d / M / 7) ** 2; Lab.image(c, blur(a, Math.hypot(seen, 1) / 2.355 / px).map(v => v * light ** .25), n, n, { hi: .62, map: 'gray', smooth: true }); Lab.image(c2, a, n, n, { hi: 1, map: 'gray', smooth: true });
+    U.read({ 'Finest detail let through': (seen * 60 / M).toFixed(1) + '″', 'How wide it looks to you': seen < 10 ? seen.toFixed(1) + '′' : seen.toFixed(0) + '′', 'Light per patch, next to the bare eye': light > .995 ? '100%' : light < .01 ? (100 * light).toFixed(2) + '%' : (100 * light).toFixed(0) + '%', 'Verdict': M === 1 ? 'no magnification' : seen < 1 ? 'too small for your eye: magnify more' : seen < 4 ? 'you see all there is' : 'only a bigger blur' }); };
+};
 // Conic mirror spot diagram
 W.conic = U => {
   const a = U.canvas('Rays crossing near the focus'), b = U.canvas('Spot on the detector');

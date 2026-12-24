@@ -60,7 +60,7 @@ Worked cases matter most for beginners. As readers learn more, the benefit shrin
 ## Figures, programs and boxes in the text
 
 - **Lead in and follow up.** Say before a figure what question it answers, and after it what the reader should have seen. The same holds for a table or the output of a program: explain each column, and walk through one row.
-- **Give a live figure a task.** "Make the ball larger until nothing comes back" teaches more than "try the sliders". Check that what you promise happens.
+- **Give a live figure a task.** "Make the ball larger until nothing comes back" teaches more than "try the sliders". Check that what you promise happens. Then read the same sentence beside the printed twin. Paper has no sliders, and the twin may lack a part that the text names, so the point must also come across in the PDF.
 - **Do not hide the key step in a box.** Boxes are for the general derivation. The argument itself, with its easy numbers, belongs in the main text. Check this above all where the text states a theorem. If the main text says only that it is so, a reader who skips the box has to take it on trust.
 - **Check the old captions too.** They age when the text around them changes, and some were wrong from the start.
 

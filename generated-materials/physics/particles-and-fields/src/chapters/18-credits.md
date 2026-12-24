@@ -21,6 +21,8 @@ lede: Where the numbers came from, whose ideas these are, and where to go next.
 - **Large molecules that interfere** ({@ch:quantum}). "Quantum superposition of molecules beyond 25 kDa", *Nature Physics* 15, 1242, 2019, as described by the University of Vienna.
 - **Mixing of neutrinos.** NuFIT 6.0, I. Esteban and others, 2024.
 - **The muon's magnetism.** Muon g−2 Collaboration at Fermilab, final result, 2025. The prediction is that of the Muon g−2 Theory Initiative, 2025.
+- **Alphas counted at eleven angles** ({@ch:forces}). H. Geiger and E. Marsden, "The Laws of Deflexion of α Particles through Large Angles", 1913, the numbers for gold in Table II.
+- **Photon and W exchange compared** ({@ch:forces}). H1 and ZEUS Collaborations, "Combination of measurements of inclusive deep inelastic e±p scattering cross sections and QCD analysis of HERA data", 2015.
 - **Numbers for the running of the Higgs coupling.** G. Degrassi and others, "Higgs mass and vacuum stability in the Standard Model at NNLO", 2012.
 - **The state of the searches in {@ch:open}.** KATRIN (neutrino mass), Super-Kamiokande (proton decay), LUX-ZEPLIN (dark matter), JUNO (neutrinos) and DESI (dark energy), from their own papers.
 

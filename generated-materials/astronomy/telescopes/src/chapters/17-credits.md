@@ -71,6 +71,14 @@ Every other picture, including the star fields, spectra, turbulence and planets,
 - Rubin Observatory, [Two mirrors in one](https://rubinobservatory.org/news/2-mirrors-in-one). The turning furnace.
 - University of Michigan, [Star data for a course](https://public.websites.umich.edu/~sarhaus/courses/NRE530_F1998/almc/data.html). Positions of the stars in {@fig:skyturn}.
 
+## Sources for facts in the ninth chapter
+
+- Ž. Ivezić and others, [LSST: from science drivers to reference design](https://arxiv.org/abs/0805.2366). Rubin's mirror, field, exposure times, passes and depths.
+- Rubin Observatory, [the survey begins](https://rubinobservatory.org/news/action-rubin-lsst-begins), 30 June 2026.
+- L. Lindegren and others, [Gaia Early Data Release 3: the astrometric solution](https://arxiv.org/abs/2012.03380). The number of stars and the errors of their positions.
+- Canadian Astronomy Data Centre, [Digitized Sky Survey](https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/dss). How faint the Palomar plates of the 1950s go.
+- Starlink Project, [optimal photometry](https://starlink.eao.hawaii.edu/docs/sun45.htx/sun45se13.html). The gain from weighting pixels in place of drawing a circle, "around 10 per cent".
+
 ## How this booklet was made
 
 An AI assistant wrote the text, figures and programs at the direction of Adam Catto. The programs were run, and the output you see is what they printed. No specialist has reviewed the whole text yet. Facts about telescopes being built are as of December 2026. If you find a mistake, please report it in the project's repository.

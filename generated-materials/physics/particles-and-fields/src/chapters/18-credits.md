@@ -24,6 +24,8 @@ lede: Where the numbers came from, whose ideas these are, and where to go next.
 - **The pull between two metal plates** ({@ch:fields}). G. Bressi, G. Carugno, R. Onofrio and G. Ruoso, "Measurement of the Casimir force between parallel metallic surfaces", 2002. That it can be explained without vacuum energy: R. L. Jaffe, "The Casimir effect and the quantum vacuum", 2005.
 - **Light that does not lag** ({@ch:fields}). Fermi LAT and GBM Collaborations, on the gamma-ray burst GRB 090510, 2009.
 - **Mixing of neutrinos.** NuFIT 6.0, I. Esteban and others, 2024.
+- **The mass of the photon** ({@ch:gauge}). Particle Data Group, listing for the photon, which quotes D. D. Ryutov, 2007, for the solar wind, and L. Davis, A. S. Goldhaber and M. M. Nieto, 1975, for Jupiter.
+- **Electrons round a shielded magnet** ({@ch:gauge}). A. Tonomura and others, "Evidence for Aharonov-Bohm effect with magnetic field completely shielded from electron wave", 1986, as described by Hitachi, where it was done.
 - **The muon's magnetism.** Muon g−2 Collaboration at Fermilab, final result, 2025. The prediction is that of the Muon g−2 Theory Initiative, 2025.
 - **Alphas counted at eleven angles** ({@ch:forces}). H. Geiger and E. Marsden, "The Laws of Deflexion of α Particles through Large Angles", 1913, the numbers for gold in Table II.
 - **Photon and W exchange compared** ({@ch:forces}). H1 and ZEUS Collaborations, "Combination of measurements of inclusive deep inelastic e±p scattering cross sections and QCD analysis of HERA data", 2015.
@@ -49,6 +51,7 @@ Everything else you see, from the scattered alphas to the cooling universe, is c
 - R. P. Feynman, "The Reason for Antiparticles", Dirac Memorial Lecture, 1986. {@ch:dirac}.
 - H. Yukawa, "On the Interaction of Elementary Particles", 1935. {@ch:forces}.
 - J. Schwinger, "On Quantum-Electrodynamics and the Magnetic Moment of the Electron", 1948. {@ch:loops}.
+- J. D. Jackson and L. B. Okun, "Historical roots of gauge invariance", 2001. How the idea went from length to phase. {@ch:gauge}.
 - C. N. Yang and R. L. Mills, "Conservation of Isotopic Spin and Isotopic Gauge Invariance", 1954. {@ch:gauge}.
 - Y. Aharonov and D. Bohm, "Significance of Electromagnetic Potentials in the Quantum Theory", 1959. {@ch:gauge}.
 - F. Englert and R. Brout, "Broken Symmetry and the Mass of Gauge Vector Mesons", 1964, and P. W. Higgs, "Broken Symmetries and the Masses of Gauge Bosons", 1964. {@ch:higgs}.

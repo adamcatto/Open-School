@@ -157,6 +157,12 @@ class Checks(unittest.TestCase):
         s.git("checkout", "-q", "main"); s.write("policies/note.txt", "x"); s.commit("Move main on")       # the change starts where it left main
         s.git("update-ref", "refs/remotes/origin/main", "main"); s.git("checkout", "-q", "maths/reword"); self.assertEqual(s.failures(), [])
 
+    def test_changes_to_automation_alone_need_no_screenshot(self):
+        s = self.copy("automation"); s.git("update-ref", "refs/remotes/origin/main", "main"); s.git("checkout", "-qb", "ci/quicker-build")
+        s.write(".github/workflows/build.yml", "on: push\n"); s.commit("Build"); s.pull_request = "Build\n\n- [x] An AI tool wrote part of this change"
+        self.assertEqual(s.failures(), [])
+        s.write("policies/note.txt", "x"); s.commit("Note"); self.assertEqual([f["rule"] for f in s.failures()], ["GIT-4"])    # anything else changed too
+
     def test_descriptive_branches_pass(self):
         s = self.copy("branches")
         for b in ("main", "astronomy/add-pulsar-chapter", "fix-figure-4.3", "ann-patch-1", "astronomy/gemini-telescope", "video/h264-encoder"):

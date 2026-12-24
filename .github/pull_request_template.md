@@ -4,7 +4,7 @@
 
 ## Screenshots
 
-<!-- Needed (GIT-4), unless you only edited existing text and no AI tool wrote any of it. Drag pictures in here, and say what each one shows between the square brackets. For a changed page, include a narrow screen and dark mode. If no page changed, show the output of a command or the rendered document. -->
+<!-- Needed (GIT-4), unless you only edited existing text and no AI tool wrote any of it, or only changed .github/. Drag pictures in here, and say what each one shows between the square brackets. For a changed page, include a narrow screen and dark mode. If no page changed, show the output of a command or the rendered document. -->
 
 
 

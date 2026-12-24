@@ -29,7 +29,7 @@ The last line makes git run the fast checks before each commit. They need Python
 3. Rebuild: `python generated-materials/_kit/build.py <subject>/<topic>`
 4. Look at what you changed, on a narrow screen, in dark mode and in the PDF (LEARN-5).
 5. Check: `python3 policies/check.py`
-6. Open a pull request and fill in the form, with screenshots of what you changed (GIT-4). They are optional if you only edited existing text, without AI.
+6. Open a pull request and fill in the form, with screenshots of what you changed (GIT-4). They are optional if you only edited existing text, without AI, or only changed `.github/`.
 
 Commit the sources only, and leave out what the build made. Two pull requests that both contain a rebuilt course always conflict. The action [Rebuild courses](.github/workflows/rebuild.yml) builds the course in your pull request, to prove that it works, and builds it again and commits the result after the merge. So you can also contribute if you cannot run the build. The checks then warn that the pages are older than the text (BUILD-1) and that the counts in the catalogue are behind (REPO-7). Neither warning needs anything from you.
 

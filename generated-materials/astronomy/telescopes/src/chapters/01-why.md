@@ -238,3 +238,4 @@ S: In radians, 0.042″ is $0.042/206{,}265 = 2.0\times10^{-7}$. Then $D = \lamb
 P: How long must a 2.4 m telescope with 35% overall efficiency stare to collect 100 photons from a magnitude-29 galaxy in the V band?
 S: The listing gives 0.1 photons per second at perfect efficiency (0.100 to three figures), so 0.035 per second in practice. That is $100/0.035 \approx 2{,}900$ s, about 48 minutes, just to *receive* them. {@ch:noise} shows that the sky's own glow makes the real time far longer.
 :::
+

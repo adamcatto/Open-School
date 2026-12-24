@@ -25,6 +25,7 @@ We prefer a check wherever a machine can decide without false alarms. A rule tha
 |---|---|
 | On your computer | the git hooks in [`hooks/`](hooks), after `git config core.hooksPath policies/hooks` |
 | On GitHub | [`policy.yml`](../.github/workflows/policy.yml): all checks, the checker's own tests and every program in the text |
+| On GitHub | [`rebuild.yml`](../.github/workflows/rebuild.yml): builds each course whose text changed. After a merge it also commits the pages and the counts in the catalogue |
 
 Hooks are a convenience and can be skipped. The run on GitHub is the one that counts.
 

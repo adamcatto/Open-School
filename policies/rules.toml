@@ -72,9 +72,9 @@ id = "REPO-7"
 title = "The catalogue is true"
 kind = "check"
 level = "must"
-text = "generated-materials/README.md has one row for each topic, with counts that match the sources and the correct review state."
+text = "generated-materials/README.md has one row for each topic, with its counts and the correct review state. Counts that are behind the sources are a warning, because the action Rebuild courses corrects them after the merge."
 why = "Readers choose from the catalogue. Numbers typed by hand drift."
-fix = "Copy the counts that the check prints into the row."
+fix = "Add or correct the row. Counts need nothing from you. To correct them now, run: python3 policies/check.py --write-catalogue"
 
 # ------------------------------------------------------------------ topics
 
@@ -206,9 +206,9 @@ id = "BUILD-1"
 title = "Built files match their sources"
 kind = "check"
 level = "must"
-text = "build.lock.json records a hash of every source and every built file. Both sets must match what is committed."
-why = "It proves that nobody edited a built page by hand or forgot to rebuild."
-fix = "Edit the source, then run: python generated-materials/_kit/build.py <subject>/<topic>"
+text = "build.lock.json records a hash of every source and every built file. A built file that differs from its hash fails. Sources that are newer than the built files are a warning, because the action Rebuild courses builds them in every pull request to prove that it works, and commits the result after the merge."
+why = "It proves that nobody edited a built page by hand. Built files stay out of pull requests because two that rebuild the same course always conflict."
+fix = "Never edit a built file. Undo that, edit the source, and leave the rebuild to the action or run: python generated-materials/_kit/build.py <subject>/<topic>"
 
 # ------------------------------------------------------------------ git and policy
 

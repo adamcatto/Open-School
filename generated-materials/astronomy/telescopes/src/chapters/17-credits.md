@@ -40,6 +40,18 @@ Every other picture, including the star fields, spectra, turbulence and planets,
 - NASA, [Hubble's mirror flaw](https://www.nasa.gov/content/hubbles-mirror-flaw), and "Corrective Optics Space Telescope Axial Replacement", Wikipedia. The repair of 1993.
 - D. S. Acton and others, [on the alignment of JWST](https://ntrs.nasa.gov/citations/20230011349), and C.-P. Lajoie and others, [A Year of Wavefront Sensing with JWST in Flight](https://arxiv.org/abs/2307.11179), 2023.
 
+## Sources for facts in the twelfth chapter
+
+- A. A. Michelson and F. G. Pease, [Measurement of the diameter of α Orionis with the interferometer](https://adsabs.harvard.edu/pdf/1921ApJ....53..249M), 1921. The date, the 121 inches, the wavelength, and the other stars used as a check.
+- *Universe Magazine*, [How stellar sizes are measured](https://universemagazine.com/en/how-stellar-sizes-are-measured-starting-with-betelgeuse/). Later sizes of Betelgeuse.
+- J. D. Monnier and R. J. Allen, [Radio and optical interferometry](https://arxiv.org/abs/1201.2963), 2012. Noise of amplifiers, how long a phase keeps, delay lines, closure phases, and where CLEAN fails.
+- National Radio Astronomy Observatory, [Resolution of the VLA](https://science.nrao.edu/facilities/vla/docs/manuals/oss2017A/performance/resolution) and [Astronomical shapeshifter](https://public.nrao.edu/news/the-very-large-array-astronomical-shapeshifter/). Its baselines, and its dishes on rails.
+- Nobel Foundation, [Press release of 1974](https://www.nobelprize.org/prizes/physics/1974/press-release/). Martin Ryle.
+- *Wikipedia*, [Closure phase](https://en.wikipedia.org/wiki/Closure_phase) and [Roger Clifton Jennison](https://en.wikipedia.org/wiki/Roger_Clifton_Jennison).
+- Y. Wiaux and others, [Compressed sensing imaging techniques for radio interferometry](https://arxiv.org/abs/0812.4933). CLEAN as matching pursuit.
+- [CHARA array delay lines](https://arxiv.org/abs/2602.16009), 2026. The carts and how exactly they run.
+- GRAVITY Collaboration, [Detection of the Schwarzschild precession in the orbit of the star S2](https://arxiv.org/abs/2004.07187), 2020.
+
 ## Papers behind the text
 
 - G. B. Airy, "On the Diffraction of an Object-glass with Circular Aperture", 1835. The image of a star.

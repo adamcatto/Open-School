@@ -63,6 +63,14 @@ Every other picture, including the star fields, spectra, turbulence and planets,
 - Event Horizon Telescope Collaboration, "First M87 Event Horizon Telescope Results", papers I–VI, 2019.
 - M. Tsang, R. Nair and X.-M. Lu, "Quantum theory of superresolution for two incoherent optical point sources", 2016.
 
+## Sources for facts in the thirteenth chapter
+
+- Event Horizon Telescope Collaboration, First M87 Results: [I. The shadow](https://arxiv.org/abs/1906.11238), [II. Array and instrumentation](https://arxiv.org/abs/1906.11239), [III. Data processing and calibration](https://arxiv.org/abs/1906.11240), [IV. Imaging](https://arxiv.org/abs/1906.11241) and [VI. Shadow and mass](https://arxiv.org/abs/1906.11243), 2019. The two masses, the places of the telescopes, the recording, the clocks, the four teams, the tests with invented skies, and the published ring.
+- Event Horizon Telescope Collaboration, [First Sagittarius A* results, I](https://arxiv.org/abs/2311.08680), 2022.
+- Event Horizon Telescope Collaboration, [The persistent shadow of the supermassive black hole of M 87, I](https://experts.arizona.edu/en/publications/the-persistent-shadow-of-the-supermassive-black-hole-of-m-87-i-ob/), 2024. The ring in 2018.
+- C. L. Carilli and N. Thyagarajan, [Hybrid mapping of the black hole shadow in M87](https://arxiv.org/abs/2111.11626), 2021. A check from outside.
+- M. Miyoshi, Y. Kato and J. Makino, [The jet and resolved features of the central supermassive black hole of M 87](https://arxiv.org/abs/2205.04623), 2022, and their [reply to the Collaboration](https://arxiv.org/abs/2207.13279), which quotes its comments. The view that the ring is an artefact.
+
 ## Sources for facts in the sixth chapter
 
 - J. Osborn and others, [Optical turbulence profiling with Stereo-SCIDAR for VLT and ELT](https://arxiv.org/abs/1806.02585). The measured air above Paranal.

@@ -57,6 +57,9 @@ lede: Where the numbers came from, whose ideas these are, and where to go next.
 - **Where the colour tube snaps** ({@ch:colour}). G. S. Bali and others, "Observation of String Breaking in QCD", 2005.
 - **The mass of the proton, calculated** ({@ch:colour}). S. Dürr and others, "Ab-initio Determination of Light Hadron Masses", 2008. The share of 9%: Y.-B. Yang and others, "Proton Mass Decomposition from the QCD Energy Momentum Tensor", 2018.
 - **The state of the searches in {@ch:open}.** KATRIN (neutrino mass), Super-Kamiokande (proton decay), LUX-ZEPLIN (dark matter), JUNO (neutrinos) and DESI (dark energy), from their own papers.
+- **What is new in those searches** ({@ch:open}). The knock of 248 keV: LUX-ZEPLIN, "Search for dark matter particle interactions in an extended nuclear recoil energy window", 2026. The highest speed of dark matter: M. Di Mauro, "Dark Matter at the Kinematic Edge", 2026. The exploding stars calibrated again: B. Popovic and others for the Dark Energy Survey, 2025. The neutron: C. Abel and others, "Measurement of the Permanent Electric Dipole Moment of the Neutron", 2020. Dark matter, axions, dark energy, larger forces and supersymmetry: reviews of the Particle Data Group, 2026.
+- **How long the vacuum lasts** ({@ch:open}). A. Andreassen, W. Frost and M. D. Schwartz, "Scale Invariant Instantons and the Complete Lifetime of the Standard Model", 2017.
+- **Future machines** ({@ch:open}). CERN, on the end of the LHC's last run and on the European Strategy, 2026. Fermilab and Berkeley Lab, on DESI and DUNE, 2026.
 - **The electron's magnetism** ({@ch:loops}). The measurement: X. Fan, T. G. Myers, B. A. D. Sukra and G. Gabrielse, "Measurement of the Electron Magnetic Moment", 2023. The numbers behind the table of rounds: T. Aoyama, T. Kinoshita and M. Nio, "Revised and Improved Value of the QED Tenth-Order Electron Anomalous Magnetic Moment", 2018. The discovery: P. Kusch, "The Magnetic Moment of the Electron", Nobel lecture, 1955.
 - **The strength of electricity at high energy** ({@ch:loops}). OPAL Collaboration, "Measurement of the Running of the QED Coupling in Small-Angle Bhabha Scattering at LEP", 2006. TOPAZ Collaboration, "Measurement of the Electromagnetic Coupling at Large Momentum Transfer", 1997. The value at the mass of the Z is quoted by the L3 Collaboration, "Measurement of the Running of the Electromagnetic Coupling at Large Momentum-Transfer at LEP", 2005.
 
@@ -70,6 +73,8 @@ Everything else you see, from the scattered alphas to the cooling universe, is c
 - J. Hanc, S. Tuleja and M. Hancova, "Symmetries and conservation laws: Consequences of Noether's theorem", 2004. The argument for momentum with a few points of a path instead of calculus. {@ch:action}.
 - P. A. M. Dirac, "The Quantum Theory of the Electron", 1928. {@ch:dirac}.
 - R. P. Feynman, "The Reason for Antiparticles", Dirac Memorial Lecture, 1986. {@ch:dirac}.
+- H. Murayama, "Supersymmetry Phenomenology", 2000. The electron's electric energy as a model for the Higgs boson. {@ch:open}.
+- S. Weinberg, "Living in the Multiverse", 2005. His argument about the energy of empty space. {@ch:open}.
 - H. Yukawa, "On the Interaction of Elementary Particles", 1935. {@ch:forces}.
 - J. Schwinger, "On Quantum-Electrodynamics and the Magnetic Moment of the Electron", 1948. {@ch:loops}.
 - J. D. Jackson and L. B. Okun, "Historical roots of gauge invariance", 2001. How the idea went from length to phase. {@ch:gauge}.

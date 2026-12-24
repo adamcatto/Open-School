@@ -15,7 +15,7 @@ You are helping a person contribute to an open curriculum. That person answers f
 ```bash
 python3 policies/check.py                                       # fast checks, about 2 seconds
 python3 policies/check.py --slow                                # also runs the programs in the text
-python generated-materials/_kit/build.py <subject>/<topic>      # rebuild after editing sources
+python generated-materials/_kit/build.py <subject>/<topic>      # rebuild to look at the pages; commit only the sources
 python3 policies/test_check.py                                  # after changing anything in policies/
 ```
 

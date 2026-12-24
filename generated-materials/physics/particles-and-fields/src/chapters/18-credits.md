@@ -34,6 +34,8 @@ lede: Where the numbers came from, whose ideas these are, and where to go next.
 - **The positron's track** ({@ch:dirac}). C. D. Anderson, "The Positive Electron", 1933.
 - **Quarks against muons** ({@ch:dirac}). The ratio R from many experiments, as collected by the Particle Data Group for the *Review of Particle Physics*, file of August 2019. The averages in the figure are this booklet's.
 - **The state of the searches in {@ch:open}.** KATRIN (neutrino mass), Super-Kamiokande (proton decay), LUX-ZEPLIN (dark matter), JUNO (neutrinos) and DESI (dark energy), from their own papers.
+- **The electron's magnetism** ({@ch:loops}). The measurement: X. Fan, T. G. Myers, B. A. D. Sukra and G. Gabrielse, "Measurement of the Electron Magnetic Moment", 2023. The numbers behind the table of rounds: T. Aoyama, T. Kinoshita and M. Nio, "Revised and Improved Value of the QED Tenth-Order Electron Anomalous Magnetic Moment", 2018. The discovery: P. Kusch, "The Magnetic Moment of the Electron", Nobel lecture, 1955.
+- **The strength of electricity at high energy** ({@ch:loops}). OPAL Collaboration, "Measurement of the Running of the QED Coupling in Small-Angle Bhabha Scattering at LEP", 2006. TOPAZ Collaboration, "Measurement of the Electromagnetic Coupling at Large Momentum Transfer", 1997. The value at the mass of the Z is quoted by the L3 Collaboration, "Measurement of the Running of the Electromagnetic Coupling at Large Momentum-Transfer at LEP", 2005.
 
 Everything else you see, from the scattered alphas to the cooling universe, is computed. The programs are in `src/code` and `src/figures`.
 

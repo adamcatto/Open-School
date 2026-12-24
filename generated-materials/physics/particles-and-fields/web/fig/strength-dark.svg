@@ -1073,8 +1073,8 @@ L 442.43 4.96
 " clip-path="url(#p475197eb13)" style="fill: none; stroke: #ececf0; stroke-width: 2.2; stroke-linecap: round"/>
    </g>
    <g id="line2d_19">
-    <path d="M 85.48 165.74 
-L 85.48 2.88 
+    <path d="M 62.46 165.74 
+L 62.46 2.88 
 " clip-path="url(#p475197eb13)" style="fill: none; stroke-dasharray: 2.4,2.4; stroke-dashoffset: 0; stroke: #a0a3ad; stroke-width: 0.8"/>
    </g>
    <g id="line2d_20">
@@ -1199,7 +1199,7 @@ z
    </g>
    <g id="text_18">
     <!-- weak -->
-    <g style="fill: #1fa08c" transform="translate(112.574092 24.961341) scale(0.085 -0.085)">
+    <g style="fill: #1fa08c" transform="translate(119.506501 24.961341) scale(0.085 -0.085)">
      <defs>
       <path id="Archivo-Regular-76" d="M 1088 0 
 L 70 3366 
@@ -1262,7 +1262,7 @@ z
    </g>
    <g id="text_19">
     <!-- strong -->
-    <g style="fill: #ec5f5f" transform="translate(46.364409 24.961341) scale(0.085 -0.085)">
+    <g style="fill: #ec5f5f" transform="translate(71.62511 24.961341) scale(0.085 -0.085)">
      <defs>
       <path id="Archivo-Regular-61" d="M 1824 -77 
 Q 1312 -77 963 112 
@@ -1349,9 +1349,47 @@ z
     </g>
    </g>
    <g id="text_21">
-    <!-- LHC -->
-    <g style="fill: #a0a3ad" transform="translate(88.855106 141.576428) scale(0.085 -0.085)">
+    <!-- quarks at the LHC -->
+    <g style="fill: #a0a3ad" transform="translate(65.826142 141.576428) scale(0.085 -0.085)">
      <defs>
+      <path id="Archivo-Regular-6b" d="M 2624 -1107 
+L 2624 422 
+L 2586 422 
+Q 2470 250 2313 138 
+Q 2157 26 1965 -25 
+Q 1773 -77 1562 -77 
+Q 1171 -77 876 108 
+Q 582 294 416 681 
+Q 250 1069 250 1658 
+Q 250 2285 413 2678 
+Q 576 3072 873 3257 
+Q 1171 3443 1587 3443 
+Q 1926 3443 2195 3305 
+Q 2464 3168 2637 2886 
+L 2682 2886 
+L 2733 3366 
+L 3187 3366 
+L 3187 -1107 
+L 2624 -1107 
+z
+M 1741 416 
+Q 1926 416 2086 473 
+Q 2246 531 2364 672 
+Q 2483 813 2553 1046 
+Q 2624 1280 2624 1632 
+L 2624 1728 
+Q 2624 2125 2531 2400 
+Q 2438 2675 2240 2812 
+Q 2042 2950 1722 2950 
+Q 1434 2950 1238 2835 
+Q 1043 2720 940 2454 
+Q 838 2189 838 1747 
+L 838 1613 
+Q 838 1197 934 931 
+Q 1030 666 1228 541 
+Q 1427 416 1741 416 
+z
+" transform="scale(0.015625)"/>
       <path id="Archivo-Regular-1e" d="M 550 0 
 L 550 4390 
 L 1158 4390 
@@ -1406,9 +1444,23 @@ Q 2982 -77 2426 -77
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#Archivo-Regular-1e"/>
-     <use xlink:href="#Archivo-Regular-16" transform="translate(53.59375 0)"/>
-     <use xlink:href="#Archivo-Regular-b" transform="translate(127.1875 0)"/>
+     <use xlink:href="#Archivo-Regular-6b"/>
+     <use xlink:href="#Archivo-Regular-70" transform="translate(56.703125 0)"/>
+     <use xlink:href="#Archivo-Regular-3e" transform="translate(112.90625 0)"/>
+     <use xlink:href="#Archivo-Regular-6c" transform="translate(167.40625 0)"/>
+     <use xlink:href="#Archivo-Regular-5c" transform="translate(200.609375 0)"/>
+     <use xlink:href="#Archivo-Regular-6d" transform="translate(249.921875 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(300.921875 0)"/>
+     <use xlink:href="#Archivo-Regular-3e" transform="translate(321.828125 0)"/>
+     <use xlink:href="#Archivo-Regular-6f" transform="translate(376.328125 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(406.03125 0)"/>
+     <use xlink:href="#Archivo-Regular-6f" transform="translate(426.9375 0)"/>
+     <use xlink:href="#Archivo-Regular-52" transform="translate(456.640625 0)"/>
+     <use xlink:href="#Archivo-Regular-4b" transform="translate(512.9375 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(567.734375 0)"/>
+     <use xlink:href="#Archivo-Regular-1e" transform="translate(588.640625 0)"/>
+     <use xlink:href="#Archivo-Regular-16" transform="translate(642.234375 0)"/>
+     <use xlink:href="#Archivo-Regular-b" transform="translate(715.828125 0)"/>
     </g>
    </g>
    <g id="text_22">

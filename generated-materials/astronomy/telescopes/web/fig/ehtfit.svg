@@ -232,8 +232,8 @@ L 0 2
      </g>
     </g>
     <g id="text_3">
-     <!-- measured amplitude (Jy) -->
-     <g style="fill: #17181c" transform="translate(69.309063 160.747) scale(0.09 -0.09)">
+     <!-- measured strength (Jy) -->
+     <g style="fill: #17181c" transform="translate(72.639766 160.747) scale(0.09 -0.09)">
       <defs>
        <path id="Archivo-Regular-5e" d="M 442 0 
 L 442 3366 
@@ -505,64 +505,6 @@ Q 1434 416 1722 416
 z
 " transform="scale(0.015625)"/>
        <path id="Archivo-Regular-de" transform="scale(0.015625)"/>
-       <path id="Archivo-Regular-69" d="M 442 -1107 
-L 442 3366 
-L 890 3366 
-L 947 2886 
-L 992 2886 
-Q 1165 3168 1433 3305 
-Q 1702 3443 2042 3443 
-Q 2464 3443 2758 3257 
-Q 3053 3072 3213 2678 
-Q 3373 2285 3373 1658 
-Q 3373 1069 3209 681 
-Q 3046 294 2752 108 
-Q 2458 -77 2067 -77 
-Q 1850 -77 1658 -25 
-Q 1466 26 1312 138 
-Q 1158 250 1043 422 
-L 1005 422 
-L 1005 -1107 
-L 442 -1107 
-z
-M 1888 416 
-Q 2202 416 2400 541 
-Q 2598 666 2694 931 
-Q 2790 1197 2790 1613 
-L 2790 1747 
-Q 2790 2189 2688 2454 
-Q 2586 2720 2390 2835 
-Q 2195 2950 1907 2950 
-Q 1594 2950 1392 2812 
-Q 1190 2675 1097 2400 
-Q 1005 2125 1005 1728 
-L 1005 1632 
-Q 1005 1280 1072 1046 
-Q 1139 813 1264 672 
-Q 1389 531 1549 473 
-Q 1709 416 1888 416 
-z
-" transform="scale(0.015625)"/>
-       <path id="Archivo-Regular-5d" d="M 442 0 
-L 442 4627 
-L 1005 4627 
-L 1005 0 
-L 442 0 
-z
-" transform="scale(0.015625)"/>
-       <path id="Archivo-Regular-53" d="M 442 4000 
-L 442 4627 
-L 1005 4627 
-L 1005 4000 
-L 442 4000 
-z
-M 442 0 
-L 442 3366 
-L 1005 3366 
-L 1005 0 
-L 442 0 
-z
-" transform="scale(0.015625)"/>
        <path id="Archivo-Regular-6f" d="M 1229 -77 
 Q 966 -77 819 22 
 Q 672 122 608 285 
@@ -585,6 +527,122 @@ L 1741 26
 Q 1677 -6 1587 -25 
 Q 1498 -45 1405 -61 
 Q 1312 -77 1229 -77 
+z
+" transform="scale(0.015625)"/>
+       <path id="Archivo-Regular-5f" d="M 442 0 
+L 442 3366 
+L 896 3366 
+L 947 2861 
+L 992 2861 
+Q 1126 3066 1296 3194 
+Q 1466 3322 1674 3382 
+Q 1882 3443 2118 3443 
+Q 2438 3443 2678 3334 
+Q 2918 3226 3056 2982 
+Q 3194 2739 3194 2323 
+L 3194 0 
+L 2630 0 
+L 2630 2246 
+Q 2630 2458 2576 2592 
+Q 2522 2726 2429 2803 
+Q 2336 2880 2205 2912 
+Q 2074 2944 1914 2944 
+Q 1677 2944 1465 2829 
+Q 1254 2714 1129 2496 
+Q 1005 2278 1005 1978 
+L 1005 0 
+L 442 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="Archivo-Regular-51" d="M 1011 -1165 
+Q 768 -1165 563 -1065 
+Q 358 -966 236 -780 
+Q 115 -595 115 -339 
+Q 115 -58 272 128 
+Q 429 314 646 403 
+Q 486 480 396 617 
+Q 307 755 307 922 
+Q 307 1146 470 1299 
+Q 634 1453 870 1504 
+Q 653 1645 528 1865 
+Q 403 2086 403 2355 
+Q 403 2675 553 2918 
+Q 704 3162 1014 3302 
+Q 1325 3443 1773 3443 
+Q 1978 3443 2157 3414 
+Q 2336 3386 2477 3322 
+Q 2701 3424 2813 3584 
+Q 2925 3744 2950 3910 
+L 3507 3910 
+Q 3507 3718 3420 3548 
+Q 3334 3379 3187 3267 
+Q 3040 3155 2829 3117 
+Q 2989 2963 3069 2771 
+Q 3149 2579 3149 2355 
+Q 3149 2035 2998 1788 
+Q 2848 1542 2547 1401 
+Q 2246 1261 1792 1261 
+L 1267 1261 
+Q 1094 1261 985 1193 
+Q 877 1126 877 979 
+Q 877 851 985 771 
+Q 1094 691 1267 691 
+L 2637 691 
+Q 3008 691 3245 444 
+Q 3482 198 3482 -186 
+Q 3482 -461 3344 -681 
+Q 3206 -902 2960 -1033 
+Q 2714 -1165 2387 -1165 
+L 1011 -1165 
+z
+M 1171 -736 
+L 2381 -736 
+Q 2528 -736 2649 -675 
+Q 2771 -614 2841 -505 
+Q 2912 -397 2912 -269 
+Q 2912 -51 2784 77 
+Q 2656 205 2464 205 
+L 1171 205 
+Q 966 205 825 67 
+Q 685 -70 685 -269 
+Q 685 -480 825 -608 
+Q 966 -736 1171 -736 
+z
+M 1779 1683 
+Q 2189 1683 2387 1862 
+Q 2586 2042 2586 2355 
+Q 2586 2662 2387 2841 
+Q 2189 3021 1779 3021 
+Q 1370 3021 1168 2841 
+Q 966 2662 966 2355 
+Q 966 2157 1056 2003 
+Q 1146 1850 1325 1766 
+Q 1504 1683 1779 1683 
+z
+" transform="scale(0.015625)"/>
+       <path id="Archivo-Regular-52" d="M 442 0 
+L 442 4627 
+L 1005 4627 
+L 1005 2944 
+L 1050 2944 
+Q 1178 3117 1338 3225 
+Q 1498 3334 1693 3388 
+Q 1888 3443 2118 3443 
+Q 2438 3443 2678 3334 
+Q 2918 3226 3056 2982 
+Q 3194 2739 3194 2323 
+L 3194 0 
+L 2630 0 
+L 2630 2246 
+Q 2630 2458 2576 2592 
+Q 2522 2726 2429 2803 
+Q 2336 2880 2205 2912 
+Q 2074 2944 1914 2944 
+Q 1677 2944 1465 2832 
+Q 1254 2720 1129 2505 
+Q 1005 2291 1005 1978 
+L 1005 0 
+L 442 0 
 z
 " transform="scale(0.015625)"/>
        <path id="Archivo-Regular-c7" d="M 1587 -1005 
@@ -674,20 +732,19 @@ z
       <use xlink:href="#Archivo-Regular-4b" transform="translate(334.703125 0)"/>
       <use xlink:href="#Archivo-Regular-49" transform="translate(389.5 0)"/>
       <use xlink:href="#Archivo-Regular-de" transform="translate(446.203125 0)"/>
-      <use xlink:href="#Archivo-Regular-3e" transform="translate(467.109375 0)"/>
-      <use xlink:href="#Archivo-Regular-5e" transform="translate(521.609375 0)"/>
-      <use xlink:href="#Archivo-Regular-69" transform="translate(607.609375 0)"/>
-      <use xlink:href="#Archivo-Regular-5d" transform="translate(664.3125 0)"/>
-      <use xlink:href="#Archivo-Regular-53" transform="translate(686.8125 0)"/>
-      <use xlink:href="#Archivo-Regular-6f" transform="translate(709.3125 0)"/>
-      <use xlink:href="#Archivo-Regular-70" transform="translate(739.015625 0)"/>
-      <use xlink:href="#Archivo-Regular-49" transform="translate(795.21875 0)"/>
-      <use xlink:href="#Archivo-Regular-4b" transform="translate(851.921875 0)"/>
-      <use xlink:href="#Archivo-Regular-de" transform="translate(906.71875 0)"/>
-      <use xlink:href="#Archivo-Regular-c7" transform="translate(927.625 0)"/>
-      <use xlink:href="#Archivo-Regular-1c" transform="translate(963.125 0)"/>
-      <use xlink:href="#Archivo-Regular-78" transform="translate(1019.03125 0)"/>
-      <use xlink:href="#Archivo-Regular-c8" transform="translate(1069.4375 0)"/>
+      <use xlink:href="#Archivo-Regular-6d" transform="translate(467.109375 0)"/>
+      <use xlink:href="#Archivo-Regular-6f" transform="translate(518.109375 0)"/>
+      <use xlink:href="#Archivo-Regular-6c" transform="translate(547.8125 0)"/>
+      <use xlink:href="#Archivo-Regular-4b" transform="translate(580.015625 0)"/>
+      <use xlink:href="#Archivo-Regular-5f" transform="translate(634.8125 0)"/>
+      <use xlink:href="#Archivo-Regular-51" transform="translate(691.109375 0)"/>
+      <use xlink:href="#Archivo-Regular-6f" transform="translate(746.703125 0)"/>
+      <use xlink:href="#Archivo-Regular-52" transform="translate(776.40625 0)"/>
+      <use xlink:href="#Archivo-Regular-de" transform="translate(832.703125 0)"/>
+      <use xlink:href="#Archivo-Regular-c7" transform="translate(853.609375 0)"/>
+      <use xlink:href="#Archivo-Regular-1c" transform="translate(889.109375 0)"/>
+      <use xlink:href="#Archivo-Regular-78" transform="translate(945.015625 0)"/>
+      <use xlink:href="#Archivo-Regular-c8" transform="translate(995.421875 0)"/>
      </g>
     </g>
    </g>
@@ -1075,7 +1132,7 @@ L 212.63 133.14
 " style="fill: none; stroke: #62656e; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_6">
-    <!-- From the image (Jy) -->
+    <!-- From the picture (Jy) -->
     <g style="fill: #17181c" transform="translate(25.43125 11.221) scale(0.095 -0.095)">
      <defs>
       <path id="Archivo-SemiBold-14" d="M 486 0 
@@ -1269,6 +1326,44 @@ Q 1274 2656 1184 2483
 Q 1094 2310 1062 2042 
 z
 " transform="scale(0.015625)"/>
+      <path id="Archivo-SemiBold-69" d="M 416 -1107 
+L 416 3366 
+L 1062 3366 
+L 1126 2918 
+L 1171 2918 
+Q 1338 3181 1606 3312 
+Q 1875 3443 2202 3443 
+Q 2618 3443 2915 3257 
+Q 3213 3072 3376 2681 
+Q 3539 2291 3539 1677 
+Q 3539 1075 3372 684 
+Q 3206 294 2915 108 
+Q 2624 -77 2246 -77 
+Q 2016 -77 1824 -25 
+Q 1632 26 1485 131 
+Q 1338 237 1235 390 
+L 1197 390 
+L 1197 -1107 
+L 416 -1107 
+z
+M 1958 595 
+Q 2246 595 2416 707 
+Q 2586 819 2659 1049 
+Q 2733 1280 2733 1632 
+L 2733 1722 
+Q 2733 2080 2659 2313 
+Q 2586 2547 2416 2659 
+Q 2246 2771 1958 2771 
+Q 1696 2771 1526 2649 
+Q 1357 2528 1277 2294 
+Q 1197 2061 1197 1722 
+L 1197 1645 
+Q 1197 1395 1241 1200 
+Q 1286 1005 1379 870 
+Q 1472 736 1616 665 
+Q 1760 595 1958 595 
+z
+" transform="scale(0.015625)"/>
       <path id="Archivo-SemiBold-53" d="M 416 3885 
 L 416 4627 
 L 1197 4627 
@@ -1282,125 +1377,60 @@ L 1197 0
 L 416 0 
 z
 " transform="scale(0.015625)"/>
-      <path id="Archivo-SemiBold-3e" d="M 1280 -77 
-Q 1139 -77 956 -41 
-Q 774 -6 604 90 
-Q 435 186 326 374 
-Q 218 563 218 870 
-Q 218 1216 371 1443 
-Q 525 1670 803 1801 
-Q 1082 1933 1469 1987 
-Q 1856 2042 2317 2042 
-L 2317 2317 
-Q 2317 2464 2272 2579 
-Q 2227 2694 2108 2761 
-Q 1990 2829 1754 2829 
-Q 1517 2829 1382 2771 
-Q 1248 2714 1197 2630 
-Q 1146 2547 1146 2458 
-L 1146 2368 
-L 390 2368 
-Q 384 2400 384 2432 
-Q 384 2464 384 2509 
-Q 384 2797 557 3008 
-Q 730 3219 1037 3331 
-Q 1344 3443 1747 3443 
-Q 2208 3443 2505 3315 
-Q 2803 3187 2950 2950 
-Q 3098 2714 3098 2374 
-L 3098 787 
-Q 3098 666 3168 614 
-Q 3238 563 3322 563 
-L 3526 563 
-L 3526 26 
-Q 3462 0 3340 -35 
-Q 3219 -70 3040 -70 
-Q 2874 -70 2742 -16 
-Q 2611 38 2521 140 
-Q 2432 243 2394 384 
-L 2355 384 
-Q 2246 250 2096 144 
-Q 1946 38 1744 -19 
-Q 1542 -77 1280 -77 
-z
-M 1517 563 
-Q 1709 563 1859 620 
-Q 2010 678 2109 780 
-Q 2208 883 2262 1030 
-Q 2317 1178 2317 1350 
-L 2317 1504 
-Q 1965 1504 1667 1459 
-Q 1370 1414 1194 1292 
-Q 1018 1171 1018 947 
-Q 1018 832 1072 745 
-Q 1126 659 1238 611 
-Q 1350 563 1517 563 
+      <path id="Archivo-SemiBold-47" d="M 1818 -77 
+Q 1293 -77 944 112 
+Q 595 301 422 691 
+Q 250 1082 250 1683 
+Q 250 2291 426 2678 
+Q 602 3066 950 3254 
+Q 1299 3443 1818 3443 
+Q 2157 3443 2419 3360 
+Q 2682 3277 2870 3107 
+Q 3059 2938 3155 2688 
+Q 3251 2438 3251 2106 
+L 2458 2106 
+Q 2458 2342 2387 2496 
+Q 2317 2650 2173 2730 
+Q 2029 2810 1805 2810 
+Q 1542 2810 1376 2688 
+Q 1210 2566 1130 2326 
+Q 1050 2086 1050 1722 
+L 1050 1638 
+Q 1050 1280 1130 1037 
+Q 1210 794 1382 675 
+Q 1555 557 1837 557 
+Q 2054 557 2198 637 
+Q 2342 717 2419 877 
+Q 2496 1037 2496 1261 
+L 3251 1261 
+Q 3251 947 3155 697 
+Q 3059 448 2873 275 
+Q 2688 102 2422 12 
+Q 2157 -77 1818 -77 
 z
 " transform="scale(0.015625)"/>
-      <path id="Archivo-SemiBold-51" d="M 973 -1165 
-Q 749 -1165 550 -1075 
-Q 352 -986 230 -810 
-Q 109 -634 109 -378 
-Q 109 -96 272 67 
-Q 435 230 634 314 
-Q 486 390 393 518 
-Q 301 646 301 826 
-Q 301 1069 480 1213 
-Q 659 1357 890 1402 
-Q 653 1549 528 1779 
-Q 403 2010 403 2304 
-Q 403 2656 572 2909 
-Q 742 3162 1068 3302 
-Q 1395 3443 1856 3443 
-Q 2042 3443 2214 3417 
-Q 2387 3392 2528 3341 
-Q 2752 3475 2835 3644 
-Q 2918 3814 2925 3923 
-L 3686 3923 
-Q 3686 3699 3600 3526 
-Q 3514 3354 3360 3242 
-Q 3206 3130 2989 3078 
-Q 3149 2938 3232 2739 
-Q 3315 2541 3315 2304 
-Q 3315 1952 3152 1696 
-Q 2989 1440 2672 1299 
-Q 2355 1158 1894 1158 
-L 1376 1158 
-Q 1242 1158 1168 1100 
-Q 1094 1043 1094 941 
-Q 1094 858 1161 794 
-Q 1229 730 1350 730 
-L 2822 730 
-Q 3200 730 3446 483 
-Q 3693 237 3693 -147 
-Q 3693 -435 3542 -665 
-Q 3392 -896 3123 -1030 
-Q 2854 -1165 2496 -1165 
-L 973 -1165 
-z
-M 1254 -602 
-L 2490 -602 
-Q 2611 -602 2704 -560 
-Q 2797 -518 2851 -441 
-Q 2906 -365 2906 -269 
-Q 2906 -102 2800 -19 
-Q 2694 64 2541 64 
-L 1254 64 
-Q 1101 64 998 -29 
-Q 896 -122 896 -269 
-Q 896 -416 995 -509 
-Q 1094 -602 1254 -602 
-z
-M 1862 1709 
-Q 2202 1709 2371 1865 
-Q 2541 2022 2541 2304 
-Q 2541 2586 2371 2739 
-Q 2202 2893 1862 2893 
-Q 1523 2893 1353 2739 
-Q 1184 2586 1184 2304 
-Q 1184 2118 1257 1984 
-Q 1331 1850 1481 1779 
-Q 1632 1709 1862 1709 
+      <path id="Archivo-SemiBold-70" d="M 1485 -77 
+Q 998 -77 694 188 
+Q 390 454 390 1094 
+L 390 3366 
+L 1171 3366 
+L 1171 1235 
+Q 1171 1056 1212 937 
+Q 1254 819 1334 745 
+Q 1414 672 1529 640 
+Q 1645 608 1786 608 
+Q 1997 608 2166 710 
+Q 2336 813 2435 995 
+Q 2534 1178 2534 1408 
+L 2534 3366 
+L 3315 3366 
+L 3315 0 
+L 2669 0 
+L 2605 448 
+L 2560 448 
+Q 2445 294 2288 176 
+Q 2131 58 1929 -9 
+Q 1728 -77 1485 -77 
 z
 " transform="scale(0.015625)"/>
       <path id="Archivo-SemiBold-c7" d="M 1498 -1005 
@@ -1490,16 +1520,18 @@ z
      <use xlink:href="#Archivo-SemiBold-52" transform="translate(293.40625 0)"/>
      <use xlink:href="#Archivo-SemiBold-4b" transform="translate(351.8125 0)"/>
      <use xlink:href="#Archivo-SemiBold-de" transform="translate(407.90625 0)"/>
-     <use xlink:href="#Archivo-SemiBold-53" transform="translate(427.90625 0)"/>
-     <use xlink:href="#Archivo-SemiBold-5e" transform="translate(453.109375 0)"/>
-     <use xlink:href="#Archivo-SemiBold-3e" transform="translate(539.203125 0)"/>
-     <use xlink:href="#Archivo-SemiBold-51" transform="translate(594.796875 0)"/>
-     <use xlink:href="#Archivo-SemiBold-4b" transform="translate(653.890625 0)"/>
-     <use xlink:href="#Archivo-SemiBold-de" transform="translate(709.984375 0)"/>
-     <use xlink:href="#Archivo-SemiBold-c7" transform="translate(729.984375 0)"/>
-     <use xlink:href="#Archivo-SemiBold-1c" transform="translate(765.6875 0)"/>
-     <use xlink:href="#Archivo-SemiBold-78" transform="translate(824.1875 0)"/>
-     <use xlink:href="#Archivo-SemiBold-c8" transform="translate(877.09375 0)"/>
+     <use xlink:href="#Archivo-SemiBold-69" transform="translate(427.90625 0)"/>
+     <use xlink:href="#Archivo-SemiBold-53" transform="translate(487.109375 0)"/>
+     <use xlink:href="#Archivo-SemiBold-47" transform="translate(512.3125 0)"/>
+     <use xlink:href="#Archivo-SemiBold-6f" transform="translate(567.015625 0)"/>
+     <use xlink:href="#Archivo-SemiBold-70" transform="translate(598.421875 0)"/>
+     <use xlink:href="#Archivo-SemiBold-6c" transform="translate(656.71875 0)"/>
+     <use xlink:href="#Archivo-SemiBold-4b" transform="translate(691.921875 0)"/>
+     <use xlink:href="#Archivo-SemiBold-de" transform="translate(748.015625 0)"/>
+     <use xlink:href="#Archivo-SemiBold-c7" transform="translate(768.015625 0)"/>
+     <use xlink:href="#Archivo-SemiBold-1c" transform="translate(803.71875 0)"/>
+     <use xlink:href="#Archivo-SemiBold-78" transform="translate(862.21875 0)"/>
+     <use xlink:href="#Archivo-SemiBold-c8" transform="translate(915.125 0)"/>
     </g>
    </g>
   </g>
@@ -1720,6 +1752,13 @@ Q 2592 122 2336 22
 Q 2080 -77 1722 -77 
 z
 " transform="scale(0.015625)"/>
+       <path id="Archivo-Regular-5d" d="M 442 0 
+L 442 4627 
+L 1005 4627 
+L 1005 0 
+L 442 0 
+z
+" transform="scale(0.015625)"/>
        <path id="Archivo-Regular-61" d="M 1824 -77 
 Q 1312 -77 963 112 
 Q 614 301 432 691 
@@ -1751,95 +1790,42 @@ Q 1056 653 1277 525
 Q 1498 397 1824 397 
 z
 " transform="scale(0.015625)"/>
-       <path id="Archivo-Regular-52" d="M 442 0 
-L 442 4627 
-L 1005 4627 
-L 1005 2944 
-L 1050 2944 
-Q 1178 3117 1338 3225 
-Q 1498 3334 1693 3388 
-Q 1888 3443 2118 3443 
-Q 2438 3443 2678 3334 
-Q 2918 3226 3056 2982 
-Q 3194 2739 3194 2323 
-L 3194 0 
-L 2630 0 
-L 2630 2246 
-Q 2630 2458 2576 2592 
-Q 2522 2726 2429 2803 
-Q 2336 2880 2205 2912 
-Q 2074 2944 1914 2944 
-Q 1677 2944 1465 2832 
-Q 1254 2720 1129 2505 
-Q 1005 2291 1005 1978 
-L 1005 0 
-L 442 0 
+       <path id="Archivo-Regular-69" d="M 442 -1107 
+L 442 3366 
+L 890 3366 
+L 947 2886 
+L 992 2886 
+Q 1165 3168 1433 3305 
+Q 1702 3443 2042 3443 
+Q 2464 3443 2758 3257 
+Q 3053 3072 3213 2678 
+Q 3373 2285 3373 1658 
+Q 3373 1069 3209 681 
+Q 3046 294 2752 108 
+Q 2458 -77 2067 -77 
+Q 1850 -77 1658 -25 
+Q 1466 26 1312 138 
+Q 1158 250 1043 422 
+L 1005 422 
+L 1005 -1107 
+L 442 -1107 
 z
-" transform="scale(0.015625)"/>
-       <path id="Archivo-Regular-51" d="M 1011 -1165 
-Q 768 -1165 563 -1065 
-Q 358 -966 236 -780 
-Q 115 -595 115 -339 
-Q 115 -58 272 128 
-Q 429 314 646 403 
-Q 486 480 396 617 
-Q 307 755 307 922 
-Q 307 1146 470 1299 
-Q 634 1453 870 1504 
-Q 653 1645 528 1865 
-Q 403 2086 403 2355 
-Q 403 2675 553 2918 
-Q 704 3162 1014 3302 
-Q 1325 3443 1773 3443 
-Q 1978 3443 2157 3414 
-Q 2336 3386 2477 3322 
-Q 2701 3424 2813 3584 
-Q 2925 3744 2950 3910 
-L 3507 3910 
-Q 3507 3718 3420 3548 
-Q 3334 3379 3187 3267 
-Q 3040 3155 2829 3117 
-Q 2989 2963 3069 2771 
-Q 3149 2579 3149 2355 
-Q 3149 2035 2998 1788 
-Q 2848 1542 2547 1401 
-Q 2246 1261 1792 1261 
-L 1267 1261 
-Q 1094 1261 985 1193 
-Q 877 1126 877 979 
-Q 877 851 985 771 
-Q 1094 691 1267 691 
-L 2637 691 
-Q 3008 691 3245 444 
-Q 3482 198 3482 -186 
-Q 3482 -461 3344 -681 
-Q 3206 -902 2960 -1033 
-Q 2714 -1165 2387 -1165 
-L 1011 -1165 
-z
-M 1171 -736 
-L 2381 -736 
-Q 2528 -736 2649 -675 
-Q 2771 -614 2841 -505 
-Q 2912 -397 2912 -269 
-Q 2912 -51 2784 77 
-Q 2656 205 2464 205 
-L 1171 205 
-Q 966 205 825 67 
-Q 685 -70 685 -269 
-Q 685 -480 825 -608 
-Q 966 -736 1171 -736 
-z
-M 1779 1683 
-Q 2189 1683 2387 1862 
-Q 2586 2042 2586 2355 
-Q 2586 2662 2387 2841 
-Q 2189 3021 1779 3021 
-Q 1370 3021 1168 2841 
-Q 966 2662 966 2355 
-Q 966 2157 1056 2003 
-Q 1146 1850 1325 1766 
-Q 1504 1683 1779 1683 
+M 1888 416 
+Q 2202 416 2400 541 
+Q 2598 666 2694 931 
+Q 2790 1197 2790 1613 
+L 2790 1747 
+Q 2790 2189 2688 2454 
+Q 2586 2720 2390 2835 
+Q 2195 2950 1907 2950 
+Q 1594 2950 1392 2812 
+Q 1190 2675 1097 2400 
+Q 1005 2125 1005 1728 
+L 1005 1632 
+Q 1005 1280 1072 1046 
+Q 1139 813 1264 672 
+Q 1389 531 1549 473 
+Q 1709 416 1888 416 
 z
 " transform="scale(0.015625)"/>
       </defs>
@@ -2411,7 +2397,7 @@ L 451.31 133.14
 " style="fill: none; stroke: #62656e; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_16">
-    <!-- From the image (degrees) -->
+    <!-- From the picture (degrees) -->
     <g style="fill: #17181c" transform="translate(264.11125 11.221) scale(0.095 -0.095)">
      <defs>
       <path id="Archivo-SemiBold-49" d="M 1587 -77 
@@ -2450,6 +2436,72 @@ L 1056 1632
 Q 1056 1280 1129 1049 
 Q 1203 819 1372 707 
 Q 1542 595 1830 595 
+z
+" transform="scale(0.015625)"/>
+      <path id="Archivo-SemiBold-51" d="M 973 -1165 
+Q 749 -1165 550 -1075 
+Q 352 -986 230 -810 
+Q 109 -634 109 -378 
+Q 109 -96 272 67 
+Q 435 230 634 314 
+Q 486 390 393 518 
+Q 301 646 301 826 
+Q 301 1069 480 1213 
+Q 659 1357 890 1402 
+Q 653 1549 528 1779 
+Q 403 2010 403 2304 
+Q 403 2656 572 2909 
+Q 742 3162 1068 3302 
+Q 1395 3443 1856 3443 
+Q 2042 3443 2214 3417 
+Q 2387 3392 2528 3341 
+Q 2752 3475 2835 3644 
+Q 2918 3814 2925 3923 
+L 3686 3923 
+Q 3686 3699 3600 3526 
+Q 3514 3354 3360 3242 
+Q 3206 3130 2989 3078 
+Q 3149 2938 3232 2739 
+Q 3315 2541 3315 2304 
+Q 3315 1952 3152 1696 
+Q 2989 1440 2672 1299 
+Q 2355 1158 1894 1158 
+L 1376 1158 
+Q 1242 1158 1168 1100 
+Q 1094 1043 1094 941 
+Q 1094 858 1161 794 
+Q 1229 730 1350 730 
+L 2822 730 
+Q 3200 730 3446 483 
+Q 3693 237 3693 -147 
+Q 3693 -435 3542 -665 
+Q 3392 -896 3123 -1030 
+Q 2854 -1165 2496 -1165 
+L 973 -1165 
+z
+M 1254 -602 
+L 2490 -602 
+Q 2611 -602 2704 -560 
+Q 2797 -518 2851 -441 
+Q 2906 -365 2906 -269 
+Q 2906 -102 2800 -19 
+Q 2694 64 2541 64 
+L 1254 64 
+Q 1101 64 998 -29 
+Q 896 -122 896 -269 
+Q 896 -416 995 -509 
+Q 1094 -602 1254 -602 
+z
+M 1862 1709 
+Q 2202 1709 2371 1865 
+Q 2541 2022 2541 2304 
+Q 2541 2586 2371 2739 
+Q 2202 2893 1862 2893 
+Q 1523 2893 1353 2739 
+Q 1184 2586 1184 2304 
+Q 1184 2118 1257 1984 
+Q 1331 1850 1481 1779 
+Q 1632 1709 1862 1709 
 z
 " transform="scale(0.015625)"/>
       <path id="Archivo-SemiBold-6d" d="M 1728 -77 
@@ -2517,21 +2569,23 @@ z
      <use xlink:href="#Archivo-SemiBold-52" transform="translate(293.40625 0)"/>
      <use xlink:href="#Archivo-SemiBold-4b" transform="translate(351.8125 0)"/>
      <use xlink:href="#Archivo-SemiBold-de" transform="translate(407.90625 0)"/>
-     <use xlink:href="#Archivo-SemiBold-53" transform="translate(427.90625 0)"/>
-     <use xlink:href="#Archivo-SemiBold-5e" transform="translate(453.109375 0)"/>
-     <use xlink:href="#Archivo-SemiBold-3e" transform="translate(539.203125 0)"/>
-     <use xlink:href="#Archivo-SemiBold-51" transform="translate(594.796875 0)"/>
-     <use xlink:href="#Archivo-SemiBold-4b" transform="translate(653.890625 0)"/>
-     <use xlink:href="#Archivo-SemiBold-de" transform="translate(709.984375 0)"/>
-     <use xlink:href="#Archivo-SemiBold-c7" transform="translate(729.984375 0)"/>
-     <use xlink:href="#Archivo-SemiBold-49" transform="translate(765.6875 0)"/>
-     <use xlink:href="#Archivo-SemiBold-4b" transform="translate(824.890625 0)"/>
-     <use xlink:href="#Archivo-SemiBold-51" transform="translate(880.984375 0)"/>
-     <use xlink:href="#Archivo-SemiBold-6c" transform="translate(940.078125 0)"/>
-     <use xlink:href="#Archivo-SemiBold-4b" transform="translate(975.28125 0)"/>
-     <use xlink:href="#Archivo-SemiBold-4b" transform="translate(1031.375 0)"/>
-     <use xlink:href="#Archivo-SemiBold-6d" transform="translate(1087.46875 0)"/>
-     <use xlink:href="#Archivo-SemiBold-c8" transform="translate(1141.5625 0)"/>
+     <use xlink:href="#Archivo-SemiBold-69" transform="translate(427.90625 0)"/>
+     <use xlink:href="#Archivo-SemiBold-53" transform="translate(487.109375 0)"/>
+     <use xlink:href="#Archivo-SemiBold-47" transform="translate(512.3125 0)"/>
+     <use xlink:href="#Archivo-SemiBold-6f" transform="translate(567.015625 0)"/>
+     <use xlink:href="#Archivo-SemiBold-70" transform="translate(598.421875 0)"/>
+     <use xlink:href="#Archivo-SemiBold-6c" transform="translate(656.71875 0)"/>
+     <use xlink:href="#Archivo-SemiBold-4b" transform="translate(691.921875 0)"/>
+     <use xlink:href="#Archivo-SemiBold-de" transform="translate(748.015625 0)"/>
+     <use xlink:href="#Archivo-SemiBold-c7" transform="translate(768.015625 0)"/>
+     <use xlink:href="#Archivo-SemiBold-49" transform="translate(803.71875 0)"/>
+     <use xlink:href="#Archivo-SemiBold-4b" transform="translate(862.921875 0)"/>
+     <use xlink:href="#Archivo-SemiBold-51" transform="translate(919.015625 0)"/>
+     <use xlink:href="#Archivo-SemiBold-6c" transform="translate(978.109375 0)"/>
+     <use xlink:href="#Archivo-SemiBold-4b" transform="translate(1013.3125 0)"/>
+     <use xlink:href="#Archivo-SemiBold-4b" transform="translate(1069.40625 0)"/>
+     <use xlink:href="#Archivo-SemiBold-6d" transform="translate(1125.5 0)"/>
+     <use xlink:href="#Archivo-SemiBold-c8" transform="translate(1179.59375 0)"/>
     </g>
    </g>
   </g>

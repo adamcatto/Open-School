@@ -1360,7 +1360,7 @@ L 332.55 169.25
 " style="fill: none; stroke: #62656e; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_14">
-    <!-- 2 × 10⁻²⁷: Ωh² = 1.07 -->
+    <!-- 2 × 10⁻²⁷: 1.07 is left -->
     <g style="fill: #0a9080" transform="translate(336.766737 107.049436) scale(0.085 -0.085)">
      <defs>
       <path id="Archivo-Regular-ec" d="M 1018 301 
@@ -1441,71 +1441,6 @@ L 1261 0
 L 634 0 
 z
 " transform="scale(0.015625)"/>
-      <path id="DejaVuSans-33d" d="M 4647 556 
-L 4647 0 
-L 2772 0 
-L 2772 556 
-Q 3325 859 3634 1378 
-Q 3944 1897 3944 2528 
-Q 3944 3278 3531 3731 
-Q 3119 4184 2444 4184 
-Q 1769 4184 1355 3729 
-Q 941 3275 941 2528 
-Q 941 1897 1250 1378 
-Q 1563 859 2119 556 
-L 2119 0 
-L 244 0 
-L 244 556 
-L 1241 556 
-Q 747 991 519 1456 
-Q 294 1922 294 2497 
-Q 294 3491 894 4106 
-Q 1491 4722 2444 4722 
-Q 3391 4722 3994 4106 
-Q 4594 3494 4594 2528 
-Q 4594 1922 4372 1459 
-Q 4150 997 3647 556 
-L 4647 556 
-z
-" transform="scale(0.015625)"/>
-      <path id="Archivo-Regular-52" d="M 442 0 
-L 442 4627 
-L 1005 4627 
-L 1005 2944 
-L 1050 2944 
-Q 1178 3117 1338 3225 
-Q 1498 3334 1693 3388 
-Q 1888 3443 2118 3443 
-Q 2438 3443 2678 3334 
-Q 2918 3226 3056 2982 
-Q 3194 2739 3194 2323 
-L 3194 0 
-L 2630 0 
-L 2630 2246 
-Q 2630 2458 2576 2592 
-Q 2522 2726 2429 2803 
-Q 2336 2880 2205 2912 
-Q 2074 2944 1914 2944 
-Q 1677 2944 1465 2832 
-Q 1254 2720 1129 2505 
-Q 1005 2291 1005 1978 
-L 1005 0 
-L 442 0 
-z
-" transform="scale(0.015625)"/>
-      <path id="Archivo-Regular-ee" d="M 486 2061 
-L 486 2547 
-L 3514 2547 
-L 3514 2061 
-L 486 2061 
-z
-M 486 710 
-L 486 1197 
-L 3514 1197 
-L 3514 710 
-L 486 710 
-z
-" transform="scale(0.015625)"/>
       <path id="Archivo-Regular-b6" d="M 570 0 
 L 570 672 
 L 1197 672 
@@ -1543,16 +1478,18 @@ z
      <use xlink:href="#DejaVuSans-b52" transform="translate(357.78125 0)"/>
      <use xlink:href="#Archivo-Regular-b8" transform="translate(397.875 0)"/>
      <use xlink:href="#Archivo-Regular-de" transform="translate(427.46875 0)"/>
-     <use xlink:href="#DejaVuSans-33d" transform="translate(448.375 0)"/>
-     <use xlink:href="#Archivo-Regular-52" transform="translate(524.796875 0)"/>
-     <use xlink:href="#Archivo-Regular-b0" transform="translate(581.09375 0)"/>
-     <use xlink:href="#Archivo-Regular-de" transform="translate(615.6875 0)"/>
-     <use xlink:href="#Archivo-Regular-ee" transform="translate(636.59375 0)"/>
-     <use xlink:href="#Archivo-Regular-de" transform="translate(699.09375 0)"/>
-     <use xlink:href="#Archivo-Regular-88" transform="translate(720 0)"/>
-     <use xlink:href="#Archivo-Regular-b6" transform="translate(772.09375 0)"/>
-     <use xlink:href="#Archivo-Regular-87" transform="translate(799.796875 0)"/>
-     <use xlink:href="#Archivo-Regular-8e" transform="translate(857.09375 0)"/>
+     <use xlink:href="#Archivo-Regular-88" transform="translate(448.375 0)"/>
+     <use xlink:href="#Archivo-Regular-b6" transform="translate(500.46875 0)"/>
+     <use xlink:href="#Archivo-Regular-87" transform="translate(528.171875 0)"/>
+     <use xlink:href="#Archivo-Regular-8e" transform="translate(585.46875 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(640.765625 0)"/>
+     <use xlink:href="#Archivo-Regular-53" transform="translate(661.671875 0)"/>
+     <use xlink:href="#Archivo-Regular-6d" transform="translate(684.171875 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(735.171875 0)"/>
+     <use xlink:href="#Archivo-Regular-5d" transform="translate(756.078125 0)"/>
+     <use xlink:href="#Archivo-Regular-4b" transform="translate(778.578125 0)"/>
+     <use xlink:href="#Archivo-Regular-50" transform="translate(833.375 0)"/>
+     <use xlink:href="#Archivo-Regular-6f" transform="translate(861.375 0)"/>
     </g>
    </g>
    <g id="text_15">
@@ -1755,6 +1692,33 @@ z
    <g id="text_17">
     <!-- if they stayed -->
     <g style="fill: #17181c" transform="translate(156.271693 144.872932) scale(0.085 -0.085)">
+     <defs>
+      <path id="Archivo-Regular-52" d="M 442 0 
+L 442 4627 
+L 1005 4627 
+L 1005 2944 
+L 1050 2944 
+Q 1178 3117 1338 3225 
+Q 1498 3334 1693 3388 
+Q 1888 3443 2118 3443 
+Q 2438 3443 2678 3334 
+Q 2918 3226 3056 2982 
+Q 3194 2739 3194 2323 
+L 3194 0 
+L 2630 0 
+L 2630 2246 
+Q 2630 2458 2576 2592 
+Q 2522 2726 2429 2803 
+Q 2336 2880 2205 2912 
+Q 2074 2944 1914 2944 
+Q 1677 2944 1465 2832 
+Q 1254 2720 1129 2505 
+Q 1005 2291 1005 1978 
+L 1005 0 
+L 442 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
      <use xlink:href="#Archivo-Regular-53"/>
      <use xlink:href="#Archivo-Regular-50" transform="translate(22.5 0)"/>
      <use xlink:href="#Archivo-Regular-de" transform="translate(50.5 0)"/>

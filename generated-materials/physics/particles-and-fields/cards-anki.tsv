@@ -161,56 +161,184 @@ Why are there no magnetic charges in this theory?	The magnetic field is a turn r
 What does the Aharonov–Bohm effect show?	Electrons are affected by a magnetic field that they never touch, through the angle round a loop that encloses it.	particles-and-fields::gauge
 The flux in the coil is raised until the stripes have moved by exactly one stripe. How does the pattern differ from the one without flux?	Not at all. An arrow that has turned once round points the same way again.	particles-and-fields::gauge
 Why did Tonomura’s group use a ring magnet covered with a superconductor?	So that no field could leak out and push the electrons on their way.	particles-and-fields::gauge
+What do the three colours of a quark correspond to in the theory?	Three amplitudes at each point. They are the sides of one arrow, and which direction is called “red” is a free choice.	particles-and-fields::colour
+A red quark turns green by giving off a gluon. What does the gluon carry?	Red and antigreen. Colour is conserved at the corner.	particles-and-fields::colour
+How many gluons are there, and why?	Eight. Three colours times three anticolours make nine, less the one combination that treats all colours alike. It would only turn the common phase.	particles-and-fields::colour
+Carry an electron’s arrow and a quark’s colour round a square whose opposite links are alike. What is the difference?	The arrow comes back unchanged. The colour may not, because the order of the turns matters.	particles-and-fields::colour
 What is new in a gauge theory where the order of turns matters?	The carriers carry the charge themselves, so they interact with each other.	particles-and-fields::colour
-How many gluons are there, and why?	Eight: the number of independent small turns in SU(3), the 3×3 matrices with U†U = 1 and determinant 1.	particles-and-fields::colour
+Why does F² contain corners with three and four gluons?	F has an extra part with two powers of A. Squaring gives terms with two, three and four powers.	particles-and-fields::colour
+What was the first direct evidence for gluons?	Events with three jets in one plane, at PETRA in 1979.	particles-and-fields::colour
 What combinations of quarks are found as free particles?	Only white (colourless) ones: quark–antiquark, three quarks, and rarer combinations.	particles-and-fields::colour
+What makes a combination of colours white?	It is the same for every choice of the colour axes, as the length of an arrow or the volume of a box is.	particles-and-fields::colour
+How do three quarks in the same wave with the same spin obey the exclusion principle?	They have one of each colour, in the combination that changes sign when any two are swapped.	particles-and-fields::colour
 What is asymptotic freedom?	The strong coupling shrinks as the energy rises (or the distance falls), because gluon loops strengthen colour at a distance more than quark loops hide it.	particles-and-fields::colour
+Why do gluon loops strengthen the force at a distance?	Gluons have spin 1 and colour, so they are strong magnets that line up with a field. A vacuum that strengthens magnetism must also strengthen the pull between charges, since εμ = 1.	particles-and-fields::colour
+By how much does 1/αₛ change when the energy doubles, near the mass of the Z?	It grows by about 0.85.	particles-and-fields::colour
+What is Λ_QCD?	The energy at which the running strong coupling becomes large, a few hundred MeV. It sets the size of the proton.	particles-and-fields::colour
+How do you read the energy of a quark pair from a loop on the grid?	A loop with sides R (space) and T (time) has the average e^(−V(R)T).	particles-and-fields::colour
+At strong coupling, why does the average of a loop fall with its area?	The whole inside must be covered with squares, and each costs the same factor.	particles-and-fields::colour
 What does “confinement” mean, and what is the evidence from lattice calculations?	Quarks and gluons are never seen alone. The energy of a quark–antiquark pair rises in proportion to their distance.	particles-and-fields::colour
+How strongly do a quark and an antiquark pull on each other at 1 fm?	With about 0.9 GeV per fm, the weight of some fifteen tonnes. The pull does not get weaker with distance.	particles-and-fields::colour
+In a family of mesons made of the same quarks, how does the spin depend on the mass?	It grows in proportion to the mass squared, as for a whirling tube with a fixed energy per length.	particles-and-fields::colour
+Why can you not pull a quark out by brute force?	The energy in the tube makes a new quark and antiquark. The tube snaps, and you get two mesons.	particles-and-fields::colour
 What is a jet?	A spray of particles along the direction of an energetic quark or gluon, made as its colour tube snaps again and again.	particles-and-fields::colour
-Where does most of the proton’s mass come from?	The energy of moving quarks and of the gluon field. The quark masses give about 1%.	particles-and-fields::colour
+Gluons have no mass. Why does the strong force not reach across a room?	Gluons have colour and are confined. Only white particles travel far, and the lightest of those is the pion, with a reach of 1.4 fm.	particles-and-fields::colour
+Where does most of the proton’s mass come from?	The energy of moving quarks and of the gluon field. The masses of its three quarks give about 1%.	particles-and-fields::colour
+What decides the size of a proton?	A compromise: squeezed quarks have more energy of motion, and a larger proton needs more tube.	particles-and-fields::colour
 What sets the scale of the proton’s mass, if QCD’s coupling is a pure number?	The energy at which the running coupling becomes strong, Λ_QCD, a few hundred MeV.	particles-and-fields::colour
 What does “spontaneously broken symmetry” mean?	The laws have a symmetry, but the lowest-energy state does not: it has picked one of many equal options.	particles-and-fields::higgs
+What has to happen to the tie of a field for the vacuum value to be different from zero?	It must push the field away from zero. A second pull, stronger at large values, then stops it at some distance.	particles-and-fields::higgs
+The tie pushes with 9R and the second pull is R³. At which value does the field rest?	At R = 3, where 9R = R³.	particles-and-fields::higgs
+Why does the filled vacuum not show who is moving?	The value of the Higgs field is a plain number, and all observers find the same one. It does not stream past anybody like air.	particles-and-fields::higgs
 What two kinds of ripple does the field in a hat-shaped energy have?	Around the ring: massless (Goldstone). Up the wall: massive (the Higgs boson).	particles-and-fields::higgs
+How do you read the mass of a ripple off the shape of the energy?	The curvature of the energy in that direction is the stiffness of the tie, and that is the mass squared.	particles-and-fields::higgs
+What does Goldstone’s theorem say?	If the vacuum picks one of many directions that a symmetry connects continuously, there is a ripple without mass.	particles-and-fields::higgs
+Why may a link be tied to the arrows of the vacuum, although it may not be tied to the angle zero?	Difference of the arrows minus link does not change when somebody resets a zero. The angle of the link alone does.	particles-and-fields::higgs
 How does a gauge carrier get a mass from the Higgs field?	The kinetic term |Dφ|² with a constant φ = v/√2 contains ½g²v²A², a mass term, with m = gv. (For the W it is ½gv.)	particles-and-fields::higgs
 What happens to the massless ripple around the ring in a gauge theory?	It becomes the third polarisation of the now massive carrier.	particles-and-fields::higgs
-Why does the photon stay massless?	Its generator, electric charge, leaves the vacuum’s direction unchanged.	particles-and-fields::higgs
+What does a photon inside a superconductor have in common with a W in empty space?	Both move through a field with a constant arrow that they act on. This gives them a mass and a short reach.	particles-and-fields::higgs
+Why does the photon stay massless?	It is the mixture of W³ and B whose two turns cancel on the vacuum’s arrow. Its generator, electric charge, leaves the vacuum unchanged.	particles-and-fields::higgs
 How are the masses of W and Z related?	m_W = m_Z cos θ_W.	particles-and-fields::higgs
+What did Gargamelle see in 1973 that a W cannot cause?	Neutrinos that kicked an electron or a nucleon without turning into a charged particle. This takes a Z.	particles-and-fields::higgs
+Which measurement tells us that the Higgs field has the value 246 GeV?	The lifetime of the muon. It gives G_F = 1/(√2v²).	particles-and-fields::higgs
+With g = 4 and g′ = 3, how do the masses of W and Z compare?	As 2 to 2.5. The angle has tan θ_W = 3/4, so cos θ_W = 0.8.	particles-and-fields::higgs
+Why does the electron need the Higgs field to turn from left-handed to right-handed?	The two carry different weak charge and hypercharge. The lower part of the Higgs field carries just the difference, and the vacuum is full of it.	particles-and-fields::higgs
 How is the mass of a matter particle related to the Higgs field?	m = yv/√2, where y is the strength with which it couples to the Higgs field.	particles-and-fields::higgs
 What does the theory predict about the Higgs boson’s coupling to different particles?	It is proportional to their mass (mass squared for W and Z in the usual convention).	particles-and-fields::higgs
+A Higgs boson decays into taus far more often than into muons. By about what factor, and why?	By the square of the ratio of their masses, about 280.	particles-and-fields::higgs
+Light has no mass. How can a Higgs boson decay into two photons?	Through a loop of heavy charged particles, such as W bosons and top quarks.	particles-and-fields::higgs
+What can the weak force do that no other force can?	Change one kind of quark or lepton into another, by giving off or absorbing a W.	particles-and-fields::sm
+How do the charges of two kinds of matter that a W joins differ?	By exactly one unit, the charge of the W. Up and down: +2/3 and −1/3. Neutrino and electron: 0 and −1.	particles-and-fields::sm
+How does the lifetime of a particle that decays weakly depend on its mass?	Roughly as 1/m⁵, for energies far below the W mass.	particles-and-fields::sm
+Why does a tau have five ways to decay where a muon has one?	Its W can become an electron or a muon with an antineutrino, or a quark pair in any of three colours.	particles-and-fields::sm
+What does a wall mirror do to a spin that points up, and to a flight upwards?	It reverses the spin and leaves the flight as it is.	particles-and-fields::sm
+What did Wu’s experiment show?	The weak force is not mirror-symmetric: cobalt nuclei emit electrons mostly against their spin.	particles-and-fields::sm
+How did Wu’s team make sure that a difference in the counts came from the spin?	They cooled the nuclei so that a magnetic field lined them up, then reversed the field and counted again.	particles-and-fields::sm
+A pion can decay to an electron or to a muon. Which is common, and why?	The muon. Spin forces the charged lepton to have the hand that the W does not make, and only its mass allows that. The electron has far too little.	particles-and-fields::sm
+Why must both particles from a decaying pion have the same hand?	The pion has no spin, so their spins are opposite. Their flights are opposite too.	particles-and-fields::sm
 What are the gauge freedoms of the Standard Model and their carriers?	SU(3) colour with 8 gluons, SU(2) weak with 3 carriers, U(1) hypercharge with 1. After the Higgs field acts: W⁺, W⁻, Z and the photon.	particles-and-fields::sm
 How is electric charge built from weak charge and hypercharge?	Q = T₃ + Y.	particles-and-fields::sm
 How do left- and right-handed matter differ in the Standard Model?	Left-handed particles come in weak pairs; right-handed ones do not feel the W at all.	particles-and-fields::sm
-What can the weak force do that no other force can?	Change one kind of quark or lepton into another, by giving off or absorbing a W.	particles-and-fields::sm
-What did Wu’s experiment show?	The weak force is not mirror-symmetric: cobalt nuclei emit electrons mostly against their spin.	particles-and-fields::sm
-How does the lifetime of a particle that decays weakly depend on its mass?	Roughly as 1/m⁵, for energies far below the W mass.	particles-and-fields::sm
+Why must two weak partners have the same hypercharge?	The weak axes are a free choice, so what one person calls “upper” is a mixture for another. A mixture can have only one hypercharge.	particles-and-fields::sm
+Why would a right-handed neutrino be so hard to notice?	It has no colour, no weak partner and no hypercharge, so it feels none of the three forces.	particles-and-fields::sm
+Which three tests must a term pass to be in the Lagrangian of the Standard Model?	It respects the gauge freedoms, it is the same for all observers, and its units are at most energy⁴.	particles-and-fields::sm
+Why is a plain mass term for the electron forbidden, and a term with the Higgs field allowed?	Left- and right-handed electrons differ in hypercharge by ½ and in weak partners. The Higgs field makes up for both.	particles-and-fields::sm
+A reaction is never seen, although there is enough energy. What do you conclude?	Some rule forbids it. What is not forbidden happens, if rarely.	particles-and-fields::sm
+Why is the number of baryons conserved in the Standard Model?	Nobody put it in. No term that would change it passes all the tests, because it would have units of energy⁶.	particles-and-fields::sm
 What is a gauge anomaly, and why must it cancel?	A gauge symmetry of the action that the quantum theory cannot keep. Charge would not be conserved and the theory would contradict itself.	particles-and-fields::sm
-What cancels the anomalies of the leptons?	Those of the quarks, with exactly three colours.	particles-and-fields::sm
+Particles without mass fly right and left on a ring, all with charge 1. A field pushes every momentum up by three steps. What appears?	Three particles that fly right and three holes among those that fly left. The total charge is zero.	particles-and-fields::sm
+Why is the leak of charge proportional to the cube of the charge?	One factor for the push of the electric field, one for the number of lanes in the magnetic field, one for the charge that each new particle carries.	particles-and-fields::sm
+Why is there no such leak in electricity alone?	Left- and right-handed particles have the same electric charge and leak with opposite signs.	particles-and-fields::sm
+What cancels the anomalies of the leptons?	Those of the quarks, with the charges they have and three colours.	particles-and-fields::sm
+Why do proton and electron have exactly opposite charges, in the Standard Model?	The anomaly sums fix the ratios of the charges. For any hypercharge y of the quark pair, the proton gets 6y and the electron −6y.	particles-and-fields::sm
+Why did physicists expect a top quark after the bottom quark was found?	The bottom needed a weak partner, and without it the anomalies of the third family would not cancel.	particles-and-fields::sm
+How do we know that there are three kinds of light neutrino?	Each kind is a way for the Z to decay and adds to its width. The measured width fits 2.996 ± 0.007 kinds.	particles-and-fields::sm
 Roughly how many numbers must be measured to fix the Standard Model?	19, plus seven or more for neutrino masses and mixing.	particles-and-fields::sm
+How could the mass of the Higgs boson be estimated before it was found?	It goes round in loops and shifts other quantities a little, such as the mass of the W.	particles-and-fields::sm
+Why can no detector see a Z boson itself?	It lives about 3 × 10⁻²⁵ s and moves less than the width of a proton. Only its pieces reach the instruments.	particles-and-fields::evidence
 Which layers does a muon cross in a collider detector, and what does a photon leave?	A muon crosses all layers and is seen in the outermost chambers. A photon leaves no track, only a shower in the first calorimeter.	particles-and-fields::evidence
-How is the momentum of a charged particle measured?	From the bend of its track in a magnetic field: p [GeV] = 0.3 B [T] R [m].	particles-and-fields::evidence
+Why does a heavy crystal stop an electron, but not a proton?	An electron starts a shower, which doubles about every centimetre. A proton must hit a nucleus, which takes about 20 cm.	particles-and-fields::evidence
+Why does a muon not start a shower like an electron?	It is 207 times as heavy, so it gives off photons about 43,000 times more rarely.	particles-and-fields::evidence
 How does a detector “see” a neutrino?	As momentum missing across the beam.	particles-and-fields::evidence
+How is the momentum of a charged particle measured?	From the bend of its track in a magnetic field: p [GeV] = 0.3 B [T] R [m].	particles-and-fields::evidence
+What is the sagitta of a track?	The largest distance between the track and the straight line from its first point to its last.	particles-and-fields::evidence
+Why is the momentum of a very fast particle hard to measure?	Its track is almost straight. Twice the momentum gives half the sagitta, and so twice the relative error.	particles-and-fields::evidence
+Two muons have energies of 45.8 GeV each, and opposite momenta. What is the invariant mass of the pair?	91.6 GeV. The momenta cancel, so the mass is the sum of the energies.	particles-and-fields::evidence
+Why can one pair of muons not prove that a particle was there?	Any two muons have an invariant mass, even if they come from different parents. Only a pile of pairs at the same mass shows a common parent.	particles-and-fields::evidence
+Why is it useful to plot pairs of equal charge as well?	They cannot come from a neutral parent, so they show what strangers alone look like.	particles-and-fields::evidence
+What is the J/ψ, and why did it matter?	A charm quark bound to its antiquark, found in November 1974. Its long life made sense only with a new, heavy quark.	particles-and-fields::evidence
+If you expect b events, by how much will the count typically differ from b?	By about √b.	particles-and-fields::evidence
 What is the difference between a statistical and a systematic error?	A statistical error comes from the limited amount of data and shrinks with more. A systematic error comes from the method or instrument and does not.	particles-and-fields::evidence
+Four different particles all come out about 0.15% too light. What do you suspect?	The scale of the momentum measurement, since one wrong ruler shifts all masses by the same share.	particles-and-fields::evidence
+You expect 400 events and see 440. How many sigmas is that?	40/√400 = 2.	particles-and-fields::evidence
 How does the significance of a real signal grow with the amount of data?	Like the square root: four times the data doubles it.	particles-and-fields::evidence
 What is the look-elsewhere effect?	If you search in many places, a rare fluctuation somewhere is likely. So the bar for a discovery (5σ) must be high.	particles-and-fields::evidence
-Why do neutrinos change flavour as they travel?	Flavours are mixtures of states with definite mass. Those have slightly different masses, so their phases drift apart.	particles-and-fields::flavour
-What does neutrino oscillation prove?	That neutrinos have (different) masses.	particles-and-fields::flavour
-How does the oscillation phase depend on distance L and energy E?	It is proportional to Δm² L/E.	particles-and-fields::flavour
+Twelve events where four were expected looked like a particle at 6 GeV. What was wrong?	The number expected without a particle was too low. It was more like eight, and then twelve is no surprise.	particles-and-fields::evidence
+In which two decays was the Higgs boson seen most clearly in 2012?	Into two photons, and by way of two Z bosons into four electrons or muons.	particles-and-fields::evidence
+Why could Davis’s chlorine detector see only electron neutrinos?	To be seen, a neutrino had to turn into its charged partner. Neutrinos from the Sun have too little energy to make a muon or a tau.	particles-and-fields::flavour
+How did the SNO detector show that the missing solar neutrinos had changed their kind?	It counted electron neutrinos alone, and all kinds together. The electron kind was a third of the expected number, and the total was right.	particles-and-fields::flavour
+What does the flavour of a neutrino tell, and what does its mass tell?	The flavour tells which charged lepton it is made with and caught with. The mass tells how its wave travels.	particles-and-fields::flavour
+What is the mass of an electron neutrino?	It has no definite one. It is a mixture of three waves with different masses.	particles-and-fields::flavour
+Why do neutrinos change flavour as they travel?	A flavour is a mixture of waves with definite mass. Those have slightly different masses, so they get out of step.	particles-and-fields::flavour
+Two waves are mixed evenly. One falls half a turn behind the other. What has become of a muon neutrino?	It has changed completely into the other kind. After a whole turn it is a muon neutrino again.	particles-and-fields::flavour
+Both muon and tau neutrino are half wave 1 and half wave 2, in our example with two kinds. How do they differ?	In one the two waves are in step, and in the other they are out of step.	particles-and-fields::flavour
+What does neutrino oscillation prove about mass?	That neutrinos have masses, and that these differ from each other.	particles-and-fields::flavour
+How does the lag between two neutrino waves depend on the distance L and the energy E?	It is proportional to Δm² L/E.	particles-and-fields::flavour
+Two waves of equal energy have different masses. Which has less momentum, and what does that do?	The heavier one. Its arrow turns a little less often per metre, so it gets out of step with the other.	particles-and-fields::flavour
+What did Super-Kamiokande find in 1998?	Only about half as many muon neutrinos came from below, through the Earth, as from above. Electron neutrinos showed no difference.	particles-and-fields::flavour
+Why is it half of the muon neutrinos that are missing after a very long way, and not all or none?	Neutrinos of slightly different energy are at different stages of the change. On average the squared sine is one half.	particles-and-fields::flavour
+Why do only about 30% of the fast neutrinos from the Sun arrive as electron neutrinos?	Matter in the Sun drags on the electron kind, so they leave the Sun as pure wave 2. Its share of electron flavour is 30%.	particles-and-fields::flavour
+What is the drag of matter on electron neutrinos due to?	They can exchange a W with the electrons of the matter. The other two kinds cannot.	particles-and-fields::flavour
+What do oscillations tell about the masses of neutrinos, and what not?	The differences of the squared masses. Not the distance to zero.	particles-and-fields::flavour
+How do we know that at least one neutrino has 0.05 eV or more?	The larger gap in squared mass is 2.5 × 10⁻³ eV², and no squared mass can be below zero.	particles-and-fields::flavour
+What is the seesaw idea?	The ordinary neutrino is light because its right-handed partner is very heavy: m ≈ m_D²/M.	particles-and-fields::flavour
+Why may the right-handed neutrino have a plain mass, when no other matter particle may?	It carries no charge of any kind, so a plain mass breaks no gauge freedom.	particles-and-fields::flavour
+What would two electrons without antineutrinos from the decay of one nucleus prove?	That neutrinos are their own antiparticles (Majorana particles).	particles-and-fields::flavour
 What does the CKM matrix describe?	How strongly the W connects each up-type quark to each down-type quark.	particles-and-fields::flavour
+Why do particles with a bottom quark live more than a thousand times longer than their mass suggests?	The bottom quark has to leave its family to decay, with an amplitude of only 0.042. The rate contains its square.	particles-and-fields::flavour
+What is the CP operation?	Exchange all particles for antiparticles and look in a mirror.	particles-and-fields::flavour
+What did Cronin and Fitch find in 1964?	The long-lived neutral kaon decays into two pions about twice in a thousand decays. If CP were a symmetry, it never could.	particles-and-fields::flavour
+Which turns of an amplitude are reversed for antiparticles, and which are not?	Those from the mixing table are reversed. Those from the journey are the same.	particles-and-fields::flavour
+What do you need so that a process and its antimatter twin can have different rates?	At least two ways, with different turns on the journey and different turns from the mixing table.	particles-and-fields::flavour
 Why are at least three families needed for CP violation from quark mixing?	With two families every phase in the mixing matrix can be removed by redefining the quarks. With three, one remains.	particles-and-fields::flavour
 What are Sakharov’s three conditions for a universe with more matter than antimatter?	Processes that change baryon number, a difference between matter and antimatter (C and CP violation), and a departure from thermal balance.	particles-and-fields::flavour
-What is freely chosen at each point in general relativity, and what is the “field strength”?	The local (freely falling) frame of reference. The field strength is the curvature of spacetime.	particles-and-fields::gravity
+How many photons are there today for each proton or neutron?	About 1.6 thousand million.	particles-and-fields::flavour
+How do experiments look for a difference between neutrinos and antineutrinos?	They compare how often muon neutrinos turn into electron neutrinos with the same for antineutrinos, and correct for the matter of the Earth.	particles-and-fields::flavour
+Why does falling freely make gravity disappear?	Everything falls alike, so the things around you fall along with you and seem to float.	particles-and-fields::gravity
+Why can you not make an electric force vanish by moving along with it?	Bodies with different charge for their mass are accelerated differently, so they cannot all float at once.	particles-and-fields::gravity
+A clock at the top of a tower of height h is compared with one at the bottom. By what fraction does it run fast?	By gh/c², about one part in 10¹⁶ for each metre on the Earth.	particles-and-fields::gravity
+Why do flashes sent up a rocket under thrust arrive more spread out than they were sent?	While they are on their way, the ceiling gains speed, so each has further to go than the one before.	particles-and-fields::gravity
+Two balls float side by side in a space station, and slowly come together. What does this show?	Falling removes gravity at one place only. What is left between two places is curvature.	particles-and-fields::gravity
 How can you detect curvature from within a space?	Carry an arrow round a closed loop, keeping it straight. If it returns turned, the space is curved.	particles-and-fields::gravity
-What does Einstein’s equation say in words?	The curvature of spacetime is set by the energy and momentum in it.	particles-and-fields::gravity
+What is freely chosen at each point in general relativity, and what is the “field strength”?	The axes of space and time, that is, the local (freely falling) frame of reference. The field strength is the curvature of spacetime.	particles-and-fields::gravity
+A small cloud of balls falls towards the Earth, with nothing inside it. What happens to its shape, and to its volume?	It is stretched along the fall and squeezed at the sides. The volume does not begin to change.	particles-and-fields::gravity
+What does Einstein’s equation say in words?	The curvature of spacetime is set by the energy and momentum in it. A small cloud at rest shrinks in proportion to the density plus three times the pressure inside.	particles-and-fields::gravity
+What did Mercury’s orbit show?	Its nearest point moves by 43 arcseconds per century more than Newton’s theory allows. Einstein’s equation gives that number with nothing to adjust.	particles-and-fields::gravity
+What does a gravitational wave do to a cloud of floating balls?	It squeezes it one way and stretches it the other, in turns.	particles-and-fields::gravity
+Why does gravity rule the sky, if it is 10³⁶ times weaker than electricity between two protons?	Charges have two signs and cancel. Mass has only one, so it always adds up.	particles-and-fields::gravity
 Why is gravity hard to turn into a complete quantum theory?	Its strength grows as energy squared, reaching 1 at the Planck energy (about 10¹⁹ GeV), and each order of loops needs new unknown numbers.	particles-and-fields::gravity
+Why can no probe show details much smaller than the Planck length?	It would need so much energy in so small a place that it would make a black hole, which gets larger with more energy.	particles-and-fields::gravity
 What is surprising about the entropy of a black hole?	It is proportional to the area of its surface, not to its volume.	particles-and-fields::gravity
-Why is about a quarter of the universe’s ordinary matter helium?	When the weak force froze out, and after some decays, one neutron per seven protons was left. Nearly all neutrons were bound into helium: 2/(1+7) = 25%.	particles-and-fields::gravity
-What is freeze-out?	A particle species stops annihilating when expansion has thinned it so much that partners no longer meet. Its number then stays.	particles-and-fields::gravity
+Is there a centre from which the universe expands?	No. All distances grow by the same factor, so seen from every galaxy the others move away.	particles-and-fields::gravity
+Why does the universe cool as it expands?	Light is stretched along with all distances. A longer wave means less energy for each photon.	particles-and-fields::gravity
+The universe is about 1 second old at a temperature of 1 MeV. How old is it at 0.1 MeV, roughly?	About 100 times older, some two minutes, because age goes as 1/T².	particles-and-fields::gravity
+Why were there fewer neutrons than protons in the young universe?	A neutron is 1.293 MeV heavier. In balance at temperature T there are e^(−1.293 MeV/T) neutrons per proton.	particles-and-fields::gravity
+What is freeze-out?	The universe thins and cools so fast that a kind of particle no longer meets the partners it needs to react with. Its number then stays, apart from decays.	particles-and-fields::gravity
+Why did nuclei have to wait until the universe was two minutes old?	There were over a thousand million photons per nucleon, and until about 0.1 MeV enough of them could break up a deuteron.	particles-and-fields::gravity
+Why is about a quarter of the universe’s ordinary matter helium?	After freeze-out and some decays, one neutron per seven protons was left. Nearly all neutrons were bound into helium: 2/(1+7) = 25%.	particles-and-fields::gravity
+What does the speed of the gas far out in a galaxy tell us?	v² = GM/r gives the mass inside. It is several times more than all the stars and gas.	particles-and-fields::gravity
+Why can dark matter not be ordinary matter that does not shine?	The helium share and the microwave sky count all protons and neutrons, bright or dark. There are about five times too few.	particles-and-fields::gravity
 Does a stronger annihilation rate leave more or fewer relics?	Fewer, roughly in inverse proportion.	particles-and-fields::gravity
 What do we know about dark matter?	It has mass and does not shine; there is about five times as much as ordinary matter; no known particle fits.	particles-and-fields::gravity
-Name four facts that the Standard Model cannot accommodate.	Dark matter, neutrino masses, the excess of matter over antimatter, and gravity.	particles-and-fields::open
-Why is it so hard to test theories of quantum gravity?	Their effects are expected near the Planck energy, about 10¹⁶ times beyond the LHC.	particles-and-fields::open
-What is the cosmological constant problem?	Known contributions to the energy of empty space are larger than the measured value by dozens of powers of ten (10¹²³ for a Planck cutoff).	particles-and-fields::open
-What is the hierarchy problem?	The Higgs mass term is sensitive to the highest energy scale, so it is puzzling that it is as small as 125 GeV.	particles-and-fields::open
-What is the strong CP problem, and what is its best-known solution?	The angle θ of QCD is less than about 10⁻¹⁰ though it could be anything. If θ is a field, it relaxes to zero, and its ripple is the axion.	particles-and-fields::open
-What does SU(5) unification explain, and what does it predict?	It explains the pattern of charges (quarks and leptons of a family fill two complete multiplets) and predicts that protons decay.	particles-and-fields::open
-What decides if our vacuum is the lowest one?	Whether the Higgs self-coupling λ becomes negative at high energy. That depends delicately on the top quark’s coupling.	particles-and-fields::open
+What two kinds of gap does the Standard Model have?	Facts for which it has no place (dark matter, neutrino masses, the excess of matter, gravity), and numbers that it can hold but that look strange.	particles-and-fields::open
+Why must the first kind have an explanation, and the second perhaps not?	A fact that does not fit shows that something is missing. A strange number may also be an accident, like the distances of the planets.	particles-and-fields::open
+How can you learn about physics at energies that no machine can reach?	It leaves small effects at low energy. Look for rare events in many atoms, measure very precisely, or look at the sky.	particles-and-fields::open
+Why can gravity not tell us what dark matter is made of?	It pulls on all masses alike. It only shows how much there is.	particles-and-fields::open
+How much energy does a xenon nucleus get at most from a dark particle of 100 GeV at 230 km/s?	About 29 keV.	particles-and-fields::open
+What did LZ find in the data that it published in 2026?	One event like a xenon nucleus struck with 248 keV, at 2.6 sigma once all tested models are counted. LZ does not claim to have seen dark matter.	particles-and-fields::open
+Why does that event not fit the simplest kind of dark matter?	Such particles would give many more small knocks, and none were seen beyond the background.	particles-and-fields::open
+Why must dark matter have at least about 10⁻²² eV?	A lighter particle would have a wave longer than the smallest galaxies, so it could not gather in them.	particles-and-fields::open
+How could heavy partners of the neutrinos have made the excess of matter?	They decayed out of balance, slightly more often into antileptons than into leptons. The leak in the Standard Model’s books then turned part of that into baryons.	particles-and-fields::open
+Why would a difference between neutrinos and antineutrinos in the laboratory not prove this story?	The phases of the light neutrinos need not be those of the heavy partners’ decays.	particles-and-fields::open
+What do string theory and loop quantum gravity change about space or particles?	In string theory particles are tiny strings and not points. In loop quantum gravity areas and volumes come in smallest steps.	particles-and-fields::open
+How large a ring with the LHC’s magnets would reach the Planck energy?	About 2,500 light years round.	particles-and-fields::open
+How was it found that the expansion of the universe speeds up?	Far exploding stars of known brightness look fainter, so they are further away, than they could be in a universe that only slows down.	particles-and-fields::open
+Why did the expansion slow down at first and speed up later?	Matter thins out as space grows, and the energy of empty space does not. It took over when the universe had 0.61 of its present size.	particles-and-fields::open
+What is the cosmological constant problem?	Known contributions to the energy of empty space are larger than the measured value by dozens of powers of ten (10¹²³ for waves up to the Planck energy).	particles-and-fields::open
+Why not simply subtract the energy of the vacuum?	We may, but the constant would have to match the sum of all contributions in at least 55 digits, for no known reason.	particles-and-fields::open
+What did the DESI survey find in 2025?	A preference for a dark energy that changes with time, at about 3 sigma. That is not yet enough to be sure.	particles-and-fields::open
+When is a small number in a theory not suspicious?	When something protects it, so that corrections to it stay small. The electron’s mass is an example.	particles-and-fields::open
+What solved the problem of the electron’s electric energy?	The positron. Pairs come in below about 400 fm, and the energy then grows only by small equal steps for each doubling.	particles-and-fields::open
+What is the hierarchy problem?	Loops shift the Higgs mass squared by about the square of the highest mass around, so it is puzzling that it is as small as 125 GeV.	particles-and-fields::open
+How would supersymmetry keep the Higgs boson light?	Each particle has a partner whose spin differs by one half. Their loops have opposite signs and cancel.	particles-and-fields::open
+What is the strong CP problem?	The strong force may contain an angle θ that tells left from right. It could be anything, and it is less than about 10⁻¹⁰.	particles-and-fields::open
+How can you measure θ with a neutron?	It would separate positive and negative charge along the neutron’s spin. An electric field would then change how fast the spin turns.	particles-and-fields::open
+How does the axion explain that θ is zero?	θ becomes a field, and it rolls to the lowest energy, which is at zero. The axion is its ripple.	particles-and-fields::open
+Why would axions be dark matter?	The field still swings about zero, and the energy of the swing thins out with the expansion just as matter does.	particles-and-fields::open
+Why does the down quark have a third of a unit of charge, in SU(5)?	The charges of the five axes must add up to zero. Three equal colour axes balance one weak axis of charge +1.	particles-and-fields::open
+What does SU(5) unification explain, and what does it predict?	It explains the pattern of charges (quarks and leptons of a family fill two complete shapes) and predicts that protons decay.	particles-and-fields::open
+How does the life of a proton depend on the mass M of the carrier X?	As M⁴. Ten times the mass means a life ten thousand times longer.	particles-and-fields::open
+How can you tell that a proton lives longer than 10³⁴ years?	Watch some 10³⁴ protons in a tank of water for years. If they lived shorter on average, some would decay.	particles-and-fields::open
+What decides whether our vacuum is the lowest one?	Whether the Higgs self-coupling λ becomes negative at high energy. That depends delicately on the top quark’s strength and the mass of the Higgs boson.	particles-and-fields::open
+What would a negative λ at large values of the field mean?	The pull that holds the field back turns into a push, so there is a deeper valley far out.	particles-and-fields::open
+How long is our vacuum expected to last, if it is not the lowest?	Far longer than the age of the universe: more than 10⁶⁵ years with 95% confidence, by a calculation of 2017.	particles-and-fields::open

@@ -95,55 +95,162 @@ Why does the chance of a lucky picture fall so steeply with telescope size?	All 
 Why does lucky imaging fail for an 8 m telescope?	The chance of a flat wavefront falls as exp(−0.156 (D/r₀)²), which is hopeless when D/r₀ is large.	telescopes::air
 What is airmass, and what is it at 30° above the horizon?	The length of the light’s path through the air compared with straight up, about sec z. At 30° altitude it is 2.	telescopes::air
 Why does a star low in the sky look like a small spectrum in a large telescope?	Air bends blue light more than red, so the images in different colours lie above each other.	telescopes::air
+Which three steps does adaptive optics repeat?	Measure the dents in the wave, give a flexible mirror the opposite shape, and start again before the air has changed.	telescopes::ao
+A wave is dented by 1 µm. How far must the deformable mirror move to flatten it?	Half a micrometre, because light crosses the bump twice.	telescopes::ao
+Why can the sensor use visible light while the camera uses infrared light?	Air delays all colours by nearly the same distance, so the dents have the same depth in both.	telescopes::ao
 What does a Shack–Hartmann sensor measure?	The local slope of the wavefront at many places, from the shift of the star’s image behind each small lens.	telescopes::ao
-How do you find the matrix that connects a deformable mirror to the wavefront sensor?	Poke each actuator in turn and record the slopes; these are its columns. Invert it by least squares, dropping the nearly invisible patterns.	telescopes::ao
+Why does the lean of a wave show up in a picture, although a camera sees only brightness?	A lens turns direction into position. A leaning wave comes from a slightly different direction, so the spot moves.	telescopes::ao
+How do you find the matrix that connects a deformable mirror to the wavefront sensor?	Poke each actuator in turn and record the slopes; these are its columns.	telescopes::ao
+Which two mirror shapes are invisible to a sensor that measures average slopes under small lenses?	Everything raised by the same amount, and a checkerboard of actuators.	telescopes::ao
+Why must the computer leave out patterns that the sensor cannot see?	Nothing would ever report them, so once they are in the mirror they stay and spoil the image.	telescopes::ao
+Why does the sensor sit behind the deformable mirror and not in front of it?	It sees what is left over. Errors of the mirror are then seen and corrected too, so the machine need not be exact.	telescopes::ao
 Why is the loop gain less than 1?	The measurement is late and noisy. Full correction of an out-of-date error overshoots and makes the loop unstable.	telescopes::ao
+Why must the gain not be too low either?	The air keeps changing, and a slow loop falls behind it.	telescopes::ao
 Name the four main error terms in adaptive optics.	Fitting (actuator spacing), delay, angle to the guide star, and sensor noise.	telescopes::ao
+Why is adaptive optics easier in the infrared than in green light?	The leftover error in nanometres is a smaller fraction of the wavelength. In other words, r₀, τ₀ and θ₀ are all larger.	telescopes::ao
+Why can adaptive optics with natural stars reach only about 1% of the sky?	The guide star must be bright, to beat the noise, and within about half an arcminute of the target, so that its light crosses the same air.	telescopes::ao
 What is a laser guide star and what can it not measure?	A spot of sodium atoms 90 km up, lit by a laser. It cannot measure overall tip and tilt, and because it is near it suffers the cone effect.	telescopes::ao
+Why use several laser guide stars?	Their cones cross the high air at different angles, so a computer can work out which dent lies at which height.	telescopes::ao
 Why can silicon not detect light beyond 1.1 µm?	Such photons carry less than silicon’s band gap of 1.12 eV, so they cannot free an electron and pass through.	telescopes::detectors
-Why must infrared detectors be cold?	Their band gap is small, so heat frees electrons as easily as light does. The camera’s own warmth would also shine on them.	telescopes::detectors
-Name the four noise sources in a detector pixel, and how each scales with signal S.	Read noise (constant), dark current (its own square root), photon noise (√S), pixel differences (∝ S).	telescopes::detectors
-How do you measure the gain of a detector without seeing any electrons?	Plot variance against mean for flat light. Photon statistics make the slope 1/gain.	telescopes::detectors
+Why does a very bright infrared lamp of 1.2 µm still leave a silicon chip dark?	Each photon has to pay for an electron alone. More photons do not help if each one is too weak.	telescopes::detectors
+Why must infrared detectors be cold?	Their band gap is small, so heat frees electrons more easily. The camera’s own warmth would also shine on them.	telescopes::detectors
+What is quantum efficiency?	The share of the arriving photons that a detector records. About 90% for a good silicon chip in visible light.	telescopes::detectors
+Why must a CCD keep almost every electron in each transfer?	A charge is moved thousands of times and the losses multiply. With 99% per step nothing would be left after 4,000 steps.	telescopes::detectors
+What does it help that infrared chips can be read without being emptied?	You see the charge build up. A sudden jump betrays a particle hit, and several readings average out some of the read noise.	telescopes::detectors
+Name the four noise sources in a detector pixel, and how each scales with signal S.	Read noise (constant), dark current (the root of the dark electrons, independent of S), photon noise (√S), pixel differences (∝ S).	telescopes::detectors
+Read noise is 4 electrons. Above what signal does photon noise become larger?	Above 16 electrons, because √16 = 4.	telescopes::detectors
+How do you measure the gain of a detector without seeing any electrons?	Plot variance against mean for steady light at several levels. Photon statistics make the slope 1/gain.	telescopes::detectors
+Two chips both show an average of 1,000 counts. One scatters by 32 counts, the other by 10. Which has collected more electrons?	The one that scatters by 10. It has (1000/10)² = 10,000 electrons, the other about 1,000.	telescopes::detectors
 How many pixels should cover the width of a star?	At least two (Nyquist), typically two to three.	telescopes::detectors
+What happens to a ripple that has fewer than two pixels per stripe?	It appears as a coarser ripple that does not exist.	telescopes::detectors
+What is wrong with pixels that are much smaller than needed?	The light of a star is spread over more pixels, and each one adds its read noise.	telescopes::detectors
 Write the calibration recipe in one line.	(raw − bias − dark) / flat.	telescopes::detectors
+Why is the bias subtracted, but the flat divided?	The electronics add a constant, whatever the light. Dust and unequal pixels take a fixed share of the light.	telescopes::detectors
+Why combine calibration frames by median?	A particle hit in one frame shifts an average a lot, and a median hardly at all.	telescopes::detectors
+Why does a hot pixel stay worse than others after the dark is subtracted?	The average number of heat electrons is removed, but not their random scatter.	telescopes::detectors
+How does an electron-multiplying CCD beat read noise, and what does it cost?	It turns each electron into a thousand or more before the amplifier. The random multiplication doubles the variance, like losing half of the photons, unless you only ask “photon or no photon”.	telescopes::detectors
+Why can a superconducting detector tell the colour of a single photon?	Breaking an electron pair costs so little that one photon breaks very many. Their number shows its energy.	telescopes::detectors
+Two independent errors are typically 3 and 4 in size. How large is the error of the sum?	5, because the squares add: 9 + 16 = 25.	telescopes::noise
+Why does the count of photons from a perfectly steady star scatter?	Each photon arrives independently of the others. A count that should be N comes out as N give or take √N.	telescopes::noise
+You count ten times as many photons. What happens to the scatter, and to the scatter as a share of the count?	The scatter grows √10 ≈ 3 times. As a share of the count it becomes √10 times smaller.	telescopes::noise
 If photon noise dominates, how does S/N depend on the number of photons N?	S/N = √N.	telescopes::noise
+You subtract the average sky from the light of a star. What have you not removed?	The sky’s random scatter. It stays in the result and often dominates it.	telescopes::noise
 Write the CCD equation in words.	Signal divided by the root of the sum of variances: star photons, plus per pixel the sky photons, dark electrons and read noise squared.	telescopes::noise
-How does exposure time scale with diameter for faint stars, in the seeing limit and at the diffraction limit?	As D⁻² with fixed seeing, and D⁻⁴ at the diffraction limit.	telescopes::noise
+Why is only the read noise squared in the CCD equation?	The variance of a random count is the count itself, so the terms for star, sky and heat are already squares. Read noise is given as a scatter.	telescopes::noise
+Why do astronomers ask for S/N = 5, when S/N = 3 is wrong only once in 740 tries?	A picture has millions of places where chance can imitate a star. At 3 there would be thousands of false stars.	telescopes::noise
+Read noise dominates, and you double the exposure time. What happens to S/N? And if photon noise dominates?	With read noise in charge it doubles. With photon noise in charge it grows by √2, about 1.4.	telescopes::noise
+How long must a single exposure be, at least, so that read noise does little harm?	Long enough for each pixel to collect many more sky electrons than the read noise squared.	telescopes::noise
 An observation reaches S/N 5 in one hour. How long for S/N 20?	16 hours, if photon or sky noise dominates.	telescopes::noise
+You double the diameter of a telescope. The images stay equally blurred, and the sky dominates the noise. What happens to S/N?	It doubles. The star gives four times the electrons, and the noise of the sky doubles.	telescopes::noise
+How does exposure time scale with diameter for faint stars, in the seeing limit and at the diffraction limit?	As D⁻² with fixed seeing, and D⁻⁴ at the diffraction limit.	telescopes::noise
+Why can Hubble, with 2.4 m, see fainter stars than a 10 m telescope through blurring air?	Its images are about ten times sharper, so there is far less sky under each star, and its sky is darker.	telescopes::noise
+Why should the circle around a faint star not contain all of its light?	The outer part has little starlight and much sky, so it adds more noise than signal. The best radius is about 0.67 times the image width.	telescopes::noise
+How should pixels be weighted to measure a faint star best?	By the share of starlight expected in each pixel, divided by its variance. This is a matched filter.	telescopes::noise
 How well can you locate the centre of a star image of width w with signal-to-noise ratio q?	About w / (2.355 q).	telescopes::noise
 What does étendue measure for a survey telescope?	Collecting area times field of view: how much sky it can cover to a given depth per unit of time.	telescopes::noise
-State the grating equation.	mλ = d (sin α + sin β). Neighbouring grooves differ in path by a whole number of wavelengths.	telescopes::spectra
-Define resolving power, and give the velocity resolution it implies.	R = λ/Δλ, with velocity resolution c/R. R = 100,000 gives 3 km/s.	telescopes::spectra
-Why does a seeing-limited spectrograph have to grow with its telescope?	The slit must match the star’s image. Squeezing the beam from D to d_c magnifies that angle by D/d_c, so keeping R fixed needs d_c ∝ D.	telescopes::spectra
-How can a shift of 1/1000 of a pixel be measured?	By averaging over a great many photons on the steep sides of thousands of lines that all shift together.	telescopes::spectra
-How large is the velocity wobble that Jupiter and the Earth cause in the Sun?	12.5 m/s and 9 cm/s.	telescopes::spectra
-Which two rules hold for telescopes at every wavelength?	Images are about λ/D wide, and surfaces must be accurate to a small fraction (about λ/14 rms of wavefront).	telescopes::spectrum
-What can radio astronomers record that optical astronomers normally cannot?	The wave itself, with its phase, because the photons are so numerous and weak.	telescopes::spectrum
+Which kind of error does not shrink when you add more frames?	One that is the same in every frame, such as an error in the flat field. Moving the telescope between frames makes it random.	telescopes::noise
+Why does an atom absorb only certain exact colours?	Its electron can have only certain energies. A photon is absorbed only if its energy equals the difference between two of them.	telescopes::spectra
+Gas in front of a star absorbs light and soon gives it off again. Why is there still a dark line?	The light is given off in random directions, so hardly any of it continues towards us.	telescopes::spectra
+When does a gas show bright lines, and when dark ones?	Bright when it is hot and seen against a dark sky. Dark when it is seen in front of a hotter source that shines in all colours.	telescopes::spectra
+Calcium lines in the Sun are stronger than hydrogen lines, though hydrogen is 500,000 times more common. Why?	Hydrogen’s visible lines start on its second rung, which only about 5 atoms in a billion have reached at the Sun’s temperature.	telescopes::spectra
+State the grating equation.	mλ = d (sin α + sin β). Neighbouring grooves differ in path by a whole number m of wavelengths, the order.	telescopes::spectra
+Why does a grating need many grooves and not just two?	Each arrow is turned slightly against the one before. Over many grooves the turns add up, so the light cancels very close to the bright direction, and nearby colours separate.	telescopes::spectra
+How finely can N grooves separate colours in order m?	Down to a difference of one part in mN.	telescopes::spectra
+Why is a spectral line a line, and not a dot?	It is an image of the entrance slit in the light of one colour.	telescopes::spectra
+Define resolving power.	R = λ/Δλ, where Δλ is the smallest difference in wavelength that can be separated.	telescopes::spectra
+What does a higher resolving power cost?	The photons are shared among more pixels, so each has a larger relative scatter, and each adds its read noise.	telescopes::spectra
+Why does a seeing-limited spectrograph have to grow with its telescope?	Squeezing the beam from D to d_c magnifies the angle of the star’s image by D/d_c. To keep R, the beam d_c must grow with D.	telescopes::spectra
+Why does an echelle spectrograph need a second grating or a prism?	At steep angles many orders overlap: different colours leave in the same direction. The second element spreads them at right angles, into a stack.	telescopes::spectra
+What is the blaze of a grating?	A tilt of each groove, so that it reflects most of the light into the order you want.	telescopes::spectra
+What does an integral field unit give you?	A spectrum for every spot of a picture.	telescopes::spectra
+Why does a receding source have longer waves?	Between two crests it has moved away a little, so the second crest starts from further off. The gap grows by the share v/c.	telescopes::spectra
+Which velocity resolution belongs to R = 100,000?	c/R = 3 km/s.	telescopes::spectra
+How do you know that a line is shifted, and does not belong to another element?	The whole pattern of lines is stretched by the same factor.	telescopes::spectra
+A galaxy has redshift z = 1. What does that say about the universe?	Distances between galaxies have doubled since the light left.	telescopes::spectra
+How large is the wobble that Jupiter and the Earth cause in the Sun?	12.5 m/s and 9 cm/s.	telescopes::spectra
+Why does the wobble of a star give only the smallest possible mass of its planet?	We see only the motion along our line of sight. If the orbit is tilted, the true motion is larger.	telescopes::spectra
+How can a shift of a thousandth of a pixel be measured?	By adding up the tiny changes in thousands of pixels on the steep sides of many lines, which all shift together.	telescopes::spectra
+Why do the best spectrographs stand in vacuum tanks?	Warming air by one degree changes the wavelength by a millionth, which looks like a speed of 300 m/s.	telescopes::spectra
+What is the main obstacle to finding a twin of the Earth by this method?	The boiling surface of the star shifts its lines by about 1 m/s, ten times more than such a planet.	telescopes::spectra
+A body becomes ten times colder. What happens to the wavelength at which it shines most strongly?	It becomes ten times longer, because λ_peak ≈ 2.9 mm / T.	telescopes::spectrum
+At what wavelength do you shine most strongly yourself?	At about 9.4 µm, in the infrared.	telescopes::spectrum
+Why do dust lanes that are dark in green light shine at 12 µm?	Dust blocks visible starlight and is warmed by it. It is far too cool to glow in green, but it does glow in the infrared.	telescopes::spectrum
+Why can a radio telescope record the wave itself, with its phase, when a camera cannot?	Radio waves swing slowly enough for electronics to follow, and they bring so many photons that the wave is smooth.	telescopes::spectrum
+Which is easier for a radio dish than for a visible-light telescope, and which is harder: a good surface or a sharp image?	The surface is easier, because errors only have to be small compared with λ. The sharp image is harder, because λ/D is large.	telescopes::spectrum
 State the radiometer equation.	ΔT = T_sys / √(Δν τ).	telescopes::spectrum
-Why must infrared telescopes be cold?	Their own mirrors glow in the infrared and would outshine the sky beyond about 2 µm.	telescopes::spectrum
-How do X-ray mirrors work, and why are they nested?	X-rays reflect only at grazing angles, off a paraboloid then a hyperboloid. Each shell catches only a thin ring of light, so many are nested.	telescopes::spectrum
-How does a coded mask make an image without optics?	Each source casts a shifted shadow of a special hole pattern; correlating with the pattern recovers positions and brightnesses.	telescopes::spectrum
+What happens to the gain of a dish if you use it at ever shorter wavelengths?	It rises as 1/λ², until the surface errors become a noticeable part of a wavelength. Then it collapses.	telescopes::spectrum
+Why must infrared telescopes be cold?	Their own mirrors glow in the infrared. At room temperature this outshines the natural sky glow beyond about 1.7 µm, and it brings its noise with it.	telescopes::spectrum
+Why is JWST 1.5 million km away, and not in a low orbit like Hubble?	From there Sun, Earth and Moon lie in roughly the same direction, so that one shield can block the heat of all three.	telescopes::spectrum
+What does chopping between target and empty sky not remove?	The random noise of the background. Only its average is subtracted.	telescopes::spectrum
+How can a mirror reflect X-rays, which go straight into it at normal angles?	In matter their refractive index is slightly below 1. A ray that arrives at a very shallow angle cannot enter and is reflected completely.	telescopes::spectrum
+Why are X-ray mirrors nested inside each other?	Each is seen almost edge-on and catches only a thin ring of light.	telescopes::spectrum
+Why does an X-ray telescope bounce the light twice?	A single paraboloid at grazing angles has strong coma. A second bounce, off a hyperboloid, removes most of it.	telescopes::spectrum
+Why may an X-ray mirror have higher bumps than λ/28?	At a grazing angle α a bump of height h changes the path by only 2h sin α.	telescopes::spectrum
+How does a coded mask make an image without optics?	Each source casts a shifted shadow of a known pattern of holes. For each direction, add the cells that a source there would light and subtract the others. True sources stand out.	telescopes::spectrum
+What must be special about the pattern of holes?	Shifted against itself by any amount, as many open holes must fall on closed ones as on open ones. Otherwise each source leaves ghosts.	telescopes::spectrum
+What is the price of a coded mask, compared with a mirror?	The photon noise of every source and of the background is spread over the whole image.	telescopes::spectrum
 Why can a modest Cherenkov telescope have a collecting area of 50,000 m²?	It detects a shower’s light pool, about 250 m wide, wherever in the pool it stands. The atmosphere is the detector.	telescopes::spectrum
-What single quantity does one pair of telescopes measure at one moment?	One complex value (size and phase) of the Fourier transform of the sky’s brightness, at (u,v) = baseline/λ.	telescopes::arrays
-What does it mean if fringes vanish as the baseline grows?	The source is resolved: it is about as wide as the fringe spacing λ/B.	telescopes::arrays
-How does the Earth’s rotation help an interferometer?	It turns and foreshortens each baseline as seen from the source, so each pair sweeps an arc of (u,v) points.	telescopes::arrays
-What are the dirty image and the dirty beam?	The dirty image is the inverse transform of the measured samples with zeros in the gaps. It equals the sky convolved with the dirty beam, the transform of the sampling pattern.	telescopes::arrays
-What does CLEAN assume, and what does it do?	That the sky is a collection of points. It repeatedly finds the peak and subtracts a scaled beam there.	telescopes::arrays
+Two voltages are multiplied and averaged. What do you get when they are in step, half a wave apart, and a quarter wave apart?	A positive average, a negative one, and zero.	telescopes::arrays
+Why does an interferometer multiply the signals of two telescopes?	The average product shows how well the waves keep step, and the noise of the two receivers, which is independent, averages away.	telescopes::arrays
+Two telescopes are a distance B apart. How far apart are the stripes they lay on the sky?	λ/B. A longer baseline makes finer stripes.	telescopes::arrays
+What does it mean if fringes vanish as the baseline grows?	The source is resolved: it is about as wide as the stripe spacing λ/B, and its parts cancel.	telescopes::arrays
+For a uniform disc, at which baseline do the fringes first vanish?	At 1.22 λ divided by the angular size of the disc.	telescopes::arrays
+What single quantity does one pair of telescopes measure at one moment?	One arrow (strength and phase): the value of the Fourier transform of the sky’s brightness at (u,v) = baseline/λ.	telescopes::arrays
+You move a source sideways without changing it. What happens to the strength and to the phase of its fringes?	The strength stays. The phase turns, by a full turn for each stripe that the source moves.	telescopes::arrays
+How many pairs do N telescopes make, and how many has the VLA with 27?	N(N−1)/2, so 351.	telescopes::arrays
+What do the distance and the direction of a dot in the (u,v) plane tell you?	The distance is the fineness of the ripple measured. The direction is the one in which its stripes follow each other.	telescopes::arrays
+What sets the sharpness of an array?	Its longest baseline: about λ/B_max.	telescopes::arrays
+How does the Earth’s rotation help an interferometer?	It turns and foreshortens each baseline as seen from the source, so each pair measures a whole arc of (u,v) points.	telescopes::arrays
+Why can the data not say which picture of the sky is the right one?	Ripples that no pair measured can have any strength without changing the data.	telescopes::arrays
+What are the dirty image and the dirty beam?	The dirty image is the sum of the measured ripples, with zeros for the missing ones. The dirty beam is the dirty image of a single star. The dirty image is the sky convolved with the dirty beam.	telescopes::arrays
+What does CLEAN assume, and what does it do?	That the sky is a collection of points. It repeatedly finds the peak and subtracts a part of it, in the shape of the dirty beam.	telescopes::arrays
+Why does CLEAN subtract only about 10% of a peak at a time?	The peak may contain sidelobes of other sources. Taking all of it at once would take too much.	telescopes::arrays
 Why does an interferometer miss smooth, extended emission?	That is made of coarse ripples, which only short baselines measure.	telescopes::arrays
+An array is 36 km wide. In what way is it like a dish of 36 km, and in what way not?	It is as sharp. But it collects only the light that falls on its small dishes, and it lacks the ripples that no pair measures.	telescopes::arrays
 Why is closure phase immune to the atmosphere?	Errors belong to individual telescopes; round a triangle each appears once with + and once with −, and cancels.	telescopes::arrays
-Why did the Event Horizon Telescope need Earth-sized baselines?	To resolve about 25 µas at a wavelength of 1.3 mm: λ/θ is about 10,700 km.	telescopes::m87
-Which feature of the raw visibilities shows a ring without any imaging?	The amplitude falls to nearly zero near 3.5 billion wavelengths and then rises again. A smooth blob would never return.	telescopes::m87
-With 302 measurements and 1,600 unknown pixels, how can an image be made at all?	By adding assumptions, such as positivity, smoothness and closeness to a featureless prior, and choosing the picture that balances them against the fit.	telescopes::m87
-Why is a good fit not sufficient evidence for an image from sparse data?	Many different images fit equally well. Only features that persist under different assumptions and methods can be trusted.	telescopes::m87
+What is the closure phase of a single point source, and what does it say about its position?	Zero, wherever the source is. Closure phases know nothing about the position of the whole picture.	telescopes::arrays
+With N telescopes, which share of the phase information do closure phases save?	(N−2)/N: a third with 3 telescopes, 93% with 27.	telescopes::arrays
+How can radio telescopes on different continents work as one?	Each records its voltage with the time from an atomic clock. The recordings are multiplied later.	telescopes::arrays
+Why can visible light not be recorded with its phase and combined later, as radio waves are?	An amplifier that keeps the phase adds noise of about one photon per sample. A radio receiver has many photons in each sample anyway. Visible starlight brings far less than one.	telescopes::arrays
+Why must the paths of the two beams be equal in an optical interferometer?	Each colour has its own stripe spacing. Only at equal paths do the bright stripes of all colours coincide.	telescopes::arrays
+Why should a black hole with glowing gas around it look like a dark patch in a bright ring?	Lines of sight that come too close are bent into the hole and end there. Those just outside swing round it and collect light on a long way through the gas.	telescopes::m87
+How wide is the shadow of a black hole, compared with the hole itself?	About 10.4 GM/c², against 4 GM/c² for the hole: 2.6 times as wide.	telescopes::m87
+Which feature of the measured strengths shows that M87’s centre is no soft blob?	The strength falls to nearly zero near 3.4 billion wavelengths and then rises again. A smooth blob would never return.	telescopes::m87
+Why did the strengths alone rule out a ring of 21 µas?	Such a ring would still give strong fringes at 3.4 billion wavelengths, where almost nothing was measured.	telescopes::m87
+How do we know that one side of the ring is brighter?	The closure phases are far from 0° and 180°, the only values that an even ring can give.	telescopes::m87
+What does a misfit (χ²) of 1 mean, and what does 4 mean?	With 1, you typically miss a measurement by about its error. With 4, by about twice its error.	telescopes::m87
+With 302 measurements and 1,600 unknown pixels, how can an image be made at all?	By adding assumptions, such as positive brightness, smoothness and closeness to a plain prior, and choosing the picture that balances them against the fit.	telescopes::m87
+What is the prior, and why did we choose one without a hole?	The picture you would draw without data. If a hole appears although the prior has none, the data put it there.	telescopes::m87
+Why is a good fit not sufficient evidence for an image from sparse data?	Many different images fit equally well. They differ in the ripples that nobody measured.	telescopes::m87
+How do you find out whether a setting of an imaging program can be trusted?	Invent a sky, compute what the telescopes would have measured, and see whether the program gives the sky back.	telescopes::m87
+The wide prior gave two rings, with a better fit. Why do we not believe the second ring?	Given invented data of a single ring, the same setting also produces two.	telescopes::m87
 What does the size of the ring measure?	The ratio of the black hole’s mass to its distance.	telescopes::m87
-What is the contrast between Earth and the Sun in visible light, and their separation seen from 10 parsecs?	About 10⁻¹⁰, at 0.1 arcseconds.	telescopes::planets
-Describe the steps of a Lyot coronagraph.	A mask at the focus blocks the star’s core; the leftover starlight gathers at the rim of the next pupil image; a slightly undersized stop there removes it; then form the final image.	telescopes::planets
-A wavefront ripple of amplitude a radians makes speckles of what brightness?	(a/2)² of the star, on both sides of it.	telescopes::planets
-How does angular differential imaging separate planets from speckles?	With the camera fixed to the telescope, the sky (and planet) rotates while speckles stay. Subtract the median, derotate and add.	telescopes::planets
-Why must an Earth-imaging telescope be stable to picometres?	A ripple of 2 pm makes a false planet at 10⁻¹⁰ contrast, as bright as an Earth.	telescopes::planets
-What is Rayleigh’s curse?	For a camera, the information per photon about the separation of two stars falls to zero as they get closer than the diffraction limit.	telescopes::limits
-Is Rayleigh’s curse fundamental?	No. The quantum limit is constant with separation. Sorting light by spatial mode, instead of recording positions, can approach it.	telescopes::limits
-What does Fisher information tell an instrument designer?	The best precision that any analysis could reach with a given measurement, before taking any data.	telescopes::limits
-How do errors combine in an error budget, and what follows?	As the root of the sum of squares, so effort belongs on the largest terms; shrinking small ones gains almost nothing.	telescopes::limits
-Roughly how does the cost of a telescope scale with diameter?	Historically about as D^2.5 at fixed technology. New ideas have repeatedly broken the curve.	telescopes::limits
-What is the first step in designing a telescope?	The scientific question. It fixes wavelength, angle, contrast and photon count, which fix the rest.	telescopes::limits
+Why was the black hole in our own galaxy harder to photograph than M87’s, although it looks slightly larger?	Gas circles it in about half an hour, against a month in M87. So the source changes while the Earth’s rotation is still filling the map.	telescopes::m87
+What is the contrast between the Earth and the Sun in visible light, and their separation seen from 10 parsecs?	About 10⁻¹⁰, at 0.1 arcseconds.	telescopes::planets
+An 8 m telescope can easily separate 0.1″. Why can it not photograph an Earth beside a star 10 parsecs away?	The rings of the star’s image are about a million times brighter there than the planet.	telescopes::planets
+Why does the light that a central mask leaves behind gather at the rim of the next pupil?	The mask removes the coarse ripples of the wave, which make up its flat middle. The fine ones that remain only serve to make the edges.	telescopes::planets
+Describe the steps of a Lyot coronagraph.	A mask at the focus blocks the star’s core. The leftover starlight gathers at the rim of the next pupil image. A slightly undersized stop there removes it. Then the final image is formed.	telescopes::planets
+A ripple in the starlight has m waves across the mirror. Where in the image does its light go?	To m λ/D from the star, on both sides.	telescopes::planets
+A ripple in the wavefront has an amplitude of a radians. What does it add to the image?	Two speckles, one on each side of the star, each with (a/2)² of its brightness.	telescopes::planets
+Why must a telescope that images Earths be stable to picometres?	A ripple of 2 pm in the wave makes a false planet at 10⁻¹⁰, as bright as an Earth.	telescopes::planets
+A flexible mirror can cancel a speckle. Why does it not cancel the planet?	The speckle is starlight, so other starlight can cancel it. The planet’s light does not keep step with the star’s.	telescopes::planets
+A camera sees only the brightness of a speckle. How can one find the direction of its arrow?	Add small known arrows with the flexible mirror and see how much the brightness changes.	telescopes::planets
+How does angular differential imaging separate planets from speckles?	With the camera fixed to the telescope, the sky (and planet) rotates while the speckles stay. Subtract the median, turn the frames back and add.	telescopes::planets
+Why does angular differential imaging fail close to the star?	There a planet moves by less than about the width of its own image, so it is still in the median and is subtracted from itself.	telescopes::planets
+How does a speckle move when you go to a longer wavelength, and how does a planet?	The speckle moves outwards in proportion to the wavelength. The planet stays.	telescopes::planets
+Which test unmasks a background star?	Wait. The target star moves across the sky with its planets, and the background star does not go along.	telescopes::planets
+Why were young giant planets the first to be photographed?	They still glow from their formation, so in the infrared they reach about 10⁻⁵ of their star’s light. They are also far from their star.	telescopes::planets
+Why is an Earth easier to see at 10 µm, and what does it cost?	It glows there itself, so the contrast is about 10⁻⁷. But the resolution λ/D is some 15 times worse than in visible light.	telescopes::planets
+Two equal stars are s apart, and each image has scatter σ. What is the squared width of the blob?	σ² + (s/2)². The squares of independent scatters add.	telescopes::limits
+For a camera, two stars ten times closer need how many times more photons to be noticed?	10,000 times, because the blob widens as s², and photon noise shrinks only as 1/√N.	telescopes::limits
+What is Rayleigh’s curse?	For a camera, the information per photon about the distance of two stars falls to zero as they get closer than the diffraction limit.	telescopes::limits
+Is Rayleigh’s curse a law of nature?	No. The quantum limit does not depend on the distance. Sorting light by the shape of its wave can reach it.	telescopes::limits
+Why does sorting by shape beat a camera, though both receive the same photons?	Light that only a second star can cause goes into a box of its own, so it is not buried in the photon noise of the bright blob.	telescopes::limits
+What does Fisher information tell the designer of an instrument?	The smallest error that any analysis could reach with a given measurement, before any data are taken.	telescopes::limits
+What is the first step in designing a telescope?	The scientific question. It fixes the wavelength, the angle, the number of targets and the number of photons, and these fix the rest.	telescopes::limits
+You study 25 Earth-like planets and find no oxygen. What can you conclude?	Oxygen is probably rarer than one in ten, since otherwise the chance of finding none would be only 0.9²⁵ = 7%.	telescopes::limits
+A mask hides everything within 3 λ/D. How does the number of planets in reach grow with the mirror’s diameter?	As D³, because the reach grows as D and the number of stars as the volume.	telescopes::limits
+The demands on a design conflict. How do you decide where to spend?	Find the demand that is in charge, by counting what each change gains in the thing you want to know. Improving the others gains almost nothing.	telescopes::limits
+How do independent errors combine in an error budget, and what follows?	As the root of the sum of squares. So effort belongs on the largest term, and shrinking a small one gains almost nothing.	telescopes::limits
+How has the cost of telescopes with a single mirror grown with diameter?	About as D^2.5 (for those built after 1980), so twice as wide costs nearly six times as much.	telescopes::limits
+How can a 39 m telescope cost far less than the D^2.5 rule says?	The rule holds for larger copies of one design. Segments controlled by computers are another design.	telescopes::limits

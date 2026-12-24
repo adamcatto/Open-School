@@ -1,234 +1,234 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="433.028571pt" height="228.96pt" viewBox="0 0 433.028571 228.96" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="470.807482pt" height="246.96pt" viewBox="0 0 470.807482 246.96" xmlns="http://www.w3.org/2000/svg" version="1.1">
  
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 228.96 
-L 433.02 228.96 
-L 433.02 -0 
+   <path d="M 0 246.96 
+L 470.80 246.96 
+L 470.80 -0 
 L 0 -0 
 z
 " style="fill: #111214"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 2.88 226.08 
-L 430.14 226.08 
-L 430.14 2.88 
+    <path d="M 2.88 244.08 
+L 467.92 244.08 
+L 467.92 2.88 
 L 2.88 2.88 
 z
 " style="fill: #111214"/>
    </g>
    <g id="patch_3">
-    <path d="M 57.08 57.08 
-L 86.42 57.08 
-L 86.42 30.93 
-L 57.08 30.93 
+    <path d="M 89.64 61.87 
+L 121.57 61.87 
+L 121.57 33.42 
+L 89.64 33.42 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #ec5f5f"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #ec5f5f"/>
    </g>
    <g id="patch_4">
-    <path d="M 57.08 88.97 
-L 86.42 88.97 
-L 86.42 62.82 
-L 57.08 62.82 
+    <path d="M 89.64 96.58 
+L 121.57 96.58 
+L 121.57 68.12 
+L 89.64 68.12 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #ec5f5f"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #ec5f5f"/>
    </g>
    <g id="patch_5">
-    <path d="M 57.08 120.85 
-L 86.42 120.85 
-L 86.42 94.71 
-L 57.08 94.71 
+    <path d="M 89.64 131.28 
+L 121.57 131.28 
+L 121.57 102.83 
+L 89.64 102.83 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #ec5f5f"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #ec5f5f"/>
    </g>
    <g id="patch_6">
-    <path d="M 57.08 152.74 
-L 86.42 152.74 
-L 86.42 126.59 
-L 57.08 126.59 
+    <path d="M 89.64 165.99 
+L 121.57 165.99 
+L 121.57 137.53 
+L 89.64 137.53 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #1fa08c"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #1fa08c"/>
    </g>
    <g id="patch_7">
-    <path d="M 57.08 184.62 
-L 86.42 184.62 
-L 86.42 158.48 
-L 57.08 158.48 
+    <path d="M 89.64 200.69 
+L 121.57 200.69 
+L 121.57 172.24 
+L 89.64 172.24 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #1fa08c"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #1fa08c"/>
    </g>
    <g id="patch_8">
-    <path d="M 222.89 57.08 
-L 252.22 57.08 
-L 252.22 30.93 
-L 222.89 30.93 
+    <path d="M 259.69 61.87 
+L 291.62 61.87 
+L 291.62 33.42 
+L 259.69 33.42 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #212329"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #212329"/>
    </g>
    <g id="patch_9">
-    <path d="M 254.77 57.08 
-L 284.11 57.08 
-L 284.11 30.93 
-L 254.77 30.93 
+    <path d="M 294.40 61.87 
+L 326.33 61.87 
+L 326.33 33.42 
+L 294.40 33.42 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #ec5f5f"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #ec5f5f"/>
    </g>
    <g id="patch_10">
-    <path d="M 286.66 57.08 
-L 315.99 57.08 
-L 315.99 30.93 
-L 286.66 30.93 
+    <path d="M 329.10 61.87 
+L 361.03 61.87 
+L 361.03 33.42 
+L 329.10 33.42 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #ec5f5f"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #ec5f5f"/>
    </g>
    <g id="patch_11">
-    <path d="M 318.54 57.08 
-L 347.88 57.08 
-L 347.88 30.93 
-L 318.54 30.93 
+    <path d="M 363.81 61.87 
+L 395.74 61.87 
+L 395.74 33.42 
+L 363.81 33.42 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #9a76e6"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #9a76e6"/>
    </g>
    <g id="patch_12">
-    <path d="M 350.43 57.08 
-L 379.76 57.08 
-L 379.76 30.93 
-L 350.43 30.93 
+    <path d="M 398.51 61.87 
+L 430.44 61.87 
+L 430.44 33.42 
+L 398.51 33.42 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #9a76e6"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #9a76e6"/>
    </g>
    <g id="patch_13">
-    <path d="M 222.89 88.97 
-L 252.22 88.97 
-L 252.22 62.82 
-L 222.89 62.82 
+    <path d="M 259.69 96.58 
+L 291.62 96.58 
+L 291.62 68.12 
+L 259.69 68.12 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #212329"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #212329"/>
    </g>
    <g id="patch_14">
-    <path d="M 254.77 88.97 
-L 284.11 88.97 
-L 284.11 62.82 
-L 254.77 62.82 
+    <path d="M 294.40 96.58 
+L 326.33 96.58 
+L 326.33 68.12 
+L 294.40 68.12 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #212329"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #212329"/>
    </g>
    <g id="patch_15">
-    <path d="M 286.66 88.97 
-L 315.99 88.97 
-L 315.99 62.82 
-L 286.66 62.82 
+    <path d="M 329.10 96.58 
+L 361.03 96.58 
+L 361.03 68.12 
+L 329.10 68.12 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #ec5f5f"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #ec5f5f"/>
    </g>
    <g id="patch_16">
-    <path d="M 318.54 88.97 
-L 347.88 88.97 
-L 347.88 62.82 
-L 318.54 62.82 
+    <path d="M 363.81 96.58 
+L 395.74 96.58 
+L 395.74 68.12 
+L 363.81 68.12 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #9a76e6"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #9a76e6"/>
    </g>
    <g id="patch_17">
-    <path d="M 350.43 88.97 
-L 379.76 88.97 
-L 379.76 62.82 
-L 350.43 62.82 
+    <path d="M 398.51 96.58 
+L 430.44 96.58 
+L 430.44 68.12 
+L 398.51 68.12 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #9a76e6"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #9a76e6"/>
    </g>
    <g id="patch_18">
-    <path d="M 222.89 120.85 
-L 252.22 120.85 
-L 252.22 94.71 
-L 222.89 94.71 
+    <path d="M 259.69 131.28 
+L 291.62 131.28 
+L 291.62 102.83 
+L 259.69 102.83 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #212329"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #212329"/>
    </g>
    <g id="patch_19">
-    <path d="M 254.77 120.85 
-L 284.11 120.85 
-L 284.11 94.71 
-L 254.77 94.71 
+    <path d="M 294.40 131.28 
+L 326.33 131.28 
+L 326.33 102.83 
+L 294.40 102.83 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #212329"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #212329"/>
    </g>
    <g id="patch_20">
-    <path d="M 286.66 120.85 
-L 315.99 120.85 
-L 315.99 94.71 
-L 286.66 94.71 
+    <path d="M 329.10 131.28 
+L 361.03 131.28 
+L 361.03 102.83 
+L 329.10 102.83 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #212329"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #212329"/>
    </g>
    <g id="patch_21">
-    <path d="M 318.54 120.85 
-L 347.88 120.85 
-L 347.88 94.71 
-L 318.54 94.71 
+    <path d="M 363.81 131.28 
+L 395.74 131.28 
+L 395.74 102.83 
+L 363.81 102.83 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #9a76e6"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #9a76e6"/>
    </g>
    <g id="patch_22">
-    <path d="M 350.43 120.85 
-L 379.76 120.85 
-L 379.76 94.71 
-L 350.43 94.71 
+    <path d="M 398.51 131.28 
+L 430.44 131.28 
+L 430.44 102.83 
+L 398.51 102.83 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #9a76e6"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #9a76e6"/>
    </g>
    <g id="patch_23">
-    <path d="M 222.89 152.74 
-L 252.22 152.74 
-L 252.22 126.59 
-L 222.89 126.59 
+    <path d="M 259.69 165.99 
+L 291.62 165.99 
+L 291.62 137.53 
+L 259.69 137.53 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #212329"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #212329"/>
    </g>
    <g id="patch_24">
-    <path d="M 254.77 152.74 
-L 284.11 152.74 
-L 284.11 126.59 
-L 254.77 126.59 
+    <path d="M 294.40 165.99 
+L 326.33 165.99 
+L 326.33 137.53 
+L 294.40 137.53 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #212329"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #212329"/>
    </g>
    <g id="patch_25">
-    <path d="M 286.66 152.74 
-L 315.99 152.74 
-L 315.99 126.59 
-L 286.66 126.59 
+    <path d="M 329.10 165.99 
+L 361.03 165.99 
+L 361.03 137.53 
+L 329.10 137.53 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #212329"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #212329"/>
    </g>
    <g id="patch_26">
-    <path d="M 318.54 152.74 
-L 347.88 152.74 
-L 347.88 126.59 
-L 318.54 126.59 
+    <path d="M 363.81 165.99 
+L 395.74 165.99 
+L 395.74 137.53 
+L 363.81 137.53 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #212329"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #212329"/>
    </g>
    <g id="patch_27">
-    <path d="M 350.43 152.74 
-L 379.76 152.74 
-L 379.76 126.59 
-L 350.43 126.59 
+    <path d="M 398.51 165.99 
+L 430.44 165.99 
+L 430.44 137.53 
+L 398.51 137.53 
 z
-" clip-path="url(#p526ed151d9)" style="fill: #1fa08c"/>
+" clip-path="url(#pdee4f2af31)" style="fill: #1fa08c"/>
    </g>
    <g id="matplotlib.axis_1"/>
    <g id="matplotlib.axis_2"/>
    <g id="text_1">
-    <!-- the 5: one axis each -->
-    <g style="fill: #ececf0" transform="translate(22.011429 15.634286) scale(0.085 -0.085)">
+    <!-- the 5: one axis each, charge reversed -->
+    <g style="fill: #ececf0" transform="translate(9.821007 16.762014) scale(0.085 -0.085)">
      <defs>
       <path id="Archivo-Regular-6f" d="M 1229 -77 
 Q 966 -77 819 22 
@@ -591,33 +591,20 @@ Q 2592 122 2336 22
 Q 2080 -77 1722 -77 
 z
 " transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#Archivo-Regular-6f"/>
-     <use xlink:href="#Archivo-Regular-52" transform="translate(29.703125 0)"/>
-     <use xlink:href="#Archivo-Regular-4b" transform="translate(86 0)"/>
-     <use xlink:href="#Archivo-Regular-de" transform="translate(140.796875 0)"/>
-     <use xlink:href="#Archivo-Regular-8c" transform="translate(161.703125 0)"/>
-     <use xlink:href="#Archivo-Regular-b8" transform="translate(218.796875 0)"/>
-     <use xlink:href="#Archivo-Regular-de" transform="translate(248.390625 0)"/>
-     <use xlink:href="#Archivo-Regular-61" transform="translate(269.296875 0)"/>
-     <use xlink:href="#Archivo-Regular-5f" transform="translate(326.296875 0)"/>
-     <use xlink:href="#Archivo-Regular-4b" transform="translate(382.59375 0)"/>
-     <use xlink:href="#Archivo-Regular-de" transform="translate(437.390625 0)"/>
-     <use xlink:href="#Archivo-Regular-3e" transform="translate(458.296875 0)"/>
-     <use xlink:href="#Archivo-Regular-77" transform="translate(512.796875 0)"/>
-     <use xlink:href="#Archivo-Regular-53" transform="translate(564.09375 0)"/>
-     <use xlink:href="#Archivo-Regular-6d" transform="translate(586.59375 0)"/>
-     <use xlink:href="#Archivo-Regular-de" transform="translate(637.59375 0)"/>
-     <use xlink:href="#Archivo-Regular-4b" transform="translate(658.5 0)"/>
-     <use xlink:href="#Archivo-Regular-3e" transform="translate(713.296875 0)"/>
-     <use xlink:href="#Archivo-Regular-47" transform="translate(767.796875 0)"/>
-     <use xlink:href="#Archivo-Regular-52" transform="translate(819.703125 0)"/>
-    </g>
-   </g>
-   <g id="text_2">
-    <!-- red -->
-    <g style="fill: #a0a3ad" transform="translate(39.212321 46.684571) scale(0.08 -0.08)">
-     <defs>
+      <path id="Archivo-Regular-b7" d="M 506 -941 
+L 506 -678 
+Q 627 -653 707 -557 
+Q 787 -461 825 -317 
+Q 864 -173 864 0 
+L 570 0 
+L 570 672 
+L 1190 672 
+L 1190 70 
+Q 1190 -301 1084 -509 
+Q 979 -717 822 -813 
+Q 666 -909 506 -941 
+z
+" transform="scale(0.015625)"/>
       <path id="Archivo-Regular-6c" d="M 442 0 
 L 442 3366 
 L 896 3366 
@@ -638,108 +625,6 @@ L 1005 0
 L 442 0 
 z
 " transform="scale(0.015625)"/>
-      <path id="Archivo-Regular-49" d="M 1587 -77 
-Q 1171 -77 873 108 
-Q 576 294 413 688 
-Q 250 1082 250 1709 
-Q 250 2304 416 2688 
-Q 582 3072 876 3257 
-Q 1171 3443 1562 3443 
-Q 1786 3443 1978 3392 
-Q 2170 3341 2320 3232 
-Q 2470 3123 2586 2944 
-L 2624 2944 
-L 2624 4627 
-L 3187 4627 
-L 3187 0 
-L 2733 0 
-L 2682 480 
-L 2637 480 
-Q 2464 198 2189 60 
-Q 1914 -77 1587 -77 
-z
-M 1722 416 
-Q 2042 416 2240 557 
-Q 2438 698 2531 966 
-Q 2624 1235 2624 1632 
-L 2624 1734 
-Q 2624 2080 2553 2317 
-Q 2483 2554 2361 2694 
-Q 2240 2835 2080 2892 
-Q 1920 2950 1741 2950 
-Q 1427 2950 1228 2825 
-Q 1030 2701 934 2435 
-Q 838 2170 838 1747 
-L 838 1613 
-Q 838 1178 940 912 
-Q 1043 646 1238 531 
-Q 1434 416 1722 416 
-z
-" transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#Archivo-Regular-6c"/>
-     <use xlink:href="#Archivo-Regular-4b" transform="translate(32.203125 0)"/>
-     <use xlink:href="#Archivo-Regular-49" transform="translate(87 0)"/>
-    </g>
-   </g>
-   <g id="text_3">
-    <!-- d̄ -->
-    <g style="fill: #111214" transform="translate(69.089002 47.018571) scale(0.09 -0.09)">
-     <defs>
-      <path id="Archivo-SemiBold-49" d="M 1587 -77 
-Q 1178 -77 877 108 
-Q 576 294 413 684 
-Q 250 1075 250 1690 
-Q 250 2298 416 2685 
-Q 582 3072 876 3257 
-Q 1171 3443 1542 3443 
-Q 1773 3443 1965 3392 
-Q 2157 3341 2304 3235 
-Q 2451 3130 2554 2976 
-L 2592 2976 
-L 2592 4627 
-L 3373 4627 
-L 3373 0 
-L 2726 0 
-L 2662 448 
-L 2618 448 
-Q 2458 186 2186 54 
-Q 1914 -77 1587 -77 
-z
-M 1830 595 
-Q 2099 595 2265 716 
-Q 2432 838 2512 1068 
-Q 2592 1299 2592 1632 
-L 2592 1715 
-Q 2592 1965 2547 2163 
-Q 2502 2362 2409 2496 
-Q 2317 2630 2173 2700 
-Q 2029 2771 1830 2771 
-Q 1542 2771 1372 2659 
-Q 1203 2547 1129 2313 
-Q 1056 2080 1056 1722 
-L 1056 1632 
-Q 1056 1280 1129 1049 
-Q 1203 819 1372 707 
-Q 1542 595 1830 595 
-z
-" transform="scale(0.015625)"/>
-      <path id="Archivo-SemiBold-10e" d="M 0 3949 
-L 0 4480 
-L 1952 4480 
-L 1952 3949 
-L 0 3949 
-z
-" transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#Archivo-SemiBold-49"/>
-     <use xlink:href="#Archivo-SemiBold-10e" transform="translate(14.296875 16)"/>
-    </g>
-   </g>
-   <g id="text_4">
-    <!-- green -->
-    <g style="fill: #a0a3ad" transform="translate(30.413571 78.570286) scale(0.08 -0.08)">
-     <defs>
       <path id="Archivo-Regular-51" d="M 1011 -1165 
 Q 768 -1165 563 -1065 
 Q 358 -966 236 -780 
@@ -806,24 +691,251 @@ Q 1146 1850 1325 1766
 Q 1504 1683 1779 1683 
 z
 " transform="scale(0.015625)"/>
+      <path id="Archivo-Regular-75" d="M 1331 0 
+L 83 3366 
+L 672 3366 
+L 1286 1683 
+Q 1331 1562 1388 1379 
+Q 1446 1197 1507 1008 
+Q 1568 819 1606 672 
+L 1638 672 
+Q 1683 813 1740 1001 
+Q 1798 1190 1859 1372 
+Q 1920 1555 1965 1683 
+L 2573 3366 
+L 3142 3366 
+L 1894 0 
+L 1331 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Archivo-Regular-49" d="M 1587 -77 
+Q 1171 -77 873 108 
+Q 576 294 413 688 
+Q 250 1082 250 1709 
+Q 250 2304 416 2688 
+Q 582 3072 876 3257 
+Q 1171 3443 1562 3443 
+Q 1786 3443 1978 3392 
+Q 2170 3341 2320 3232 
+Q 2470 3123 2586 2944 
+L 2624 2944 
+L 2624 4627 
+L 3187 4627 
+L 3187 0 
+L 2733 0 
+L 2682 480 
+L 2637 480 
+Q 2464 198 2189 60 
+Q 1914 -77 1587 -77 
+z
+M 1722 416 
+Q 2042 416 2240 557 
+Q 2438 698 2531 966 
+Q 2624 1235 2624 1632 
+L 2624 1734 
+Q 2624 2080 2553 2317 
+Q 2483 2554 2361 2694 
+Q 2240 2835 2080 2892 
+Q 1920 2950 1741 2950 
+Q 1427 2950 1228 2825 
+Q 1030 2701 934 2435 
+Q 838 2170 838 1747 
+L 838 1613 
+Q 838 1178 940 912 
+Q 1043 646 1238 531 
+Q 1434 416 1722 416 
+z
+" transform="scale(0.015625)"/>
      </defs>
+     <use xlink:href="#Archivo-Regular-6f"/>
+     <use xlink:href="#Archivo-Regular-52" transform="translate(29.703125 0)"/>
+     <use xlink:href="#Archivo-Regular-4b" transform="translate(86 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(140.796875 0)"/>
+     <use xlink:href="#Archivo-Regular-8c" transform="translate(161.703125 0)"/>
+     <use xlink:href="#Archivo-Regular-b8" transform="translate(218.796875 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(248.390625 0)"/>
+     <use xlink:href="#Archivo-Regular-61" transform="translate(269.296875 0)"/>
+     <use xlink:href="#Archivo-Regular-5f" transform="translate(326.296875 0)"/>
+     <use xlink:href="#Archivo-Regular-4b" transform="translate(382.59375 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(437.390625 0)"/>
+     <use xlink:href="#Archivo-Regular-3e" transform="translate(458.296875 0)"/>
+     <use xlink:href="#Archivo-Regular-77" transform="translate(512.796875 0)"/>
+     <use xlink:href="#Archivo-Regular-53" transform="translate(564.09375 0)"/>
+     <use xlink:href="#Archivo-Regular-6d" transform="translate(586.59375 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(637.59375 0)"/>
+     <use xlink:href="#Archivo-Regular-4b" transform="translate(658.5 0)"/>
+     <use xlink:href="#Archivo-Regular-3e" transform="translate(713.296875 0)"/>
+     <use xlink:href="#Archivo-Regular-47" transform="translate(767.796875 0)"/>
+     <use xlink:href="#Archivo-Regular-52" transform="translate(819.703125 0)"/>
+     <use xlink:href="#Archivo-Regular-b7" transform="translate(876 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(903.703125 0)"/>
+     <use xlink:href="#Archivo-Regular-47" transform="translate(924.609375 0)"/>
+     <use xlink:href="#Archivo-Regular-52" transform="translate(976.515625 0)"/>
+     <use xlink:href="#Archivo-Regular-3e" transform="translate(1032.8125 0)"/>
+     <use xlink:href="#Archivo-Regular-6c" transform="translate(1087.3125 0)"/>
+     <use xlink:href="#Archivo-Regular-51" transform="translate(1120.515625 0)"/>
+     <use xlink:href="#Archivo-Regular-4b" transform="translate(1176.109375 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(1230.90625 0)"/>
+     <use xlink:href="#Archivo-Regular-6c" transform="translate(1251.8125 0)"/>
+     <use xlink:href="#Archivo-Regular-4b" transform="translate(1284.015625 0)"/>
+     <use xlink:href="#Archivo-Regular-75" transform="translate(1338.8125 0)"/>
+     <use xlink:href="#Archivo-Regular-4b" transform="translate(1388.71875 0)"/>
+     <use xlink:href="#Archivo-Regular-6c" transform="translate(1443.515625 0)"/>
+     <use xlink:href="#Archivo-Regular-6d" transform="translate(1476.71875 0)"/>
+     <use xlink:href="#Archivo-Regular-4b" transform="translate(1527.71875 0)"/>
+     <use xlink:href="#Archivo-Regular-49" transform="translate(1582.515625 0)"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- red  −⅓ -->
+    <g style="fill: #a0a3ad" transform="translate(55.106583 50.321496) scale(0.08 -0.08)">
+     <defs>
+      <path id="Archivo-Regular-eb" d="M 486 1395 
+L 486 1882 
+L 3514 1882 
+L 3514 1395 
+L 486 1395 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-be6" d="M 488 2431 
+L 1125 2431 
+L 1125 4341 
+L 428 4213 
+L 428 4575 
+L 1147 4697 
+L 1575 4697 
+L 1575 2431 
+L 2216 2431 
+L 2216 2088 
+L 488 2088 
+L 488 2431 
+z
+M 4307 4750 
+L 4807 4750 
+L 1894 -91 
+L 1394 -91 
+L 4307 4750 
+z
+M 5272 1412 
+Q 5559 1356 5717 1185 
+Q 5875 1015 5875 759 
+Q 5875 371 5578 162 
+Q 5281 -47 4728 -47 
+Q 4550 -47 4354 -14 
+Q 4159 18 3940 81 
+L 3940 459 
+Q 4103 375 4289 334 
+Q 4475 293 4684 293 
+Q 5025 293 5212 416 
+Q 5400 540 5400 759 
+Q 5400 990 5226 1109 
+Q 5053 1228 4715 1228 
+L 4447 1228 
+L 4447 1565 
+L 4740 1565 
+Q 5034 1565 5185 1663 
+Q 5337 1762 5337 1950 
+Q 5337 2131 5181 2226 
+Q 5025 2321 4728 2321 
+Q 4603 2321 4443 2293 
+Q 4284 2265 4031 2193 
+L 4031 2553 
+Q 4259 2606 4459 2634 
+Q 4659 2662 4831 2662 
+Q 5281 2662 5545 2477 
+Q 5809 2293 5809 1984 
+Q 5809 1768 5668 1618 
+Q 5528 1468 5272 1412 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Archivo-Regular-6c"/>
+     <use xlink:href="#Archivo-Regular-4b" transform="translate(32.203125 0)"/>
+     <use xlink:href="#Archivo-Regular-49" transform="translate(87 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(143.703125 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(164.609375 0)"/>
+     <use xlink:href="#Archivo-Regular-eb" transform="translate(185.515625 0)"/>
+     <use xlink:href="#DejaVuSans-be6" transform="translate(248.015625 0)"/>
+    </g>
+   </g>
+   <g id="text_3">
+    <!-- d̄ -->
+    <g style="fill: #111214" transform="translate(102.942766 50.655496) scale(0.09 -0.09)">
+     <defs>
+      <path id="Archivo-SemiBold-49" d="M 1587 -77 
+Q 1178 -77 877 108 
+Q 576 294 413 684 
+Q 250 1075 250 1690 
+Q 250 2298 416 2685 
+Q 582 3072 876 3257 
+Q 1171 3443 1542 3443 
+Q 1773 3443 1965 3392 
+Q 2157 3341 2304 3235 
+Q 2451 3130 2554 2976 
+L 2592 2976 
+L 2592 4627 
+L 3373 4627 
+L 3373 0 
+L 2726 0 
+L 2662 448 
+L 2618 448 
+Q 2458 186 2186 54 
+Q 1914 -77 1587 -77 
+z
+M 1830 595 
+Q 2099 595 2265 716 
+Q 2432 838 2512 1068 
+Q 2592 1299 2592 1632 
+L 2592 1715 
+Q 2592 1965 2547 2163 
+Q 2502 2362 2409 2496 
+Q 2317 2630 2173 2700 
+Q 2029 2771 1830 2771 
+Q 1542 2771 1372 2659 
+Q 1203 2547 1129 2313 
+Q 1056 2080 1056 1722 
+L 1056 1632 
+Q 1056 1280 1129 1049 
+Q 1203 819 1372 707 
+Q 1542 595 1830 595 
+z
+" transform="scale(0.015625)"/>
+      <path id="Archivo-SemiBold-10e" d="M 0 3949 
+L 0 4480 
+L 1952 4480 
+L 1952 3949 
+L 0 3949 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Archivo-SemiBold-49"/>
+     <use xlink:href="#Archivo-SemiBold-10e" transform="translate(14.296875 16)"/>
+    </g>
+   </g>
+   <g id="text_4">
+    <!-- green  −⅓ -->
+    <g style="fill: #a0a3ad" transform="translate(46.307833 85.026532) scale(0.08 -0.08)">
      <use xlink:href="#Archivo-Regular-51"/>
      <use xlink:href="#Archivo-Regular-6c" transform="translate(55.59375 0)"/>
      <use xlink:href="#Archivo-Regular-4b" transform="translate(87.796875 0)"/>
      <use xlink:href="#Archivo-Regular-4b" transform="translate(142.59375 0)"/>
      <use xlink:href="#Archivo-Regular-5f" transform="translate(197.390625 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(253.6875 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(274.59375 0)"/>
+     <use xlink:href="#Archivo-Regular-eb" transform="translate(295.5 0)"/>
+     <use xlink:href="#DejaVuSans-be6" transform="translate(358 0)"/>
     </g>
    </g>
    <g id="text_5">
     <!-- d̄ -->
-    <g style="fill: #111214" transform="translate(69.089002 78.904286) scale(0.09 -0.09)">
+    <g style="fill: #111214" transform="translate(102.942766 85.360532) scale(0.09 -0.09)">
      <use xlink:href="#Archivo-SemiBold-49"/>
      <use xlink:href="#Archivo-SemiBold-10e" transform="translate(14.296875 16)"/>
     </g>
    </g>
    <g id="text_6">
-    <!-- blue -->
-    <g style="fill: #a0a3ad" transform="translate(35.492321 110.456) scale(0.08 -0.08)">
+    <!-- blue  −⅓ -->
+    <g style="fill: #a0a3ad" transform="translate(51.386583 119.731568) scale(0.08 -0.08)">
      <defs>
       <path id="Archivo-Regular-46" d="M 2042 -77 
 Q 1702 -77 1433 60 
@@ -899,18 +1011,22 @@ z
      <use xlink:href="#Archivo-Regular-5d" transform="translate(56.703125 0)"/>
      <use xlink:href="#Archivo-Regular-70" transform="translate(79.203125 0)"/>
      <use xlink:href="#Archivo-Regular-4b" transform="translate(135.40625 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(190.203125 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(211.109375 0)"/>
+     <use xlink:href="#Archivo-Regular-eb" transform="translate(232.015625 0)"/>
+     <use xlink:href="#DejaVuSans-be6" transform="translate(294.515625 0)"/>
     </g>
    </g>
    <g id="text_7">
     <!-- d̄ -->
-    <g style="fill: #111214" transform="translate(69.089002 110.79) scale(0.09 -0.09)">
+    <g style="fill: #111214" transform="translate(102.942766 120.065568) scale(0.09 -0.09)">
      <use xlink:href="#Archivo-SemiBold-49"/>
      <use xlink:href="#Archivo-SemiBold-10e" transform="translate(14.296875 16)"/>
     </g>
    </g>
    <g id="text_8">
-    <!-- weak 1 -->
-    <g style="fill: #a0a3ad" transform="translate(26.548571 142.341714) scale(0.08 -0.08)">
+    <!-- weak 1  +1 -->
+    <g style="fill: #a0a3ad" transform="translate(46.029083 154.436604) scale(0.08 -0.08)">
      <defs>
       <path id="Archivo-Regular-76" d="M 1088 0 
 L 70 3366 
@@ -980,6 +1096,21 @@ L 3149 0
 L 429 0 
 z
 " transform="scale(0.015625)"/>
+      <path id="Archivo-Regular-ea" d="M 1760 0 
+L 1760 1389 
+L 486 1389 
+L 486 1875 
+L 1760 1875 
+L 1760 3270 
+L 2240 3270 
+L 2240 1875 
+L 3507 1875 
+L 3507 1389 
+L 2240 1389 
+L 2240 0 
+L 1760 0 
+z
+" transform="scale(0.015625)"/>
      </defs>
      <use xlink:href="#Archivo-Regular-76"/>
      <use xlink:href="#Archivo-Regular-4b" transform="translate(71.796875 0)"/>
@@ -987,11 +1118,15 @@ z
      <use xlink:href="#Archivo-Regular-5c" transform="translate(181.09375 0)"/>
      <use xlink:href="#Archivo-Regular-de" transform="translate(229 0)"/>
      <use xlink:href="#Archivo-Regular-88" transform="translate(249.90625 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(302 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(322.90625 0)"/>
+     <use xlink:href="#Archivo-Regular-ea" transform="translate(343.8125 0)"/>
+     <use xlink:href="#Archivo-Regular-88" transform="translate(406.3125 0)"/>
     </g>
    </g>
    <g id="text_9">
     <!-- e -->
-    <g style="fill: #111214" transform="translate(69.228924 142.675714) scale(0.09 -0.09)">
+    <g style="fill: #111214" transform="translate(103.082688 154.770604) scale(0.09 -0.09)">
      <defs>
       <path id="Archivo-SemiBold-4b" d="M 1862 -77 
 Q 1325 -77 966 112 
@@ -1034,8 +1169,8 @@ z
     </g>
    </g>
    <g id="text_10">
-    <!-- weak 2 -->
-    <g style="fill: #a0a3ad" transform="translate(26.179821 174.227429) scale(0.08 -0.08)">
+    <!-- weak 2  0 -->
+    <g style="fill: #a0a3ad" transform="translate(50.244083 189.14164) scale(0.08 -0.08)">
      <defs>
       <path id="Archivo-Regular-89" d="M 320 0 
 L 320 186 
@@ -1075,42 +1210,6 @@ L 3334 0
 L 320 0 
 z
 " transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#Archivo-Regular-76"/>
-     <use xlink:href="#Archivo-Regular-4b" transform="translate(71.796875 0)"/>
-     <use xlink:href="#Archivo-Regular-3e" transform="translate(126.59375 0)"/>
-     <use xlink:href="#Archivo-Regular-5c" transform="translate(181.09375 0)"/>
-     <use xlink:href="#Archivo-Regular-de" transform="translate(229 0)"/>
-     <use xlink:href="#Archivo-Regular-89" transform="translate(249.90625 0)"/>
-    </g>
-   </g>
-   <g id="text_11">
-    <!-- ν -->
-    <g style="fill: #111214" transform="translate(68.688221 174.561429) scale(0.09 -0.09)">
-     <defs>
-      <path id="DejaVuSans-Bold-351" d="M 2141 922 
-Q 2950 1663 2972 2359 
-Q 2978 2531 2903 2816 
-Q 2775 3288 2484 3500 
-L 3344 3500 
-Q 3753 3325 3931 2834 
-Q 4063 2478 4063 2234 
-Q 4063 1622 3638 1075 
-Q 3084 363 2700 0 
-L 1472 0 
-L 97 3500 
-L 1216 3500 
-L 2141 922 
-z
-" transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#DejaVuSans-Bold-351"/>
-    </g>
-   </g>
-   <g id="text_12">
-    <!-- the 10: a pair of different axes each -->
-    <g style="fill: #ececf0" transform="translate(194.194286 15.634286) scale(0.085 -0.085)">
-     <defs>
       <path id="Archivo-Regular-87" d="M 1837 -77 
 Q 1478 -77 1196 28 
 Q 915 134 716 393 
@@ -1146,6 +1245,45 @@ Q 1062 768 1267 582
 Q 1472 397 1837 397 
 z
 " transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Archivo-Regular-76"/>
+     <use xlink:href="#Archivo-Regular-4b" transform="translate(71.796875 0)"/>
+     <use xlink:href="#Archivo-Regular-3e" transform="translate(126.59375 0)"/>
+     <use xlink:href="#Archivo-Regular-5c" transform="translate(181.09375 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(229 0)"/>
+     <use xlink:href="#Archivo-Regular-89" transform="translate(249.90625 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(306.609375 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(327.515625 0)"/>
+     <use xlink:href="#Archivo-Regular-87" transform="translate(348.421875 0)"/>
+    </g>
+   </g>
+   <g id="text_11">
+    <!-- ν -->
+    <g style="fill: #111214" transform="translate(102.541985 189.47564) scale(0.09 -0.09)">
+     <defs>
+      <path id="DejaVuSans-Bold-351" d="M 2141 922 
+Q 2950 1663 2972 2359 
+Q 2978 2531 2903 2816 
+Q 2775 3288 2484 3500 
+L 3344 3500 
+Q 3753 3325 3931 2834 
+Q 4063 2478 4063 2234 
+Q 4063 1622 3638 1075 
+Q 3084 363 2700 0 
+L 1472 0 
+L 97 3500 
+L 1216 3500 
+L 2141 922 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-Bold-351"/>
+    </g>
+   </g>
+   <g id="text_12">
+    <!-- the 10: a pair of different axes each, charges added -->
+    <g style="fill: #ececf0" transform="translate(211.110216 16.762014) scale(0.085 -0.085)">
+     <defs>
       <path id="Archivo-Regular-69" d="M 442 -1107 
 L 442 3366 
 L 890 3366 
@@ -1286,27 +1424,53 @@ z
      <use xlink:href="#Archivo-Regular-3e" transform="translate(1355.421875 0)"/>
      <use xlink:href="#Archivo-Regular-47" transform="translate(1409.921875 0)"/>
      <use xlink:href="#Archivo-Regular-52" transform="translate(1461.828125 0)"/>
+     <use xlink:href="#Archivo-Regular-b7" transform="translate(1518.125 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(1545.828125 0)"/>
+     <use xlink:href="#Archivo-Regular-47" transform="translate(1566.734375 0)"/>
+     <use xlink:href="#Archivo-Regular-52" transform="translate(1618.640625 0)"/>
+     <use xlink:href="#Archivo-Regular-3e" transform="translate(1674.9375 0)"/>
+     <use xlink:href="#Archivo-Regular-6c" transform="translate(1729.4375 0)"/>
+     <use xlink:href="#Archivo-Regular-51" transform="translate(1762.640625 0)"/>
+     <use xlink:href="#Archivo-Regular-4b" transform="translate(1818.234375 0)"/>
+     <use xlink:href="#Archivo-Regular-6d" transform="translate(1873.03125 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(1924.03125 0)"/>
+     <use xlink:href="#Archivo-Regular-3e" transform="translate(1944.9375 0)"/>
+     <use xlink:href="#Archivo-Regular-49" transform="translate(1999.4375 0)"/>
+     <use xlink:href="#Archivo-Regular-49" transform="translate(2056.140625 0)"/>
+     <use xlink:href="#Archivo-Regular-4b" transform="translate(2112.84375 0)"/>
+     <use xlink:href="#Archivo-Regular-49" transform="translate(2167.640625 0)"/>
     </g>
    </g>
    <g id="text_13">
     <!-- red -->
-    <g style="fill: #a0a3ad" transform="translate(231.810732 204.837714) scale(0.08 -0.08)">
+    <g style="fill: #a0a3ad" transform="translate(269.913458 180.812432) scale(0.08 -0.08)">
      <use xlink:href="#Archivo-Regular-6c"/>
      <use xlink:href="#Archivo-Regular-4b" transform="translate(32.203125 0)"/>
      <use xlink:href="#Archivo-Regular-49" transform="translate(87 0)"/>
     </g>
    </g>
    <g id="text_14">
-    <!-- red -->
-    <g style="fill: #a0a3ad" transform="translate(205.018036 46.684571) scale(0.08 -0.08)">
-     <use xlink:href="#Archivo-Regular-6c"/>
-     <use xlink:href="#Archivo-Regular-4b" transform="translate(32.203125 0)"/>
-     <use xlink:href="#Archivo-Regular-49" transform="translate(87 0)"/>
+    <!-- −⅓ -->
+    <g style="fill: #a0a3ad" transform="translate(269.284708 195.388547) scale(0.08 -0.08)">
+     <use xlink:href="#Archivo-Regular-eb"/>
+     <use xlink:href="#DejaVuSans-be6" transform="translate(62.5 0)"/>
     </g>
    </g>
    <g id="text_15">
+    <!-- red  −⅓ -->
+    <g style="fill: #a0a3ad" transform="translate(225.161259 50.321496) scale(0.08 -0.08)">
+     <use xlink:href="#Archivo-Regular-6c"/>
+     <use xlink:href="#Archivo-Regular-4b" transform="translate(32.203125 0)"/>
+     <use xlink:href="#Archivo-Regular-49" transform="translate(87 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(143.703125 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(164.609375 0)"/>
+     <use xlink:href="#Archivo-Regular-eb" transform="translate(185.515625 0)"/>
+     <use xlink:href="#DejaVuSans-be6" transform="translate(248.015625 0)"/>
+    </g>
+   </g>
+   <g id="text_16">
     <!-- ū -->
-    <g style="fill: #111214" transform="translate(266.821212 47.018571) scale(0.09 -0.09)">
+    <g style="fill: #111214" transform="translate(307.743259 50.655496) scale(0.09 -0.09)">
      <defs>
       <path id="Archivo-SemiBold-70" d="M 1485 -77 
 Q 998 -77 694 188 
@@ -1337,38 +1501,28 @@ z
      <use xlink:href="#Archivo-SemiBold-10e" transform="translate(13.90625 0)"/>
     </g>
    </g>
-   <g id="text_16">
+   <g id="text_17">
     <!-- ū -->
-    <g style="fill: #111214" transform="translate(298.706926 47.018571) scale(0.09 -0.09)">
+    <g style="fill: #111214" transform="translate(342.448295 50.655496) scale(0.09 -0.09)">
      <use xlink:href="#Archivo-SemiBold-70"/>
      <use xlink:href="#Archivo-SemiBold-10e" transform="translate(13.90625 0)"/>
     </g>
    </g>
-   <g id="text_17">
+   <g id="text_18">
     <!-- u -->
-    <g style="fill: #111214" transform="translate(330.592641 47.018571) scale(0.09 -0.09)">
+    <g style="fill: #111214" transform="translate(377.153331 50.655496) scale(0.09 -0.09)">
      <use xlink:href="#Archivo-SemiBold-70"/>
     </g>
    </g>
-   <g id="text_18">
-    <!-- d -->
-    <g style="fill: #111214" transform="translate(362.437574 47.018571) scale(0.09 -0.09)">
-     <use xlink:href="#Archivo-SemiBold-49"/>
-    </g>
-   </g>
    <g id="text_19">
-    <!-- green -->
-    <g style="fill: #a0a3ad" transform="translate(259.297071 204.837714) scale(0.08 -0.08)">
-     <use xlink:href="#Archivo-Regular-51"/>
-     <use xlink:href="#Archivo-Regular-6c" transform="translate(55.59375 0)"/>
-     <use xlink:href="#Archivo-Regular-4b" transform="translate(87.796875 0)"/>
-     <use xlink:href="#Archivo-Regular-4b" transform="translate(142.59375 0)"/>
-     <use xlink:href="#Archivo-Regular-5f" transform="translate(197.390625 0)"/>
+    <!-- d -->
+    <g style="fill: #111214" transform="translate(411.817586 50.655496) scale(0.09 -0.09)">
+     <use xlink:href="#Archivo-SemiBold-49"/>
     </g>
    </g>
    <g id="text_20">
     <!-- green -->
-    <g style="fill: #a0a3ad" transform="translate(196.219286 78.570286) scale(0.08 -0.08)">
+    <g style="fill: #a0a3ad" transform="translate(300.219119 180.812432) scale(0.08 -0.08)">
      <use xlink:href="#Archivo-Regular-51"/>
      <use xlink:href="#Archivo-Regular-6c" transform="translate(55.59375 0)"/>
      <use xlink:href="#Archivo-Regular-4b" transform="translate(87.796875 0)"/>
@@ -1377,68 +1531,89 @@ z
     </g>
    </g>
    <g id="text_21">
+    <!-- −⅓ -->
+    <g style="fill: #a0a3ad" transform="translate(303.989744 195.388547) scale(0.08 -0.08)">
+     <use xlink:href="#Archivo-Regular-eb"/>
+     <use xlink:href="#DejaVuSans-be6" transform="translate(62.5 0)"/>
+    </g>
+   </g>
+   <g id="text_22">
+    <!-- green  −⅓ -->
+    <g style="fill: #a0a3ad" transform="translate(216.362509 85.026532) scale(0.08 -0.08)">
+     <use xlink:href="#Archivo-Regular-51"/>
+     <use xlink:href="#Archivo-Regular-6c" transform="translate(55.59375 0)"/>
+     <use xlink:href="#Archivo-Regular-4b" transform="translate(87.796875 0)"/>
+     <use xlink:href="#Archivo-Regular-4b" transform="translate(142.59375 0)"/>
+     <use xlink:href="#Archivo-Regular-5f" transform="translate(197.390625 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(253.6875 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(274.59375 0)"/>
+     <use xlink:href="#Archivo-Regular-eb" transform="translate(295.5 0)"/>
+     <use xlink:href="#DejaVuSans-be6" transform="translate(358 0)"/>
+    </g>
+   </g>
+   <g id="text_23">
     <!-- ū -->
-    <g style="fill: #111214" transform="translate(298.706926 78.904286) scale(0.09 -0.09)">
+    <g style="fill: #111214" transform="translate(342.448295 85.360532) scale(0.09 -0.09)">
      <use xlink:href="#Archivo-SemiBold-70"/>
      <use xlink:href="#Archivo-SemiBold-10e" transform="translate(13.90625 0)"/>
     </g>
    </g>
-   <g id="text_22">
-    <!-- u -->
-    <g style="fill: #111214" transform="translate(330.592641 78.904286) scale(0.09 -0.09)">
-     <use xlink:href="#Archivo-SemiBold-70"/>
-    </g>
-   </g>
-   <g id="text_23">
-    <!-- d -->
-    <g style="fill: #111214" transform="translate(362.437574 78.904286) scale(0.09 -0.09)">
-     <use xlink:href="#Archivo-SemiBold-49"/>
-    </g>
-   </g>
    <g id="text_24">
-    <!-- blue -->
-    <g style="fill: #a0a3ad" transform="translate(293.722161 204.837714) scale(0.08 -0.08)">
-     <use xlink:href="#Archivo-Regular-46"/>
-     <use xlink:href="#Archivo-Regular-5d" transform="translate(56.703125 0)"/>
-     <use xlink:href="#Archivo-Regular-70" transform="translate(79.203125 0)"/>
-     <use xlink:href="#Archivo-Regular-4b" transform="translate(135.40625 0)"/>
+    <!-- u -->
+    <g style="fill: #111214" transform="translate(377.153331 85.360532) scale(0.09 -0.09)">
+     <use xlink:href="#Archivo-SemiBold-70"/>
     </g>
    </g>
    <g id="text_25">
+    <!-- d -->
+    <g style="fill: #111214" transform="translate(411.817586 85.360532) scale(0.09 -0.09)">
+     <use xlink:href="#Archivo-SemiBold-49"/>
+    </g>
+   </g>
+   <g id="text_26">
     <!-- blue -->
-    <g style="fill: #a0a3ad" transform="translate(201.298036 110.456) scale(0.08 -0.08)">
+    <g style="fill: #a0a3ad" transform="translate(337.46353 180.812432) scale(0.08 -0.08)">
      <use xlink:href="#Archivo-Regular-46"/>
      <use xlink:href="#Archivo-Regular-5d" transform="translate(56.703125 0)"/>
      <use xlink:href="#Archivo-Regular-70" transform="translate(79.203125 0)"/>
      <use xlink:href="#Archivo-Regular-4b" transform="translate(135.40625 0)"/>
     </g>
    </g>
-   <g id="text_26">
-    <!-- u -->
-    <g style="fill: #111214" transform="translate(330.592641 110.79) scale(0.09 -0.09)">
-     <use xlink:href="#Archivo-SemiBold-70"/>
-    </g>
-   </g>
    <g id="text_27">
-    <!-- d -->
-    <g style="fill: #111214" transform="translate(362.437574 110.79) scale(0.09 -0.09)">
-     <use xlink:href="#Archivo-SemiBold-49"/>
+    <!-- −⅓ -->
+    <g style="fill: #a0a3ad" transform="translate(338.69478 195.388547) scale(0.08 -0.08)">
+     <use xlink:href="#Archivo-Regular-eb"/>
+     <use xlink:href="#DejaVuSans-be6" transform="translate(62.5 0)"/>
     </g>
    </g>
    <g id="text_28">
-    <!-- weak 1 -->
-    <g style="fill: #a0a3ad" transform="translate(321.136 204.837714) scale(0.08 -0.08)">
-     <use xlink:href="#Archivo-Regular-76"/>
-     <use xlink:href="#Archivo-Regular-4b" transform="translate(71.796875 0)"/>
-     <use xlink:href="#Archivo-Regular-3e" transform="translate(126.59375 0)"/>
-     <use xlink:href="#Archivo-Regular-5c" transform="translate(181.09375 0)"/>
-     <use xlink:href="#Archivo-Regular-de" transform="translate(229 0)"/>
-     <use xlink:href="#Archivo-Regular-88" transform="translate(249.90625 0)"/>
+    <!-- blue  −⅓ -->
+    <g style="fill: #a0a3ad" transform="translate(221.441259 119.731568) scale(0.08 -0.08)">
+     <use xlink:href="#Archivo-Regular-46"/>
+     <use xlink:href="#Archivo-Regular-5d" transform="translate(56.703125 0)"/>
+     <use xlink:href="#Archivo-Regular-70" transform="translate(79.203125 0)"/>
+     <use xlink:href="#Archivo-Regular-4b" transform="translate(135.40625 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(190.203125 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(211.109375 0)"/>
+     <use xlink:href="#Archivo-Regular-eb" transform="translate(232.015625 0)"/>
+     <use xlink:href="#DejaVuSans-be6" transform="translate(294.515625 0)"/>
     </g>
    </g>
    <g id="text_29">
+    <!-- u -->
+    <g style="fill: #111214" transform="translate(377.153331 120.065568) scale(0.09 -0.09)">
+     <use xlink:href="#Archivo-SemiBold-70"/>
+    </g>
+   </g>
+   <g id="text_30">
+    <!-- d -->
+    <g style="fill: #111214" transform="translate(411.817586 120.065568) scale(0.09 -0.09)">
+     <use xlink:href="#Archivo-SemiBold-49"/>
+    </g>
+   </g>
+   <g id="text_31">
     <!-- weak 1 -->
-    <g style="fill: #a0a3ad" transform="translate(192.354286 142.341714) scale(0.08 -0.08)">
+    <g style="fill: #a0a3ad" transform="translate(367.696691 180.812432) scale(0.08 -0.08)">
      <use xlink:href="#Archivo-Regular-76"/>
      <use xlink:href="#Archivo-Regular-4b" transform="translate(71.796875 0)"/>
      <use xlink:href="#Archivo-Regular-3e" transform="translate(126.59375 0)"/>
@@ -1447,16 +1622,38 @@ z
      <use xlink:href="#Archivo-Regular-88" transform="translate(249.90625 0)"/>
     </g>
    </g>
-   <g id="text_30">
+   <g id="text_32">
+    <!-- +1 -->
+    <g style="fill: #a0a3ad" transform="translate(375.192941 195.388547) scale(0.08 -0.08)">
+     <use xlink:href="#Archivo-Regular-ea"/>
+     <use xlink:href="#Archivo-Regular-88" transform="translate(62.5 0)"/>
+    </g>
+   </g>
+   <g id="text_33">
+    <!-- weak 1  +1 -->
+    <g style="fill: #a0a3ad" transform="translate(216.083759 154.436604) scale(0.08 -0.08)">
+     <use xlink:href="#Archivo-Regular-76"/>
+     <use xlink:href="#Archivo-Regular-4b" transform="translate(71.796875 0)"/>
+     <use xlink:href="#Archivo-Regular-3e" transform="translate(126.59375 0)"/>
+     <use xlink:href="#Archivo-Regular-5c" transform="translate(181.09375 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(229 0)"/>
+     <use xlink:href="#Archivo-Regular-88" transform="translate(249.90625 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(302 0)"/>
+     <use xlink:href="#Archivo-Regular-de" transform="translate(322.90625 0)"/>
+     <use xlink:href="#Archivo-Regular-ea" transform="translate(343.8125 0)"/>
+     <use xlink:href="#Archivo-Regular-88" transform="translate(406.3125 0)"/>
+    </g>
+   </g>
+   <g id="text_34">
     <!-- ē -->
-    <g style="fill: #111214" transform="translate(362.577496 142.675714) scale(0.09 -0.09)">
+    <g style="fill: #111214" transform="translate(411.957508 154.770604) scale(0.09 -0.09)">
      <use xlink:href="#Archivo-SemiBold-4b"/>
      <use xlink:href="#Archivo-SemiBold-10e" transform="translate(13.703125 0)"/>
     </g>
    </g>
-   <g id="text_31">
+   <g id="text_35">
     <!-- weak 2 -->
-    <g style="fill: #a0a3ad" transform="translate(352.837339 204.837714) scale(0.08 -0.08)">
+    <g style="fill: #a0a3ad" transform="translate(402.217352 180.812432) scale(0.08 -0.08)">
      <use xlink:href="#Archivo-Regular-76"/>
      <use xlink:href="#Archivo-Regular-4b" transform="translate(71.796875 0)"/>
      <use xlink:href="#Archivo-Regular-3e" transform="translate(126.59375 0)"/>
@@ -1465,9 +1662,15 @@ z
      <use xlink:href="#Archivo-Regular-89" transform="translate(249.90625 0)"/>
     </g>
    </g>
-   <g id="text_32">
+   <g id="text_36">
+    <!-- 0 -->
+    <g style="fill: #a0a3ad" transform="translate(412.189852 195.388547) scale(0.08 -0.08)">
+     <use xlink:href="#Archivo-Regular-87"/>
+    </g>
+   </g>
+   <g id="text_37">
     <!-- bar: antiparticle        3 + 2 = 5        3 + 6 + 1 = 10        5 + 10 = 15 fields -->
-    <g style="fill: #a0a3ad" transform="translate(22.011429 219.702857) scale(0.085 -0.085)">
+    <g style="fill: #a0a3ad" transform="translate(9.821007 235.403741) scale(0.085 -0.085)">
      <defs>
       <path id="Archivo-Regular-8a" d="M 1843 -77 
 Q 1331 -77 979 80 
@@ -1513,21 +1716,6 @@ Q 3373 1613 3373 1178
 Q 3373 787 3177 505 
 Q 2982 224 2633 73 
 Q 2285 -77 1843 -77 
-z
-" transform="scale(0.015625)"/>
-      <path id="Archivo-Regular-ea" d="M 1760 0 
-L 1760 1389 
-L 486 1389 
-L 486 1875 
-L 1760 1875 
-L 1760 3270 
-L 2240 3270 
-L 2240 1875 
-L 3507 1875 
-L 3507 1389 
-L 2240 1389 
-L 2240 0 
-L 1760 0 
 z
 " transform="scale(0.015625)"/>
       <path id="Archivo-Regular-ee" d="M 486 2061 
@@ -1710,8 +1898,8 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p526ed151d9">
-   <rect x="2.88" y="2.88" width="427.268571" height="223.2"/>
+  <clipPath id="pdee4f2af31">
+   <rect x="2.88" y="2.88" width="465.047482" height="241.2"/>
   </clipPath>
  </defs>
 </svg>

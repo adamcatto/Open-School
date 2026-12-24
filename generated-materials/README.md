@@ -4,8 +4,8 @@ Self-contained courses, one folder per topic, grouped by subject. Each takes a r
 
 | Subject | Topic | Read | What is inside | Expert review |
 |---|---|---|---|---|
-| Astronomy | [Catching Light: How Telescopes Work](astronomy/telescopes/) | [PDF](astronomy/telescopes/telescopes.pdf) · [web](astronomy/telescopes/web/index.html) | 15 chapters, 91 figures (17 interactive), 15 Python programs, 146 recall cards, 62 problems | not yet reviewed |
-| Physics | [Everything Ripples: Fundamental Particle Physics](physics/particles-and-fields/) | [PDF](physics/particles-and-fields/particles-and-fields.pdf) · [web](physics/particles-and-fields/web/index.html) | 16 chapters, 121 figures (31 interactive), 19 Python programs, 213 recall cards, 94 problems | not yet reviewed |
+| Astronomy | [Catching Light: How Telescopes Work](astronomy/telescopes/) | [PDF](astronomy/telescopes/telescopes.pdf) · [web](astronomy/telescopes/web/index.html) | 15 chapters, 137 figures (26 interactive), 16 Python programs, 253 recall cards, 85 problems | not yet reviewed |
+| Physics | [Everything Ripples: Fundamental Particle Physics](physics/particles-and-fields/) | [PDF](physics/particles-and-fields/particles-and-fields.pdf) · [web](physics/particles-and-fields/web/index.html) | 16 chapters, 150 figures (43 interactive), 20 Python programs, 341 recall cards, 119 problems | not yet reviewed |
 
 GitHub shows the source of web pages, so clone the repository and run `python3 generated-materials/_viewer` to read every course in [one web app](_viewer/README.md). You can also open a topic's `web/index.html` as a file. Neither needs an internet connection.
 

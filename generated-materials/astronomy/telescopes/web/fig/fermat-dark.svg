@@ -355,6 +355,14 @@ z
     </g>
    </g>
    <g id="text_2">
+    <g id="patch_3">
+     <path d="M 166.55 28.43 
+L 224.64 28.43 
+L 224.64 17.80 
+L 166.55 17.80 
+z
+" style="fill: #111214"/>
+    </g>
     <!-- a flat wave crest -->
     <g style="fill: #a0a3ad" transform="translate(167.5124 25.7918) scale(0.08 -0.08)">
      <defs>
@@ -917,7 +925,7 @@ z
    </g>
   </g>
   <g id="axes_2">
-   <g id="patch_3">
+   <g id="patch_4">
     <path d="M 241.56 155.52 
 L 470.88 155.52 
 L 470.88 13.34 

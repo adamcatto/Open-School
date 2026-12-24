@@ -36,10 +36,43 @@ const Lab = (() => {
   const rng = (s = 1) => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const gauss = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(TAU * r());
   const poisson = (m, r) => { if (m > 40) return Math.max(0, Math.round(m + Math.sqrt(m) * gauss(r))); const L = Math.exp(-m); let k = 0, p = 1; do { k++; p *= r(); } while (p > L); return k - 1; };
+  // On a phone the whole figure fits on the screen: one picture large, the others small beside it until tapped, controls below or at the side.
+  // Inside a frame of this site the screen is that of the page around it.
+  const view = (() => { try { return parent.document ? parent : window; } catch { return window; } })();
+  const screenHeight = () => { const d = view.document, e = d.createElement('div'); e.style.cssText = 'position:absolute;visibility:hidden;height:100svh'; d.body.append(e); const h = e.offsetHeight || view.innerHeight; e.remove();
+    return h - (parseFloat(view.getComputedStyle(d.documentElement).scrollPaddingTop) || 0); };   // less the bar that covers the top
+  function fitter(root, cv, side) {
+    const small = view.matchMedia('(max-width:600px),(max-height:500px)'), GAP = 10, PAD = 24; let big = 0, was = '', space = '', tall = 0;
+    const px = (e, k, x) => e.style.setProperty(k, Math.floor(x) + 'px');
+    // Sizes for the pictures in a space of w by h: the large one, the small ones, and whether to stack them instead
+    function sizes(figs, w, h) {
+      const asp = figs.map(f => { const c = f.lastChild; return c.width / c.height; }), lab = figs.map(f => f.firstChild.offsetHeight + 4), k = figs.length - 1, sum = a => a.reduce((x, y) => x + y, 0);
+      const stack = Math.min(w, (h - sum(lab) - k * GAP) / sum(asp.map(a => 1 / a))); if (!k) return { stack: true, L: stack };
+      const a = asp[big], b = Math.min(...asp.filter((_, i) => i !== big)), text = k > 2 ? 18 : 32, small = L => ((L / a - (k - 1) * 6) / k - text) * b;
+      let L = w * .64; while (L < w * .8 && small(L) < w - GAP - L) L++;
+      L = Math.max(40, Math.min(L, (h - lab[big]) * a)); return stack >= .9 * L ? { stack: true, L: stack } : { L, S: Math.max(40, Math.min(L, w - GAP - L, small(L))) };
+    }
+    function place() {
+      const on = small.matches, figs = [...cv.children]; if (!on || !figs.length) { if (was) { root.classList.remove('fit', 'beside', 'tight'); cv.classList.remove('stack'); cv.style.width = side.style.maxHeight = ''; figs.forEach(mark); was = space = ''; } return; }
+      root.classList.add('fit'); const w = root.clientWidth - PAD, H = screenHeight(); if (w <= 0) return;
+      const beside = w > 500; root.classList.toggle('beside', beside); if (space !== w + ' ' + H) { space = w + ' ' + H; tall = 0; root.classList.remove('tight'); if (beside) px(cv, 'width', w * .56); }
+      const over = () => (tall = Math.max(tall, side.scrollHeight)) > H - PAD - (beside ? 0 : GAP + 200); if (over() && !root.classList.contains('tight')) { root.classList.add('tight'); tall = 0; over(); }
+      const now = [w, H, tall, big].join(); if (now === was) return; was = now;
+      let cw = beside ? w * (root.classList.contains('tight') ? .5 : .56) : w, h = H - PAD - (beside ? 0 : tall + GAP); h = Math.max(h, beside ? 120 : Math.min(170, H * .4));
+      for (let i = 0; i < 4; i++) { cv.classList.add('stack'); px(cv, 'width', cw); const z = sizes(figs, cw, h); cv.classList.toggle('stack', !!z.stack); figs.forEach(mark); px(cv, '--large', z.L); px(cv, '--small', z.S || 0); cv.style.setProperty('--others', figs.length - 1); cv.style.setProperty('--lines', figs.length > 3 ? 1 : 2);
+        const over = cv.offsetHeight - h; if (over > 0 && z.S !== 40) h -= over; else if (beside && !i) cw = z.stack ? z.L : z.L + GAP + z.S; else break; }
+      px(side, 'max-height', beside ? H - PAD : H - PAD - GAP - cv.offsetHeight);
+    }
+    // A small picture works as a button that makes it the large one
+    function mark(f, i) { const s = root.classList.contains('fit') && !cv.classList.contains('stack') && i !== big; f.classList.toggle('small', s); if (s) { f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Enlarge: ' + f.firstChild.textContent); } else { f.removeAttribute('role'); f.removeAttribute('aria-label'); f.removeAttribute('tabindex'); } }
+    const pick = e => { const f = e.target.closest('figure.small'); if (!f) return; big = [...cv.children].indexOf(f); place(); };
+    cv.addEventListener('click', pick); cv.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { if (e.target.closest('figure.small')) e.preventDefault(); pick(e); } });
+    const ro = new ResizeObserver(place); ro.observe(root); [...side.children].forEach(e => ro.observe(e)); view.addEventListener('resize', place); return place;
+  }
   function ui(root, name) {
     const mk = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; p.append(e); return e; };
-    const cv = mk('div', 'cv st', root), ctl = mk('div', 'ctl', root), bt = mk('div', 'btns', root), rd = mk('div', 'read', root); rd.setAttribute('aria-live', 'off');
-    let n = 0, queued = 0; const v = {}, U = { v, draw: () => { }, cols: k => cv.style.setProperty('--n', k) };
+    const cv = mk('div', 'cv', root), side = mk('div', 'side', root), ctl = mk('div', 'ctl', side), bt = mk('div', 'btns', side), rd = mk('div', 'read', side); rd.setAttribute('aria-live', 'off');
+    let n = 0, queued = 0; const v = {}, U = { v, draw: () => { }, cols: k => cv.style.setProperty('--n', k), fit: fitter(root, cv, side) };
     U.update = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; U.draw(); }); };
     U.canvas = (lab, w = 512, h = w, cls) => { const f = mk('figure', '', cv); mk('p', 'lab', f).textContent = lab; const c = mk('canvas', cls, f); c.width = w; c.height = h; c.setAttribute('role', 'img'); c.setAttribute('aria-label', lab); return c; };
     U.slider = (k, lab, min, max, step, val, fmt = x => x) => { const l = mk('label', '', ctl); mk('span', '', l).textContent = lab; const o = mk('output', '', l), i = mk('input', '', l);
@@ -55,7 +88,7 @@ const Lab = (() => {
   const pen = c => { const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); g.lineWidth = 2; g.lineJoin = 'round'; g.font = '500 15px Archivo, sans-serif'; return g; };
   const COL = { ink: '#e9e9ee', mute: '#a9acb8', line: '#373a48', blue: '#7aa5ff', red: '#ff7d77', teal: '#3ec4ae', gold: '#e6ab3c', violet: '#b195f5' };
   addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-w]').forEach(root => {
-    const go = () => { const n = root.dataset.w; if (!W[n]) throw Error('no widget ' + n); root.replaceChildren(); const U = ui(root, n); W[n](U, root); U.draw(); };
+    const go = () => { const n = root.dataset.w; if (!W[n]) throw Error('no widget ' + n); root.replaceChildren(); const U = ui(root, n); W[n](U, root); U.draw(); U.fit(); };
     const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '600px' }); io.observe(root);
   }));
   return { W, fft, fft2, ifft2, shift, psf, convolve, image, logf, rng, gauss, poisson, pen, COL, TAU };

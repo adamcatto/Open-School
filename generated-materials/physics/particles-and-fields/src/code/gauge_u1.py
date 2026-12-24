@@ -2,8 +2,9 @@
 import numpy as np
 
 rng = np.random.default_rng(3);  n = 32
-psi = rng.normal(size=(n, n)) + 1j * rng.normal(size=(n, n))  # matter: one arrow at each point
-A = rng.normal(0, .4, (2, n, n))                             # connection: one angle on each link
+x = np.arange(n)[:, None] * np.ones(n)
+psi = np.exp(2j * np.pi * 2 * x / n)                         # matter: a calm wave
+A = rng.normal(0, .1, (2, n, n))                             # connection: small angles on links
 right = lambda f, d: np.roll(f, -1, d)                       # value at the next point along d
 
 def naive(psi):

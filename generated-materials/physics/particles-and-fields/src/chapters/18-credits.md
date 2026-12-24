@@ -19,6 +19,8 @@ lede: Where the numbers came from, whose ideas these are, and where to go next.
 - **Electrons through two slits** ({@ch:quantum}). R. Bach, D. Pope, S.-H. Liou and H. Batelaan, "Controlled double-slit electron diffraction", 2012. The slits, the energy, the rate and the distance between electrons are theirs.
 - **Large molecules that interfere** ({@ch:quantum}). "Quantum superposition of molecules beyond 25 kDa", *Nature Physics* 15, 1242, 2019, as described by the University of Vienna.
 - **Mixing of neutrinos.** NuFIT 6.0, I. Esteban and others, 2024.
+- **The mass of the photon** ({@ch:gauge}). Particle Data Group, listing for the photon, which quotes D. D. Ryutov, 2007, for the solar wind, and L. Davis, A. S. Goldhaber and M. M. Nieto, 1975, for Jupiter.
+- **Electrons round a shielded magnet** ({@ch:gauge}). A. Tonomura and others, "Evidence for Aharonov-Bohm effect with magnetic field completely shielded from electron wave", 1986, as described by Hitachi, where it was done.
 - **The muon's magnetism.** Muon g−2 Collaboration at Fermilab, final result, 2025. The prediction is that of the Muon g−2 Theory Initiative, 2025.
 - **Numbers for the running of the Higgs coupling.** G. Degrassi and others, "Higgs mass and vacuum stability in the Standard Model at NNLO", 2012.
 - **The state of the searches in {@ch:open}.** KATRIN (neutrino mass), Super-Kamiokande (proton decay), LUX-ZEPLIN (dark matter), JUNO (neutrinos) and DESI (dark energy), from their own papers.
@@ -32,6 +34,7 @@ Everything else you see, from the scattered alphas to the cooling universe, is c
 - P. A. M. Dirac, "The Quantum Theory of the Electron", 1928. {@ch:dirac}.
 - H. Yukawa, "On the Interaction of Elementary Particles", 1935. {@ch:forces}.
 - J. Schwinger, "On Quantum-Electrodynamics and the Magnetic Moment of the Electron", 1948. {@ch:loops}.
+- J. D. Jackson and L. B. Okun, "Historical roots of gauge invariance", 2001. How the idea went from length to phase. {@ch:gauge}.
 - C. N. Yang and R. L. Mills, "Conservation of Isotopic Spin and Isotopic Gauge Invariance", 1954. {@ch:gauge}.
 - Y. Aharonov and D. Bohm, "Significance of Electromagnetic Potentials in the Quantum Theory", 1959. {@ch:gauge}.
 - F. Englert and R. Brout, "Broken Symmetry and the Mass of Gauge Vector Mesons", 1964, and P. W. Higgs, "Broken Symmetries and the Masses of Gauge Bosons", 1964. {@ch:higgs}.

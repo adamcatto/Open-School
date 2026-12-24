@@ -44,3 +44,42 @@ x = np.linspace(-1, 1, 600)
 for i, q in enumerate((0, .25, .5, 1.)):
     I = np.sinc(1.1 * x)**2 * np.cos(np.pi * 5 * x - np.pi * q)**2; ax = flat(f, [.52, .72 - i * .225, .3, .2], (-1, 1), (0, 1), eq=False); ax.imshow(np.tile(I, (2, 1)), cmap=plate, extent=[-1, 1, 0, 1], aspect="auto", vmax=1.1); ax.plot([0, 0], [0, 1], color=RED, lw=1); f.text(.835, .82 - i * .225, ["no field", "¼ turn of phase… shift ¼", "½ turn", "one full turn"][i].split("…")[0], fontsize=8.5, va="center", color=INK)
 save(f, "ab")
+# --- three countries, three sets of rates
+f = fig(6.5, 2.75); V = np.array([(0, 0), (4, 0), (2, 3.1)]); names = ("crowns", "stars", "shells"); off = ((0, -.75), (0, -.75), (0, .72))
+for k, (t, m, rt, c) in enumerate((("at first", (100, 200, 600), ("× 2", "× 3", "÷ 6"), INK), ("stars lose two zeros", (100, 2, 600), ("× 0.02", "× 300", "÷ 6"), INK), ("one rate really differs", (100, 200, 600), ("× 2", "× 3", "÷ 5"), RED))):
+    ax = flat(f, [k * .337, 0, .326, .9], (-1.35, 5.35), (-2.45, 4.45), t)
+    for i in range(3):
+        a, b = V[i], V[(i + 1) % 3]; d = (b - a) / np.hypot(*(b - a)); q = np.array([d[1], -d[0]]); arr(ax, a + d * .62, b - d * .62, GOLD, 1.8, 11); ctr(ax, *((a + b) / 2 + q * (.42 if i == 0 else .72)), rt[i], color=RED if k == 1 and i < 2 or k == 2 and i == 2 else GOLD, fontsize=8.5)
+        ax.add_patch(plt.Circle(a, .56, color=FILL, lw=0)); ctr(ax, *a, str(m[i]), color=BLUE); ctr(ax, *(a + off[i]), names[i], fontsize=8, color=MUTE)
+    ctr(ax, 2, -1.75, "back home: " + ("120 crowns" if k == 2 else "100 crowns"), color=c)
+save(f, "money")
+# --- twin of the push widget: a slope of voltage winds the arrows up
+f = fig(6.5, 2.9); ax = flat(f, [0, 0, 1, 1], (-3.1, 13.4), (-1.15, 6.6)); s = np.linspace(-.3, 12.3, 500)
+for y, w, t in ((5.4, 0, "start"), (2.7, .3, "a little later"), (0, .6, "twice as late")):
+    label(ax, -3.1, y, t, va="center"); line(ax, [-.5, 12.5], [y - .85] * 2, GRID, .8); line(ax, s, y - .85 + .3 * np.cos(w * s), GOLD, 1.3)
+    for i in range(13): ax.add_patch(plt.Circle((i, y + .15), .43, color=FILL, lw=0)); ph(ax, i, y + .15, np.pi / 2 - w * i)
+save(f, "push-p")
+# --- a wave front that a magnetic field turns
+f = fig(6.5, 2.5); ax = flat(f, [0, 0, 1, 1], (-.2, 13), (-.6, 4.4)); ax.add_patch(Rectangle((4, 0), 4, 3.8, color=GOLD, alpha=.25, lw=0)); T = .3; ctr(ax, 6, 4.15, "magnetic field", color=GOLD)
+def ray(x, y0):
+    """height of a ray that enters at y0 and bends steadily between x = 4 and x = 8"""
+    u = np.clip(x - 4, 0, 4); return y0 + T * u * u / 8 + T * np.clip(x - 8, 0, None)
+for x in np.arange(.4, 11.6, .55):
+    a = T * np.clip(x - 4, 0, 4) / 4; m = np.array([x, ray(x, 1.35)]); d = np.array([-np.sin(a), np.cos(a)]) * .8; line(ax, *zip(m - d, m + d), BLUE, 1.5)
+for y in (-.8, .8): xs = np.linspace(.2, 11.7, 200); a = T * np.clip(xs - 4, 0, 4) / 4; line(ax, xs - y * np.sin(a), ray(xs, 1.35) + y * np.cos(a), MUTE, .8, ls=(0, (4, 3)))
+arr(ax, (11.75, ray(11.75, 1.35)), (12.75, ray(12.75, 1.35)), BLUE, 2, 13); label(ax, .1, 2.45, "upper way", color=MUTE, fontsize=8); label(ax, .1, .1, "lower way", color=MUTE, fontsize=8); save(f, "crests")
+# --- a large loop is the sum of the small ones inside
+f = fig(6.5, 2.5); B = [[0, 0, 0], [0, 40, 0], [0, 0, 0]]
+for k, t in enumerate(("inner sides are walked twice", "only the outer walk is left")):
+    ax = flat(f, [.1 + k * .45, 0, .36, .92], (-.15, 3.15), (-.15, 3.15), t); ax.add_patch(Rectangle((1, 1), 1, 1, color=GOLD, alpha=.35, lw=0))
+    for i in range(4): line(ax, [i, i], [0, 3], GRID, 1); line(ax, [0, 3], [i, i], GRID, 1)
+    if k == 0:
+        for i in range(3):
+            for j in range(3):
+                q = [(i + .13, j + .13), (i + .87, j + .13), (i + .87, j + .87), (i + .13, j + .87)]
+                for n_ in range(4): arr(ax, q[n_], q[(n_ + 1) % 4], BLUE, 1.1, 6)
+                ctr(ax, i + .5, j + .5, f"{B[i][j]}°", fontsize=8)
+    else:
+        for a, b in (((0, 0), (3, 0)), ((3, 0), (3, 3)), ((3, 3), (0, 3)), ((0, 3), (0, 0))): arr(ax, a, b, BLUE, 2.4, 13)
+        ctr(ax, 1.5, 1.5, "40°")
+save(f, "tiles")

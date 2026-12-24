@@ -34,6 +34,25 @@ W.conic = U => {
     U.read({ 'rms blur': rms < .005 ? '0.00″' : rms.toFixed(2) + '″', 'Compared with 1″ of seeing': rms < 1 ? 'hidden' : 'visible' });
   };
 };
+// Two mirrors: bend the first away from a paraboloid, let the second make up for it
+W.twomirror = U => {
+  U.cols(1); const c = U.canvas('One star at three places in the picture: in the centre, 5 and 10 arcminutes off the axis', 1100, 420);
+  const f1 = 16, F = 64, s0 = 3.4, sep = f1 - s0, R2 = 2 * s0 * 4 / 3, match = K => { const x = K + 1; return -2.77776 + 11.175 * x + .3379 * x * x; }; // the K of the second mirror that keeps the centre sharp
+  U.slider('K', 'Main mirror K', -1.1, -.9, .001, -1, x => x.toFixed(3).replace('-', '−'));
+  U.choice('m', [[1, 'Second mirror makes up for it'], [0, 'Second mirror stays as it was']], 1);
+  U.button('Main mirror a paraboloid', () => { U.set_K(-1); U.update(); }); U.button('Ritchey–Chrétien', () => { U.set_K(-1.034); U.update(); });
+  const hit = (p, d, z0, R, K) => { const w = p[2] - z0, a = d[0] ** 2 + d[1] ** 2 + (1 + K) * d[2] ** 2, b = p[0] * d[0] + p[1] * d[1] - R * d[2] + (1 + K) * w * d[2], q = p[0] ** 2 + p[1] ** 2 - 2 * R * w + (1 + K) * w * w, h = -(b + (b > 0 ? 1 : -1) * Math.sqrt(b * b - a * q)), t2 = q / h, t1 = Math.abs(a) > 1e-15 ? h / a : 1e9, t = Math.abs(w + t1 * d[2]) < Math.abs(w + t2 * d[2]) ? t1 : t2;
+    const g = p.map((v, i) => v + t * d[i]); let n = [g[0], g[1], (1 + K) * (g[2] - z0) - R]; const l = Math.hypot(...n); n = n.map(v => v / l); const k = d[0] * n[0] + d[1] * n[1] + d[2] * n[2]; return [g, d.map((v, i) => v - 2 * k * n[i])]; };
+  const spot = (K1, K2, th) => { const t = th / 206265, A = [], S = []; for (let i = 0; i < 16; i++) for (let j = 0; j < 40; j++) { const r = 4 * Math.sqrt(.09 + .91 * (i + .5) / 16), a = j / 40 * Lab.TAU; let [p, d] = hit([r * Math.cos(a), r * Math.sin(a), 6], [Math.sin(t), 0, -Math.cos(t)], 0, 2 * f1, K1); [p, d] = hit(p, d, sep, R2, K2); const u = d[0] / d[2], v = d[1] / d[2]; A.push([p[0] - u * p[2], p[1] - v * p[2]]); S.push([u, v]); }
+    const mid = L => { const m = [0, 1].map(k => L.reduce((s, q) => s + q[k], 0) / L.length); return L.map(q => [q[0] - m[0], q[1] - m[1]]); }, a = mid(A), s = mid(S); let x = 0, y = 0; a.forEach((q, i) => { x += q[0] * s[i][0] + q[1] * s[i][1]; y += s[i][0] ** 2 + s[i][1] ** 2; }); // each star at its own best focus
+    return a.map((q, i) => [q[0] - s[i][0] * x / y, q[1] - s[i][1] * x / y].map(v => v / F * 206265)); };
+  U.draw = () => {
+    const K1 = U.v.K, K2 = match(U.v.m ? K1 : -1), P = [0, 300, 600].map(t => spot(K1, K2, t)), rms = P.map(p => Math.sqrt(p.reduce((s, q) => s + q[0] ** 2 + q[1] ** 2, 0) / p.length)), g = pen(c), need = Math.max(...P.flat().map(q => Math.hypot(...q)));
+    const e = [1.2, 2.5, 5, 10, 20].find(v => v > need) || 40; P.forEach((p, i) => { const x = 190 + i * 360, y = 190; g.strokeStyle = COL.line; g.lineWidth = 2; g.strokeRect(x - 170, y - 170, 340, 340); g.fillStyle = COL.gold; for (const q of p) g.fillRect(x + q[0] / e * 170 - 1.5, y - q[1] / e * 170 - 1.5, 3, 3); const r = .35 / e * 170; g.strokeStyle = COL.red; g.beginPath(); g.arc(x - 162 + r, y + 162 - r, r, 0, 7); g.stroke(); g.fillStyle = COL.mute; g.fillText(['in the centre', '5′ off the axis', '10′ off the axis'][i], x - 165, y + 210); });
+    g.fillText(`box ${2 * e}″`, 990, 400);
+    U.read({ 'Second mirror K': K2.toFixed(2).replace('-', '−'), 'Blur in the centre': rms[0].toFixed(2) + '″ rms', 'at 5′': rms[1].toFixed(2) + '″', 'at 10′': rms[2].toFixed(2) + '″' });
+  };
+};
 const N = 256;
 const hex = (x, y) => { const P = .406, q = P / 2 * .96; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { if (Math.max(Math.abs(a), Math.abs(b), Math.abs(a + b)) > 2 || (!a && !b)) continue; const u = x - P * .866 * b, v = y - P * (a + b / 2); if (Math.abs(v) < q && Math.abs(u * .866 + v / 2) < q && Math.abs(u * .866 - v / 2) < q) return 1; } return 0; };
 const SH = { disc: (x, y, r) => r <= 1, obstructed: (x, y, r) => r <= 1 && r > .33 && Math.abs(x) > .025 && Math.abs(y) > .025, jwst: hex, square: (x, y) => Math.abs(x) < .8 && Math.abs(y) < .8, triangle: (x, y) => y > -.5 && y < 1 - 1.732 * Math.abs(x), two: (x, y) => Math.hypot(Math.abs(x) - .75, y) < .2, golay: (x, y) => [[0, .8], [-.75, -.35], [.75, -.35], [.3, .1]].some(([a, b]) => Math.hypot(x - a, y - b) < .17) };

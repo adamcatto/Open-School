@@ -107,3 +107,72 @@ ax = f.add_axes([.52, .17, .44, .72]); az = np.radians(np.linspace(0, 360, 241))
 im = ax.contourf(np.degrees(A), np.degrees(H), np.abs(R), levels=[0, 5, 10, 20, 40, 80, 4000], colors=["#f3f5f9", "#cfdcf4", "#9fbaea", "#6a92da", "#2f62b8", "#123373"]); ax.set_xticks([0, 90, 180, 270, 360], ["N", "E", "S", "W", "N"]); ax.set_ylabel("altitude (degrees)"); ax.set_title("Field rotation (degrees per hour), latitude 30°")
 for x, y, s, c in [(90, 40, "<5", "#17181c"), (180, 25, "10–20", "#17181c"), (180, 62, "20–40", "#ffffff"), (180, 76, "40–80", "#ffffff")]: ax.text(x, y, s, ha="center", va="center", fontsize=8, color=c)
 save(f, "fieldrot")
+# --- held at the edge, or from behind
+f = fig(6.5, 2.0); x = np.linspace(-1, 1, 81); sag = .16 * (1 - x**2)
+for i, t in enumerate(("A lens: held at the edge only", "A mirror: held from behind, everywhere")):
+    ax = bare(f.add_axes([i * .52, 0, .47, .88]), t); ax.set_aspect("equal"); ax.set_xlim(-1.35, 1.35); ax.set_ylim(-.62, .62)
+    if i == 0:
+        up, lo = .13 * (1 - x**2), -.13 * (1 - x**2)
+        ax.plot(np.r_[x, x[::-1]], np.r_[up, lo[::-1]], color=MUTE, lw=1, ls=(0, (4, 3))); ax.fill(np.r_[x, x[::-1]], np.r_[up - sag, (lo - sag)[::-1]], color=FILL, ec=INK, lw=1.2)
+        for s in (-1, 1): ax.add_patch(plt.Polygon([(s * .97, -.03), (s * 1.1, -.3), (s * .97, -.3)], color=BLUE, lw=0))
+        for h in (-.55, 0, .55): ax.plot([h, h], [.6, .32], color=RED, lw=1); arrow(ax, (h, .4), (h, .2), color=RED, lw=1)
+        arrow(ax, (0, -.33), (0, -.56)); label(ax, .07, -.5, "weight", color=MUTE); label(ax, .62, .43, "light must\npass through", fontsize=8, color=RED)
+    else:
+        s = .12 * x**2; ax.fill(np.r_[x, x[::-1]], np.r_[s + .02, s[::-1] * 0 - .16], color=FILL, ec=INK, lw=1.2); ax.plot(x, s + .02, color=INK, lw=2.4)
+        for h in np.linspace(-.9, .9, 10): ax.add_patch(plt.Polygon([(h, -.17), (h - .05, -.3), (h + .05, -.3)], color=BLUE, lw=0))
+        for h in (-.55, .1): arrow(ax, (h, .6), (h, .12 * h * h + .04), color=RED, lw=1); arrow(ax, (h, .12 * h * h + .04), (h * .55 + .1, .6), color=RED, lw=1)
+        label(ax, 0, -.47, "supports", ha="center", color=BLUE); label(ax, .62, .43, "light never\nenters the glass", fontsize=8, color=RED)
+save(f, "sag")
+# --- where coma comes from: every ring of the mirror has its own plate scale
+f = fig(6.5, 2.9); ax = bare(f.add_axes([0, .02, .47, .88]), "The rim is further from the focus"); ax.set_aspect("equal"); ax.set_xlim(-1.25, 1.25); ax.set_ylim(-.12, 1.75)
+r = np.linspace(-1, 1, 80); ff = 1.35; S = lambda r: r**2 / 4 / ff; ax.plot(r, S(r), color=INK, lw=2.6)
+for h, c in ((.0, BLUE), (.5, TEAL), (1., RED)):
+    for s in (-1, 1): ax.plot([s * h, 0], [S(h), ff], color=c, lw=1.3); ax.plot([s * h, s * h], [S(h), 1.68], color=c, lw=.7, ls=(0, (4, 3)))
+ax.plot(0, ff, "o", color=INK, ms=5); label(ax, .1, ff + .06, "focus"); label(ax, .05, .5, "f", color=BLUE); label(ax, .68, .62, "f + z", color=RED); ax.plot([1, 1], [0, S(1)], color=MUTE, lw=1); label(ax, 1.05, .04, "z", color=MUTE)
+ax = f.add_axes([.54, .17, .45, .70]); ax.set_aspect("equal"); ax.set_title("Where each ring puts the star"); q = np.linspace(0, 2 * np.pi, 121)
+def ring(rr, F=2., th=300.):                                  # rays from one ring of a paraboloid of diameter 1, traced exactly
+    R = 2 * F; p = np.stack([rr * np.cos(q), rr * np.sin(q)]); z = rr**2 / 2 / R; t = th / 206265; d = np.array([np.sin(t), 0, -np.cos(t)])
+    n = np.stack([p[0], p[1], 0 * q - R]); n /= np.linalg.norm(n, axis=0); o = d[:, None] - 2 * (d @ n) * n; s = (F - z) / o[2]; return (p + s * o[:2]) / F * 206265
+for rr in np.linspace(.05, .5, 10): c = {.5: RED, .25: TEAL}.get(round(rr, 2), GRID); ax.plot(*ring(rr), color=c, lw=1.8 if c != GRID else 1.1, zorder=3 if c != GRID else 1)
+ax.plot(300, 0, "o", color=BLUE, ms=5, zorder=5); ax.set_xlim(298, 316); ax.set_ylim(-6, 6); ax.set_yticks([-5, 0, 5]); ax.set_xticks([300, 305, 310, 315]); ax.set_xlabel("distance from the centre of the picture (arcseconds)")
+label(ax, 298.3, -1.6, "middle", color=BLUE); label(ax, 303.2, 2.6, "halfway out", color=TEAL, ha="right"); label(ax, 311.5, 4.9, "rim", color=RED); print("coma ring extents", [(rr, ring(rr)[0].min().round(2), ring(rr)[0].max().round(2)) for rr in (.05, .25, .5)])
+save(f, "coma")
+# --- two mirrors: 8 m, main mirror f/2, together f/8, focus 1 m behind the main mirror
+D2, f1, FF = 8., 16., 8.; m2 = FF * D2 / f1; s2_ = (f1 + 1) / (m2 + 1); SEP, RS = f1 - s2_, 2 * s2_ * m2 / (m2 - 1)
+def bounce(p, d, z0, R, K):
+    w = p[2] - z0; a = d[0]**2 + d[1]**2 + (1 + K) * d[2]**2; b = p[0] * d[0] + p[1] * d[1] - R * d[2] + (1 + K) * w * d[2]; c = p[0]**2 + p[1]**2 - 2 * R * w + (1 + K) * w**2
+    h = -(b + np.where(b > 0, 1, -1) * np.sqrt(b * b - a * c)); t2 = c / h; t1 = np.divide(h, a, out=np.full_like(h, 1e9), where=abs(a) > 1e-15)
+    g = p + np.where(abs(w + t1 * d[2]) < abs(w + t2 * d[2]), t1, t2) * d; n = np.stack([g[0], g[1], (1 + K) * (g[2] - z0) - R]); n /= np.linalg.norm(n, axis=0); return g, d - 2 * (d * n).sum(0) * n
+def two(K1, K2, field, rings=22):
+    """Where rays land, in arcsec, at the best focus for this star."""
+    r = D2 / 2 * np.sqrt(.09 + .91 * (np.arange(rings) + .5) / rings); a = np.linspace(0, 2 * np.pi, 48, endpoint=False); x, y = (r[:, None] * np.cos(a)).ravel(), (r[:, None] * np.sin(a)).ravel(); t = field / 206265
+    p, d = np.stack([x, y, 0 * x + 6]), np.array([np.sin(t), 0, -np.cos(t)])[:, None] * np.ones_like(x); p, d = bounce(p, d, 0, 2 * f1, K1); p, d = bounce(p, d, SEP, RS, K2)
+    u = d[:2] / d[2]; A = p[:2] - u * p[2]; A -= A.mean(1, keepdims=True); u -= u.mean(1, keepdims=True); return (A - u * (A * u).sum() / (u * u).sum()) / (FF * D2) * 206265
+from scipy.optimize import minimize_scalar
+match = lambda K1: minimize_scalar(lambda k: rms(two(K1, k, 0)), bounds=(-9, 3), method="bounded", options={"xatol": 1e-9}).x
+KR = minimize_scalar(lambda k: rms(two(k, match(k), 180)), bounds=(-1.4, -1), method="bounded").x
+print("second mirror", 2 * D2 / 2 * s2_ / f1, "m wide, separation", SEP, "Ritchey-Chretien", KR, match(KR), "rim lower by um", (-1 - KR) * 4**4 / 8 / 32**3 * 1e6, "fit", np.polyfit([-.2, -.1, 0, .1], [match(-1 + k) for k in (-.2, -.1, 0, .1)], 2))
+f = fig(6.5, 4.9); rows = [("Main mirror\nalone, a\nparaboloid", 32, lambda t: trace(-1, D=8., F=2., field=t)), ("Two mirrors,\nmain mirror a\nparaboloid", 2.4, lambda t: two(-1, match(-1), t)), ("Two mirrors,\nboth hyper-\nboloids", 2.4, lambda t: two(KR, match(KR), t))]
+for j, (name, B, go) in enumerate(rows):
+    for i, t in enumerate((0, 300, 600)):
+        ax = bare(f.add_axes([.17 + i * .275, .67 - j * .325, .26, .275])); p = go(t); print(name.split("\n")[0:2], t, "rms", rms(p).round(3), "length", np.ptp(p, axis=1).round(2)); p = p - (p.max(1, keepdims=True) + p.min(1, keepdims=True)) / 2
+        ax.add_patch(plt.Rectangle((-B / 2, -B / 2), B, B, fill=False, ec=GRID, lw=1)); ax.scatter(*p, s=1.3 if i else 6, color=BLUE, lw=0); ax.set_xlim(-B / 2, B / 2); ax.set_ylim(-B / 2, B / 2); ax.set_aspect("equal"); ax.add_patch(plt.Circle((-B / 2 + (.5 if j else 1.6), -B / 2 + (.5 if j else 1.6)), .35, fill=False, ec=RED, lw=1.2))
+        if j == 0: ax.set_title(("star in the centre", "5′ off the axis", "10′ off the axis")[i], fontsize=9)
+        if i == 0: label(ax, -B * .56, 0, f"{name}\n\n(box {B:g}″)", ha="right", va="center")
+save(f, "twomirror-p")
+# --- Orion turns as it crosses the sky (positions J2000, latitude 30 degrees north)
+O = dict(Betelgeuse=(5.920, 7.407), Rigel=(5.242, -8.202), Bellatrix=(5.419, 6.350), Mintaka=(5.533, -.299), Alnilam=(5.604, -1.202), Alnitak=(5.679, -1.943), Saiph=(5.796, -9.670))
+def altaz(ra, dec, lst, lat=np.radians(30)):
+    H = np.radians(15 * (lst - ra)); d = np.radians(dec); al = np.arcsin(np.sin(d) * np.sin(lat) + np.cos(d) * np.cos(lat) * np.cos(H)); return al, np.arctan2(-np.cos(d) * np.sin(H), np.sin(d) * np.cos(lat) - np.cos(d) * np.cos(H) * np.sin(lat))
+f = fig(6.5, 2.75)
+for i, (dh, t) in enumerate(((-4.5, "In the east"), (0, "In the south, 4½ hours later"), (4.5, "In the west, 9 hours later"))):
+    ax = bare(f.add_axes([i * .335, .1, .325, .78]), t); ax.set_aspect("equal"); ax.set_xlim(-15, 15); ax.set_ylim(-15, 15); L0 = 5.6 + dh; a0, z0 = altaz(5.6, -1.2, L0)
+    P = {}
+    for k, (ra, dec) in O.items(): al, az = altaz(ra, dec, L0); P[k] = (np.degrees((az - z0 + np.pi) % (2 * np.pi) - np.pi) * np.cos(a0), np.degrees(al - a0))
+    for a, b in (("Betelgeuse", "Alnitak"), ("Alnitak", "Saiph"), ("Bellatrix", "Mintaka"), ("Mintaka", "Rigel"), ("Alnitak", "Mintaka"), ("Betelgeuse", "Bellatrix"), ("Saiph", "Rigel")): ax.plot(*zip(P[a], P[b]), color=GRID, lw=1.2, zorder=1)
+    for k, (x, y) in P.items(): ax.plot(x, y, "o", color=RED if k == "Betelgeuse" else INK, ms=6 if k in ("Betelgeuse", "Rigel") else 4.5, zorder=3)
+    al, az = altaz(5.6, 0.8, L0); v = np.array([np.degrees((az - z0 + np.pi) % (2 * np.pi) - np.pi) * np.cos(a0), np.degrees(al - a0)]); v /= np.hypot(*v); w = np.array([v[1], -v[0]]); Q = [10.4 * (s * v + u * w) for s, u in ((1, 1), (1, -1), (-1, -1), (-1, 1), (1, 1))]
+    ax.plot([-10.8, 10.8, 10.8, -10.8, -10.8], [-10.8, -10.8, 10.8, 10.8, -10.8], color=BLUE, lw=1.6); ax.plot(*zip(*Q), color=TEAL, lw=1.4, ls=(0, (5, 3))); print("north tilts by", np.degrees(np.arctan2(v[0], v[1])), "altitude", np.degrees(a0))
+    label(ax, *(np.array(P["Betelgeuse"]) + (0.9, .6)), "Betelgeuse", fontsize=8, color=RED) if i == 1 else None
+f.text(.02, .02, "solid: a camera that stays level with the horizon", color=BLUE, fontsize=8.5); f.text(.56, .02, "dashed: a camera that turns with the sky", color=TEAL, fontsize=8.5)
+save(f, "skyturn")

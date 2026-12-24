@@ -26,6 +26,17 @@ Every other picture, including the star fields, spectra, turbulence and planets,
 - Event Horizon Telescope Collaboration, "First M87 Event Horizon Telescope Results", papers I–VI, 2019.
 - M. Tsang, R. Nair and X.-M. Lu, "Quantum theory of superresolution for two incoherent optical point sources", 2016.
 
+## Sources for facts in the third chapter
+
+- *Wikipedia*: [Achromatic lens](https://en.wikipedia.org/wiki/Achromatic_lens), [Speculum metal](https://en.wikipedia.org/wiki/Speculum_metal), [Silvering](https://en.wikipedia.org/wiki/Silvering), [Yerkes Observatory](https://en.wikipedia.org/wiki/Yerkes_Observatory), [BTA-6](https://en.wikipedia.org/wiki/BTA-6). History of lenses, mirrors and mounts.
+- Royal Society, [Hevelius's telescope](https://pictures.royalsociety.org/image-rs-17695), a picture of 1673.
+- COMSOL, [Hubble Space Telescope](https://doc.comsol.com/6.1/doc/com.comsol.help.models.roptics.hubble_space_telescope/models.roptics.hubble_space_telescope.pdf). The shapes and positions of Hubble's mirrors.
+- Schott, [Zerodur](https://www.schott.com/en-gb/products/zerodur/technical-details). Stiffness, density and conduction of heat.
+- European Southern Observatory, [The VLT primary mirrors](https://eso.org/sci/facilities/paranal/telescopes/ut/m1unit.html) and [the ELT's first light](https://www.eso.org/public/announcements/ann25001/).
+- Lawrence Berkeley Laboratory, [Keck telescope](https://www2.lbl.gov/Science-Articles/Archive/keck-telescope.html), 1992. Segments, sensors and motors.
+- Rubin Observatory, [Two mirrors in one](https://rubinobservatory.org/news/2-mirrors-in-one). The turning furnace.
+- University of Michigan, [Star data for a course](https://public.websites.umich.edu/~sarhaus/courses/NRE530_F1998/almc/data.html). Positions of the stars in {@fig:skyturn}.
+
 ## Books to grow into
 
 - *Observational Astrophysics*, P. Léna and others. The whole field at graduate level.

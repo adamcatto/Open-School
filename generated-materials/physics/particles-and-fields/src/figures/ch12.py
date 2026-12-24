@@ -42,8 +42,28 @@ for j, (r, m, res) in enumerate(R):
         else: line(ax, [x - .14, x + .14], [y - .17, y + .17], RED, 2); line(ax, [x - .14, x + .14], [y + .17, y - .17], RED, 2)
     ctr(ax, 11.8, y, res, fontsize=8.5)
 save(f, "reaction-p")
-# --- anomaly bars
+# --- a pion decays
+f = fig(6.5, 2.0); ax = flat(f, [0, 0, 1, 1], (0, 13), (0, 4)); ax.add_patch(plt.Circle((6.5, 1.9), .42, color=FILL, ec=MUTE, lw=1.2)); ctr(ax, 6.5, 1.9, "π⁻"); ctr(ax, 6.5, .95, "at rest, no spin", color=MUTE, fontsize=8)
+for x, sg, n, h in ((3, -1, "electron or muon", "right-handed: the W does not make this"), (10, 1, "antineutrino", "right-handed, as always")):
+    dot(ax, (x, 1.9), MATTER, 90); arr(ax, (x, 1.9), (x + sg * 2.2, 1.9), MUTE, 1.2, 10); arr(ax, (x - sg * .8, 2.45), (x + sg * .8, 2.45), INK, 3, 15); ctr(ax, x, 3.0, "spin", fontsize=8); ctr(ax, x + sg * 1.75, 1.6, "flight", color=MUTE, fontsize=8); ctr(ax, x, 3.65, n); ctr(ax, x, .95, h, color=RED if sg < 0 else MUTE, fontsize=8)
+save(f, "pionhand")
+# --- the leak: levels E = p (flying right) and E = -p (flying left), every charge pushed by three steps
+f = fig(6.5, 5.0)
+for row, both in enumerate((True, False)):
+    for col, sg in enumerate((1, -1)):
+        push = 3 if both or sg > 0 else 0; ax = f.add_axes([.06 + .37 * col, .53 - .5 * row, .33, .4]); bare(ax, "flying right" if sg > 0 else "flying left" + ("" if both else ", no charge")); ax.set_xlim(-5.4, 5.4); ax.set_ylim(-5.4, 5.4); ax.axhline(0, color=MUTE, lw=.8); label(ax, -5.3, .25, "zero", color=MUTE, fontsize=7.5)
+        for k in range(-5, 5):
+            p = k + .5; E = sg * p; full = sg * (p - push) < 0; new, hole = full and E > 0, not full and E < 0
+            ax.scatter([p], [E], s=46, color=GOLD if new else MATTER if full else PAPER, edgecolor=GOLD if new else MATTER if full else RED if hole else GRID, linewidth=1.8 if hole else 1.2, zorder=4)
+        n = push if sg > 0 else -push; label(ax, 5.3 if sg > 0 else -5.3, -4.6, f"charge {'+' if n > 0 else '−' if n < 0 else ''}{abs(n)}", ha="right" if sg > 0 else "left", color=GOLD if n > 0 else RED if n < 0 else MUTE)
+    ax = flat(f, [.78, .53 - .5 * row, .21, .4], (0, 1), (0, 1), eq=False); ctr(ax, .5, .62, "together", color=MUTE); ctr(ax, .5, .48, "0" if both else "+3", fontsize=17, color=INK if both else RED); ctr(ax, .5, .33, "pairs were made" if both else "from nowhere", fontsize=8, color=MUTE)
+f.text(.06, .015, "Across: momentum. Up: energy. Filled: occupied. Ring above zero: free. Gold: new particle. Red ring: hole.", fontsize=8, color=MUTE); save(f, "sea-p")
+# --- anomaly bars, for three and for four colours
 from fractions import Fraction as F
-f = fig(6.5, 2.4); ax = f.add_axes([.08, .16, .9, .8]); rows = [("quark pair\n(left)", 6, F(1, 6)), ("up\n(right)", 3, F(-2, 3)), ("down\n(right)", 3, F(1, 3)), ("lepton pair\n(left)", 2, F(-1, 2)), ("electron\n(right)", 1, F(1))]; tot = 0
-for i, (n, k, y) in enumerate(rows): v = k * y**3; ax.bar([i], [float(v)], .6, bottom=float(tot), color=BLUE); ctr(ax, i, float(max(tot, tot + v)) + .07, f"{'+' if v > 0 else '−'}{abs(v)}"); ax.plot([i - .3, i + 1.3], [float(tot + v)] * 2, color=MUTE, lw=.8); tot += v; print("anom", n.replace("\n", " "), v, tot)
-ax.axhline(0, color=INK, lw=.9); ax.set_xticks(range(6)); ax.set_xticklabels([r[0] for r in rows] + ["total"]); ctr(ax, 5, .07, "0", color=RED, fontsize=11); ax.set_ylabel("running sum of Y³"); ax.set_ylim(-1.15, .28); save(f, "anomaly")
+f = fig(6.5, 2.7)
+for m, N in enumerate((3, 4)):
+    ax = f.add_axes([.08 + .48 * m, .2, .43, .68]); rows = [("quark\npair", 2 * N, F(1, 6)), ("up\n(right)", N, F(-2, 3)), ("down\n(right)", N, F(1, 3)), ("lepton\npair", 2, F(-1, 2)), ("electron\n(right)", 1, F(1))]; tot = F(0)
+    for i, (n, k, y) in enumerate(rows): v = k * y**3; ax.bar([i], [float(v)], .6, bottom=float(tot), color=BLUE if i < 3 else GOLD); ctr(ax, i, float(max(tot, tot + v)) + .08, f"{'+' if v > 0 else '−'}{abs(v)}", fontsize=8); ax.plot([i - .3, i + 1.3], [float(tot + v)] * 2, color=MUTE, lw=.8); tot += v; print("anom", N, n.replace("\n", " "), v, tot)
+    ax.axhline(0, color=INK, lw=.9); ax.set_xticks(range(6)); ax.set_xticklabels([r[0] for r in rows] + ["total"], fontsize=7); ctr(ax, 5, float(max(tot, 0)) + .1, "0" if tot == 0 else f"−{abs(tot)}", color=RED, fontsize=11); ax.bar([5], [float(tot)], .6, color=RED); ax.set_ylim(-1.45, .32); ax.set_title(f"{N} colours".replace("3", "three").replace("4", "four"), fontsize=8.5, fontweight="normal", loc="left")
+    ax.set_ylabel("running sum of Y³") if m == 0 else ax.set_yticklabels([])
+save(f, "anomaly")

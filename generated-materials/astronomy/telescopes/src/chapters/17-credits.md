@@ -17,6 +17,14 @@ Numbers from other sources in {@ch:rays}: refractive indices, *College Physics 2
 
 Every other picture, including the star fields, spectra, turbulence and planets, is computed. The programs are in `src/code` and `src/figures`.
 
+## Sources for facts in the fifth chapter
+
+- L. Allen and others, [*The Hubble Space Telescope Optical Systems Failure Report*](https://ntrs.nasa.gov/citations/19910003124), NASA, 1990. The null corrector, the rod and its cap, the tests that were put aside, and the size of the error.
+- J. R. Fienup and others, [Hubble Space Telescope characterized by using phase-retrieval algorithms](https://doi.org/10.1364/AO.32.001747), 1993. The conic constant from pictures of stars.
+- M. Bottema, [Reflective correctors for the Hubble Space Telescope axial instruments](https://www.montana.edu/jshaw/documents/17c%20Hubble_correctors_AO1993.pdf), *Applied Optics*, 1993. The conic constants as planned and as made, and how the small mirrors cancel the flaw.
+- NASA, [Hubble's mirror flaw](https://www.nasa.gov/content/hubbles-mirror-flaw), and "Corrective Optics Space Telescope Axial Replacement", Wikipedia. The repair of 1993.
+- D. S. Acton and others, [on the alignment of JWST](https://ntrs.nasa.gov/citations/20230011349), and C.-P. Lajoie and others, [A Year of Wavefront Sensing with JWST in Flight](https://arxiv.org/abs/2307.11179), 2023.
+
 ## Papers behind the text
 
 - G. B. Airy, "On the Diffraction of an Object-glass with Circular Aperture", 1835. The image of a star.
@@ -24,7 +32,6 @@ Every other picture, including the star fields, spectra, turbulence and planets,
 - H. W. Babcock, "The possibility of compensating astronomical seeing", 1953.
 - D. L. Fried, "Probability of getting a lucky short-exposure image through turbulence", 1978.
 - J. A. Högbom, "Aperture synthesis with a non-regular distribution of interferometer baselines", 1974. CLEAN.
-- L. Allen and others, *The Hubble Space Telescope Optical Systems Failure Report*, NASA, 1990.
 - M. Mayor and D. Queloz, "A Jupiter-mass companion to a solar-type star", 1995.
 - Event Horizon Telescope Collaboration, "First M87 Event Horizon Telescope Results", papers I–VI, 2019.
 - M. Tsang, R. Nair and X.-M. Lu, "Quantum theory of superresolution for two incoherent optical point sources", 2016.

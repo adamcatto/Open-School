@@ -53,3 +53,40 @@ e = pr.retrieve(); on = pr.A > 0; e = np.angle(np.exp(1j * (e - np.angle(np.exp(
 for i, (d, t) in enumerate(zip(pr.data, ["before focus", "in focus", "past focus"])): ax = bare(f.add_axes([i * .2, 0, .19, .86]), t); ax.imshow(crop(d, 32), cmap=plate, vmax=np.percentile(d, 99.9))
 for i, (q, t) in enumerate([(e, "recovered mirror"), (pr.truth, "true mirror")]): q = np.where(on, q, np.nan); ax = bare(f.add_axes([.61 + i * .2, 0, .19, .86]), t); ax.imshow(crop(q, 66), cmap=diverge, vmin=-2.6, vmax=2.6)
 save(f, "retrieval")
+# --- part of a mirror raised: profile, chain of arrows, star (print twin of the live figure "dents")
+f = fig(6.5, 3.9); n = 512; x, y = grid(n, 4); A = (np.hypot(x, y) <= 1) * 1.; on = A > 0
+for i, (h, share, t) in enumerate([(0, .5, "flat"), (1/8, .5, "half of it raised\nby λ/8"), (1/4, .5, "half of it raised\nby λ/4"), (1/4, .2, "a fifth of it raised\nby λ/4")]):
+    edge = np.quantile(x[on], 1 - share); up = on & (x > edge); P = psf(A * np.exp(2j * np.pi * 2 * h * up)); S = abs(1 - share + share * np.exp(2j * np.pi * 2 * h))**2; print("raised", h, share, "centre", S, P[n//2, n//2])
+    ax = bare(f.add_axes([.07 + i * .235, .77, .2, .1])); ax.set_title(t, fontsize=8.5, fontweight="normal", loc="center", pad=4); ax.set_xlim(-1.05, 1.05); ax.set_ylim(-.35, .45); ax.fill_between([-1, edge, edge, 1], [0, 0, h, h], -.3, color=FILL, lw=0); ax.plot([-1, edge, edge, 1], [0, 0, h, h], color=BLUE, lw=1.6)
+    ax = bare(f.add_axes([.07 + i * .235, .47, .2, .26])); ax.set_aspect("equal"); ax.set_xlim(-.08, 1.08); ax.set_ylim(-.14, .66); m = 10; k = round(m * (1 - share)); a = np.r_[np.zeros(k), np.full(m - k, 4 * np.pi * h)]; p = np.r_[0, np.cumsum(np.exp(1j * a)) / m]; o = 0 if h < .25 else .1
+    for q in range(m): z = 1j * o * (q >= k); ax.annotate("", ((p[q+1] + z).real, (p[q+1] + z).imag), ((p[q] + z).real, (p[q] + z).imag), arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=1, shrinkA=0, shrinkB=0, mutation_scale=6))
+    if S > 1e-6 and h: ax.annotate("", (p[-1].real, p[-1].imag - (.08 if h == .25 else 0)), (0, -.08 if h == .25 else 0), arrowprops=dict(arrowstyle="-|>", color=RED, lw=1.8, shrinkA=0, shrinkB=0, mutation_scale=9))
+    label(ax, .5, -.36 if h else -.36, f"centre: {100 * S:.0f}%", ha="center", va="bottom", color=RED if h else INK, fontsize=8.5)
+    ax = bare(f.add_axes([.07 + i * .235, .0, .2, .4])); ax.imshow(crop(P, 16)**.5, cmap=plate, vmin=0, vmax=1)
+for y0, t in ((.82, "mirror"), (.6, "arrows"), (.2, "star")): f.text(.0, y0, t, fontsize=8.5, color=MUTE, va="center")
+save(f, "dents-p")
+# --- chains of arrows from mirrors with random errors
+f = fig(6.5, 2.0); ax = bare(f.add_axes([0, 0, 1, 1])); ax.set_aspect("equal"); m = 24; rng = np.random.default_rng(11); g = rng.normal(size=m); g = (g - g.mean()) / g.std(); ax.set_xlim(-.62, 1.32); ax.set_ylim(-.52, .08)
+for i, (w, t) in enumerate([(0, "perfect"), (1/28, "λ/28 rms"), (1/14, "λ/14 rms"), (1/7, "λ/7 rms"), (1/4, "λ/4 rms")]):
+    q = np.r_[0, np.cumsum(np.exp(2j * np.pi * w * g)) / m]; y0 = -.115 * i; L = abs(q[-1]); print("chain", t, "length", L, "squared", L**2)
+    ax.plot([1, 1], [-.5, .04], color=GRID, lw=1, zorder=0) if i == 0 else None
+    for u, v in zip(q[:-1], q[1:]): ax.annotate("", (v.real, y0 + v.imag), (u.real, y0 + u.imag), arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=1, shrinkA=0, shrinkB=0, mutation_scale=5))
+    label(ax, -.05, y0, t, ha="right", va="center"); label(ax, 1.05, y0, f"{L**2:.2f}", va="center", color=RED)
+label(ax, 1.05, .06, "peak", color=RED, va="center", fontsize=8.5); save(f, "wiggle")
+# --- star test: flaws through focus
+f = fig(6.5, 5.2); n = 512; x, y = grid(n, 4); A = (np.hypot(x, y) <= 1) * 1.; row = [("no flaw", None), ("astigmatism", (2, 2)), ("coma", (3, 1)), ("trefoil", (3, 3)), ("spherical", (4, 0))]
+for i, (t, k) in enumerate(row):
+    Z = 0 * x if k is None else zern(*k, x, y); q = np.where(np.hypot(x, y) <= 1, Z, np.nan); ax = bare(f.add_axes([.14 + i * .173, .765, .165, .2]), None); ax.set_title(t, fontsize=8.5, fontweight="normal", loc="center", pad=3); ax.imshow(crop(q, 66), cmap=diverge, vmin=-2.4, vmax=2.4)
+    for j, d in enumerate((-.3, 0, .3)):
+        P = psf(A * np.exp(2j * np.pi * (.12 * Z + d * zern(2, 0, x, y)))); ax = bare(f.add_axes([.14 + i * .173, .51 - j * .25, .165, .235])); c = crop(P, 20); ax.imshow((c / c.max())**.5, cmap=plate, vmin=0, vmax=1)
+for y0, t in ((.865, "wavefront"), (.63, "before\nfocus"), (.38, "in focus"), (.13, "past\nfocus")): f.text(.0, y0, t, fontsize=8.5, color=MUTE, va="center")
+save(f, "startest")
+# --- the shape of Hubble's flaw, and where its light goes
+r1 = np.linspace(0, 1, 300); raw = 2 * abs(dz) * r1**4 * 1e6; ra = np.linspace(.33, 1, 4000); B = lambda r: np.stack([np.ones_like(r), r**2], 1); sw = np.sqrt(ra); co = np.linalg.lstsq(B(ra) * sw[:, None], 2 * abs(dz) * ra**4 * 1e6 * sw, rcond=None)[0]
+f = fig(6.5, 2.6); ax = f.add_axes([.07, .18, .4, .7]); s = r1 >= .33; res = raw - B(r1) @ co; print("Hubble: rim um", raw[-1], "waves", raw[-1] / .55, "left after refocusing: min max um", res[s].min(), res[s].max(), "rms", np.sqrt((ra * (2 * abs(dz) * ra**4 * 1e6 - B(ra) @ co)**2).sum() / ra.sum()))
+for q, c in ((raw, RED), (res, BLUE)): ax.plot(r1[s] * 1.2, q[s], color=c); ax.plot(-r1[s] * 1.2, q[s], color=c)
+ax.axhline(0, color=GRID, lw=.8, zorder=0); ax.axvspan(-.396, .396, color=FILL, lw=0, zorder=0); label(ax, 0, 2.6, "shadow of the\nsecond mirror", ha="center", color=MUTE, fontsize=8); label(ax, .96, 3.3, "at the planned\nfocus", color=RED, ha="right", fontsize=8); label(ax, -.8, -.9, "at the best focus", color=BLUE, ha="center", fontsize=8); ax.set_ylim(-1.1, 4.7); ax.set_xlabel("distance from the middle of the mirror (m)"); ax.set_title("How far the light is out of step (µm)")
+ax = f.add_axes([.57, .18, .41, .7]); lim = np.linspace(0, .72, 73)
+for P, c, t, xy in ((Pg, TEAL, "as designed", (.16, .78)), (Pb, RED, "with the flaw", (.45, .42))): e = [P[Rr <= q].sum() / P.sum() * 100 for q in lim]; ax.plot(lim, e, color=c); label(ax, xy[0], xy[1] * 100, t, color=c); print(t, "light within .1, .3, .7 arcsec", [round(P[Rr <= q].sum() / P.sum() * 100, 1) for q in (.1, .3, .7)])
+ax.set_ylim(0, 102); ax.set_xlim(0, .72); ax.axvline(.1, color=GRID, lw=1, zorder=0); ax.set_xlabel("within this angle of the centre (″)"); ax.set_title("Share of a star’s light (%)")
+save(f, "hubbleshape")

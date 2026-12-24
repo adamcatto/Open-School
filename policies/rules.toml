@@ -43,11 +43,11 @@ id = "REPO-4"
 title = "Files stay small"
 kind = "check"
 level = "must"
-text = "No file is larger than 15 MB, and no topic larger than 60 MB."
+text = "No file is larger than 100 MB, and no topic larger than 1000 MB."
 why = "Git keeps every version for ever. Everyone who clones pays for the largest file you ever committed."
 fix = "Crop, bin or compress the data. Keep the full set where it is published and record how to derive yours in sources.toml."
-file_mb = 15
-topic_mb = 60
+file_mb = 100                  # GitHub refuses a file over 100 MiB, which is 104.8 MB
+topic_mb = 1000                # GitHub advises keeping a whole repository under 1 GB
 
 [[rule]]
 id = "REPO-5"

@@ -46,7 +46,7 @@ Pandoc Markdown, with a few additions. A chapter starts with `id`, `n` (its numb
 
 | Write | To get |
 |---|---|
-| `{{fig ID wide \| caption}}` | a figure; `wide` uses the margin too |
+| `{{fig ID wide \| caption}}` | a figure; `wide` uses the margin too. On a phone it fits the screen, and a tap enlarges it |
 | `{{widget NAME \| web caption \| FIGID \| print caption}}` | a live figure on the web, a static one in print, with one number |
 | `{{code file.py \| title}}` | a listing followed by its output |
 | `$$ ... $$ {#eq:ID}` | a numbered equation |

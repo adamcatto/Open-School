@@ -12,6 +12,11 @@ addEventListener('scroll', () => {
 }, { passive: true });
 $$('.copy').forEach(b => b.onclick = () => navigator.clipboard.writeText($('pre.src', b.closest('.code')).textContent)
   .then(() => b.textContent = 'Copied', () => b.textContent = 'Select and copy').then(() => setTimeout(() => b.textContent = 'Copy', 1500)));
+// on a phone, a tap on a wide figure makes it larger around the place that was tapped, and another tap makes it fit again
+const zoom = (f, x) => { if (!matchMedia('(max-width:640px)').matches) return; const r = f.getBoundingClientRect(), at = (x - r.left + f.scrollLeft) / f.scrollWidth;
+  f.classList.toggle('large'); f.scrollLeft = at * f.scrollWidth - r.width / 2; };
+document.addEventListener('click', e => { const f = e.target.closest('.wide .fs'); if (f && !f.closest('.v-editing')) zoom(f, e.clientX); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.wide .fs')) { const r = e.target.getBoundingClientRect(); zoom(e.target, r.left + r.width / 2); } });
 
 const GAPS = [1, 3, 7, 16, 35, 90], DAY = 864e5;
 function wire(card, onDone) {

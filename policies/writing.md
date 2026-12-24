@@ -80,7 +80,7 @@ Worked cases matter most for beginners. As readers learn more, the benefit shrin
 4. **Repair the order before the sentences.** Many faults are in the outline: the question comes last, or a formula comes before the thing it describes.
 5. **Rewrite paragraph by paragraph**, against the critique. More space is fine if each new sentence answers something on your list. A longer chapter is not the goal.
 6. **Trace every new claim** (FACT-1). A richer explanation brings in new facts, and each needs a program, a derivation or a source that you have opened. This is where a longer text most easily goes wrong. Test each old "because" with numbers too, since both facts can be right and the link between them wrong. One chapter said that Jupiter's moons are hidden because the eye cannot separate things closer than one arcminute. But the moons stand up to about 10 arcminutes from the planet, and what hides them is its glare. Old claims that you did not check again go under "Not checked".
-7. **Update what hangs on the text**: cards, problems, captions, credits, the counts in the catalogue, links from other chapters, and the lead into the next chapter.
+7. **Update what hangs on the text**: cards, problems, captions, credits, links from other chapters, and the lead into the next chapter.
 8. **Read it once more as the newcomer**, from the top, in the built page. Then cut (see [de-slop.md](de-slop.md#cut-the-padding)).
 
 A chapter is one pull request. Put the critique in its description, because it tells the reviewer what to look for. Say also that no newcomer or expert has read it yet, if that is so. For a single passage, follow [de-slop.md](de-slop.md#how-to-repair-a-passage) instead.
